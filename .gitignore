@@ -1,0 +1,10 @@
+argon-studio/outputs/*.webm
+argon-studio/outputs/*.mp4
+argon-studio/outputs/*.pending-*
+argon-studio/chrome-bake-*
+argon-studio/bake-preset.json
+argon-studio/*.log
+node_modules/
+.DS_Store
+Thumbs.db
+.test-tmp/

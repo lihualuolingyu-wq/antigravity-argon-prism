@@ -1,0 +1,9 @@
+# Exact-byte manifests must survive checkout on Windows.
+prism-patch/overlay/** -text
+prism-patch/LICENSE -text
+argon-studio/LICENSE -text
+presets/custom.css -text
+*.cmd text eol=crlf
+*.mjs text eol=lf
+*.md text eol=lf
+*.json text eol=lf

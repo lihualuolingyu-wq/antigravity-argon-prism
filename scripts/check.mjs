@@ -1,0 +1,3 @@
+﻿import {inspect} from './lib/core.mjs';
+import {checkEnvironment} from './lib/env-check.mjs';
+try{const report={...checkEnvironment(),prism:inspect()};if(process.argv.includes('--json'))console.log(JSON.stringify(report,null,2));else{console.log(`Node ${report.nodeVersion} (${report.platform})\n配置目录：${report.prism.configDir}\nPrism：${report.prism.version||'未安装'} / 目标 1.0.9-beta.6`);for(const f of report.prism.files)console.log(`${f.state.padEnd(10)} ${f.path}`);console.log(`context-guard: ${report.prism.contextGuard}\nFFmpeg: ${report.ffmpeg.ok?'OK':report.ffmpeg.installHint}\n浏览器: ${report.browser.path||report.browser.installHint}`);}}catch(e){console.error(e.message);process.exitCode=1;}

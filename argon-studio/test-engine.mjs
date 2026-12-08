@@ -1,0 +1,108 @@
+﻿import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {preset,corner} from './config.mjs';
+import {resolveFormat,resolveResolution,encoderArgs,outputPath} from './export-options.mjs';
+let trace=[];const gradient={addColorStop(){}};
+const ctx=new Proxy({}, {set(o,k,v){o[k]=v;trace.push(['set',k,typeof v==='object'?'object':v]);return true;},get(o,k){if(k in o)return o[k];if(k==='createImageData')return(w,h)=>({data:new Uint8ClampedArray(w*h*4)});if(k==='measureText')return s=>({width:s.length*8});if(k==='createPattern')return()=> 'pattern';if(k==='createLinearGradient'||k==='createRadialGradient')return()=>gradient;return(...args)=>{for(const a of args)if(typeof a==='number')assert.ok(Number.isFinite(a),k+' nonfinite');trace.push([k,...args.map(a=>typeof a==='object'?'object':a)]);};}});
+const canvas=()=>({getContext:()=>ctx});const sandbox={window:{},document:{createElement:canvas},console};vm.runInNewContext(fs.readFileSync(new URL('public/argon-engine.js',import.meta.url),'utf8'),sandbox);
+const Engine=sandbox.window.ArgonEngine,e=new Engine(canvas());e.ready=true;e.charImg={naturalWidth:1600,naturalHeight:1600};e.fxBuffers={invertCanvas:{},cyanGhost:{},magentaGhost:{}};
+const world=e.drawWorld;let states=[];e.drawWorld=function(c,p,k,g,inv){states.push({...k});return world.call(this,c,p,k,g,inv);};
+for(const p of [.172,.445,.658,.855]){states=[];e.renderPhase(p);assert.equal(states.length,1);for(const key of ['surge','slashIntensity','splitIntensity','counterIntensity','shakeX','shakeY','zoomKick'])assert.equal(states[0][key],0,key);}
+trace=[];e.renderPhase(0);const start=JSON.stringify(trace);trace=[];e.renderPhase(1);assert.equal(JSON.stringify(trace),start,'phase 0 and 1 differ');
+const pairs=[['beat1Shockwave','surge',.172],['beat2Slash','slashIntensity',.445],['beat3Shutter','splitIntensity',.658],['beat4CounterSlash','counterIntensity',.855]];
+for(const [flag,key,p] of pairs){e.setConfig({...Engine.QUIET_PRESET,[flag]:true});states=[];e.renderPhase(p);assert.ok(states[0][key]>0);assert.equal(states[0].shakeX,0);}
+e.setConfig({...Engine.MINIMAL_PRESET,charFloat:false,charOffsetX:123});const a=e.computeGeometry(0),b=e.computeGeometry(.5);assert.equal(a.charRect.x,b.charRect.x);assert.equal(a.charRect.y,b.charRect.y);assert.equal(a.charRect.x,691);
+e.setConfig(Engine.ORIGINAL_PRESET);for(const p of [0,.172,.445,.658,.855,.999])e.renderPhase(p);
+assert.deepEqual(JSON.parse(JSON.stringify(Engine.CORNER_PRESET)),corner);
+assert.equal(preset({}).transparentBg,false);
+assert.equal(preset({}).sceneScale,1);
+for(const bad of [{sceneScale:.24},{sceneScale:1.01},{sceneX:961},{sceneY:-541},{sceneX:NaN},{transparentBg:1},{edgeFeather:'true'},{hudLayout:'invalid'}])assert.throws(()=>preset(bad));
+assert.equal(preset({sceneX:960,sceneY:540,hudLayout:'topRight'}).hudLayout,'topRight');
+// Independent contexts distinguish native vector rendering from optional feather compositing.
+const calls=[],contexts=[];
+function surface(){
+ const id=contexts.length,stack=[];let state={globalCompositeOperation:'source-over'};
+ const c=new Proxy({}, {set(o,k,v){state[k]=v;return true;},get(o,k){
+   if(k in state)return state[k];
+   if(k==='save')return()=>stack.push({...state});
+   if(k==='restore')return()=>{state=stack.pop();};
+   if(k==='createImageData')return(w,h)=>({data:new Uint8ClampedArray(w*h*4)});
+   if(k==='measureText')return s=>({width:s.length*8});
+   if(k==='createLinearGradient'||k==='createRadialGradient')return(...args)=>{calls.push({id,k,args});return {addColorStop(...stops){calls.push({id,k:'stop',args:stops});}};};
+   return(...args)=>{calls.push({id,k,args,state:{...state}});};
+ }});
+ contexts.push(c);return {getContext(type,opts){if(id<2)assert.equal(opts.alpha,true);return c;}};
+}
+const box={window:{},document:{createElement:surface},console};
+vm.runInNewContext(fs.readFileSync(new URL('public/argon-engine.js',import.meta.url),'utf8'),box);
+const ce=new box.window.ArgonEngine(surface(),corner);ce.ready=true;ce.charImg=e.charImg;ce.fxBuffers=e.fxBuffers;
+const render=(config)=>{ce.setConfig({...corner,...config});calls.length=0;ce.renderPhase(0);return calls.filter(x=>x.id===0);};
+assert.equal(corner.edgeFeather,false);
+assert.equal(corner.transparentBg,true);
+assert.equal(corner.sceneScale,.50);
+assert.equal(corner.hudText,true);
+assert.equal(corner.hudLayout,'topRight');
+assert.ok(preset(JSON.parse(fs.readFileSync(new URL('preset.json',import.meta.url),'utf8'))));
+const has=(id,k,args)=>calls.some(x=>x.id===id&&x.k===k&&JSON.stringify(x.args)===JSON.stringify(args));
+let main=render({paperGrain:true,conveyorRibbons:true});
+assert.equal(main[0].k,'setTransform');assert.equal(main[1].k,'clearRect');
+assert.ok(has(0,'translate',[960,540]));
+assert.ok(has(0,'scale',[.5,.5]));
+assert.ok(!calls.some(x=>x.id===1),'default must not draw on offscreen canvas');
+assert.ok(!main.some(x=>x.k==='drawImage'&&x.args[0]===ce.offscreen));
+assert.ok(main.some(x=>x.state?.globalCompositeOperation==='destination-out'));
+assert.ok(!calls.some(x=>['destination-in','multiply'].includes(x.state?.globalCompositeOperation)));
+for(const point of [[4260,-2450],[4320,-2720],[4352,-2720],[1920,-87],[4515,-2682],[4515,-2700],[1696,16]])assert.ok(has(0,'lineTo',point),'missing extended vertex '+point);
+assert.ok(has(0,'fillRect',[-3200,-260,6400,56]));
+assert.ok(has(0,'fillRect',[-3200,238,6400,34]));
+assert.ok(has(0,'rect',[-3200,-204,6400,12]));
+assert.ok(has(0,'lineTo',[2320,52]),'cyan blade and clip extend by 400');
+assert.equal(main.filter(x=>x.k==='lineTo'&&x.args[0]===2320&&x.args[1]===52).length,2);
+main=render({sceneScale:.25,sceneX:-100,sceneY:80});
+assert.ok(has(0,'translate',[1340,890]));assert.ok(has(0,'scale',[.25,.25]));
+assert.ok(!calls.some(x=>x.id===1));
+main=render({edgeFeather:true,hudLayout:'classic'});
+assert.deepEqual(main.map(x=>x.k),['setTransform','clearRect','drawImage']);
+assert.equal(main[2].args[0],ce.offscreen);
+assert.deepEqual(main[2].args.slice(1),[960,540,960,540]);
+assert.ok(calls.some(x=>x.id===1&&x.state?.globalCompositeOperation==='destination-out'));
+assert.equal(calls.filter(x=>x.id===1&&x.k==='fillRect'&&x.state?.globalCompositeOperation==='destination-in').length,2);
+assert.ok(has(1,'createLinearGradient',[0,0,0,160]));
+assert.ok(has(1,'createLinearGradient',[0,0,220,0]));
+assert.equal(calls.filter(x=>x.k==='stop'&&x.args[0]===0&&x.args[1]==='rgba(0,0,0,0)').length,2);
+main=render({edgeFeather:true,hudLayout:'topRight'});
+assert.equal(main[1].k,'clearRect');assert.equal(main[2].k,'drawImage');assert.ok(main.some(x=>x.k==='translate'&&x.args[0]===1492),'topRight HUD renders on main canvas after feather');
+render({sceneScale:1,edgeFeather:true});assert.ok(!calls.some(x=>x.id===1));
+main=render({transparentBg:false,themeMode:'dark',edgeFeather:true});
+assert.equal(main[2].k,'fillRect');assert.equal(main[2].state.fillStyle,'#0F1224');
+assert.ok(!calls.some(x=>x.id===1));
+assert.ok(!calls.some(x=>['destination-in','destination-out'].includes(x.state?.globalCompositeOperation)));
+for(const edgeFeather of [false,true]) {
+ ce.setConfig({...corner,edgeFeather});
+ calls.length=0;ce.renderPhase(0);const first=JSON.stringify(calls);
+ calls.length=0;ce.renderPhase(1);assert.equal(JSON.stringify(calls),first);
+}
+e.setConfig(Engine.CORNER_PRESET);
+for(const p of [.172,.445,.658,.855]){states=[];e.renderPhase(p);for(const k of ['surge','slashIntensity','splitIntensity','counterIntensity','shakeX','shakeY','zoomKick'])assert.equal(states[0][k],0);}
+trace=[];e.renderPhase(0);const cornerStart=JSON.stringify(trace);trace=[];e.renderPhase(1);assert.equal(JSON.stringify(trace),cornerStart);
+assert.equal(resolveFormat('','',corner),'webm');assert.equal(resolveFormat('','x.mp4',corner),'mp4');
+assert.equal(resolveFormat('','',{}),'mp4');assert.throws(()=>resolveFormat('gif','',corner));assert.throws(()=>resolveFormat('mp4','x.webm',corner));
+const enc=encoderArgs('webm',30,'test.webm');for(const [k,v] of [['-c:v','libvpx-vp9'],['-auto-alt-ref','0'],['-row-mt','1'],['-cpu-used','4']])assert.equal(enc[enc.indexOf(k)+1],v);
+assert.ok(enc.includes('yuva420p'));assert.ok(outputPath('.', 'webm').endsWith('argon-gemini-transparent-1080p.webm'));
+assert.deepEqual(resolveResolution('1440p'),{id:'1440p',width:2560,height:1440,label:'2K QHD (2560×1440)'});
+assert.throws(()=>resolveResolution('720p'));
+assert.equal(encoderArgs('webm',60,'t.webm','1440p')[encoderArgs('webm',60,'t.webm','1440p').indexOf('-s')+1],'2560x1440');
+assert.equal(encoderArgs('mp4',60,'t.mp4','2160p')[encoderArgs('mp4',60,'t.mp4','2160p').indexOf('-s')+1],'3840x2160');
+assert.ok(outputPath('.','webm','1440p').endsWith('argon-gemini-transparent-1440p.webm'));
+assert.ok(outputPath('.','mp4','2160p').endsWith('argon-gemini-2160p-60fps.mp4'));
+const hiId=contexts.length,hiCanvas=surface();
+const he=new box.window.ArgonEngine(hiCanvas,corner,{width:2560,height:1440});he.ready=true;he.charImg=e.charImg;he.fxBuffers=e.fxBuffers;
+assert.equal(hiCanvas.width,2560);assert.equal(hiCanvas.height,1440);assert.equal(he.offscreen.width,2560);assert.equal(he.offscreen.height,1440);
+calls.length=0;he.renderPhase(0);
+const hiMain=calls.filter(x=>x.id===hiId);
+assert.deepEqual(hiMain[1].args,[0,0,2560,1440]);
+assert.equal(hiMain[2].k,'setTransform');assert.ok(Math.abs(hiMain[2].args[0]-2560/1920)<1e-6);
+const result={quietBeatSignals:'all zero at four peaks',seam:'phase 0 and 1 drawing commands identical',beatToggles:'individually active; camera remains disabled',geometry:'float disable and horizontal offset passed',original:'all four beats execute without invalid coordinates',limitation:'Canvas mock validates commands, not browser pixels or actual FPS'};
+Object.assign(result,{corner:'defaults, zero impact and loop seam passed',composition:'native main-canvas vectors, extended geometry, bottom-right anchor and offsets passed',transparency:'cutouts, no grain, two feather masks and opaque fallback passed',export:'format inference and VP9 alpha arguments passed'});
+console.log(result);

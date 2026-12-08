@@ -1,0 +1,18 @@
+{
+  "customCss": "on",
+  "palette": "obsidian",
+  "themeOverride": "light",
+  "lightPreset": "crystal",
+  "darkAuraStyle": "neon",
+  "homeLayout": "studio",
+  "homeMode": "studio",
+  "homeRipple": true,
+  "homeGlow": true,
+  "composerRestyle": true,
+  "composer": "on",
+  "smoothCaret": true,
+  "accentTone": "follow",
+  "cornerStyle": "balanced",
+  "ambientIntensity": "35",
+  "darkAura": "subtle"
+}

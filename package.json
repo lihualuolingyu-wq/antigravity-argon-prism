@@ -1,0 +1,17 @@
+{
+  "name": "antigravity-argon-prism",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "apply": "node scripts/apply.mjs",
+    "restore": "node scripts/restore.mjs",
+    "studio": "node argon-studio/server.mjs",
+    "bake": "node argon-studio/bake.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

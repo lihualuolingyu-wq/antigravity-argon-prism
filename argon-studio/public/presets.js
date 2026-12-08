@@ -1,0 +1,6 @@
+const LOOP_MS=16000;
+const QUIET_PRESET=Object.freeze({"cameraShake":false,"charGlitch":false,"beat1Shockwave":false,"beat2Slash":false,"beat3Shutter":false,"beat4CounterSlash":false,"charFloat":true,"floatAmp":0.65,"charOffsetX":0,"halo":true,"weldingArc":true,"sparkIntensity":0.85,"bgArchitecture":true,"conveyorRibbons":true,"fgBlades":true,"hudText":true,"hudBarcode":true,"hudLayout":"classic","paperGrain":true,"themeMode":"light","transparentBg":false,"sceneScale":1,"sceneX":0,"sceneY":0,"edgeFeather":false,"modelName":"ARGON","modelNumber":"04"});
+const CORNER_PRESET=Object.freeze({...QUIET_PRESET,transparentBg:true,sceneScale:0.50,sceneX:0,sceneY:0,edgeFeather:false,paperGrain:false,hudBarcode:false,conveyorRibbons:false,hudLayout:'topRight'});
+const MINIMAL_PRESET=Object.freeze({...QUIET_PRESET,bgArchitecture:false,conveyorRibbons:false,fgBlades:false,hudText:false,hudBarcode:false,weldingArc:false});
+const ORIGINAL_PRESET=Object.freeze({...QUIET_PRESET,cameraShake:true,charGlitch:true,beat1Shockwave:true,beat2Slash:true,beat3Shutter:true,beat4CounterSlash:true,floatAmp:1,sparkIntensity:1});
+globalThis.ArgonPresets={LOOP_MS,QUIET_PRESET,CORNER_PRESET,MINIMAL_PRESET,ORIGINAL_PRESET};

@@ -1,0 +1,42 @@
+Multi-license distribution / 多协议总览
+
+prism-patch/: GPL-3.0-only; see prism-patch/LICENSE.
+Derived from RMvdesi/obsidian-prism v1.0.9-beta.6.
+https://github.com/RMvdesi/obsidian-prism
+
+argon-studio/: CC BY-NC 4.0; see argon-studio/LICENSE.
+Derived from ricedebucat-glitch/h5-wallpapers (argon-gemini).
+https://github.com/ricedebucat-glitch/h5-wallpapers
+Noncommercial use only / 仅限非商业使用。
+
+scripts/, presets/, extras/, docs/, test/ and root documents: MIT License
+for this project's original contributions. Existing upstream rights are not
+relicensed: presets/custom.css is a verbatim copy of the GPL-3.0-only overlay
+and remains GPL-3.0-only. Third-party portions retain their original terms.
+extras/context-guard-dark-fix/ contains only an original MIT targeted patcher
+and its documentation; no original context-guard code is distributed.
+该目录仅包含纯原创 MIT 精准补丁及说明，不分发 context-guard 原代码。
+This distribution as a whole is not MIT-only; the studio's noncommercial
+restriction does not apply to independent MIT code.
+
+MIT License
+
+Copyright (c) 2026 antigravity-argon-prism contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

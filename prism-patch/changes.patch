@@ -1000,26 +1000,75 @@ index 69d87a7..ed5502d 100644
      if (!rm || rm.parked || rm.mode !== 'home') return;
      tideAt = nowOf(); rm.aura.reach = 0.2; rm.aura.strength = 0.32;
 diff --git a/prism-rim-canvas.js b/prism-rim-canvas.js
-index 5434015..72ceda7 100644
+index 33e74a5..2c3db6f 100644
 --- a/prism-rim-canvas.js
 +++ b/prism-rim-canvas.js
-@@ -310,11 +310,13 @@
+@@ -23,7 +23,7 @@
+   const dis = (e) => !e || e.isConnected === false, gbr = (e) => e?.getBoundingClientRect?.();
+   const addS = (g, a) => { for (let i = 0; i < a.length; i += 2) g.addColorStop(a[i], a[i + 1]); return g; };
+   const radG = (ctx, x, y, r, st) => addS(ctx.createRadialGradient(x, y, 0, x, y, r), st);
+-  const palS = (g, tk, dk, ws) => { for (const [o, c] of (ws ? (dk ? ws : ws.slice(1).map((s, i) => [[0, .28, .58, .86, 1][i], s[1]])) : (RIM_PALETTES[tk] || RIM_PALETTES.default)[dk ? 'dark' : 'light'])) g.addColorStop(o, c); return g; };
++  const palS=(g,tk,dk,ws)=>{for(const[o,c]of(ws?(dk?ws:ws.slice(1).map((s,i)=>[[0,.28,.58,.86,1][i],s[1]])):(RIM_PALETTES[tk]||RIM_PALETTES.default)[dk?'dark':'light']))g.addColorStop(o,c);return g};
+   const rg = (c, a) => `rgba(${c},${a.toFixed(4)})`;
+   const boxOf = (cx, cy, r, w, h) => [cx > r ? (cx - r) | 0 : 0, cy > r ? (cy - r) | 0 : 0, mn(w, cl(cx + r)), mn(h, cl(cy + r))];
+   const CS = 'data-ag-cs-', PB = CS + 'prism-box', PM = CS + 'prism-mirror', RF = CS + 'prism-reflect', CV_A = CS + 'prism-cv', CV_C = 'ag-cs-prism-rim-cv', CV_S = '.' + CV_C, WA = 'data-ag-prism-wallpaper';
+@@ -109,7 +109,7 @@
+     const zCv = (c) => { if (c) { if (c.width || c.height) c.width = c.height = 0; if (c.style) { c.style.display = 'none'; c.style.visibility = ''; c.style.opacity = ''; } } };
+     const zEnt = (e, all) => { if (e && (all || e.cl)) { e._s = ''; e._gc = null; e.cl = true; zCv(e.cv); } };
+     const rstBr = () => { for (const e of pB) e.br = -1; }, offRim = () => { clrRaf(); clrAll(1); }, hidRim = () => { clrRaf(); shrinkRims(1); };
+-    const cGrad = (e, slot, key, build) => { const c = e._gc || (e._gc = Object.create(null)), h = c[slot]; return h && h.k === key ? h.g : (c[slot] = { k: key, g: build() }).g; };
++    const cGrad=(e,slot,key,build)=>{const c=e._gc||(e._gc=Object.create(null)),h=c[slot];return h&&h.k===key?h.g:(c[slot]={k:key,g:build()}).g};
+     const shrinkRims = (all) => {
+       clrIdle(); rstP();
+       if (!all && dead()) return;
+@@ -190,8 +190,8 @@
+       sA(h, CV_A, '1'); return { cv, ctx };
+     };
+ 
+-    const strokeRR = (c, x, y, w, h, r) => { c.beginPath(); if (isFn(c.roundRect)) { c.roundRect(x, y, w, h, r); return; } const cr = mx(0, mn(r, w * .5, h * .5)); c.moveTo(x + cr, y); c.arcTo(x + w, y, x + w, y + h, cr); c.arcTo(x + w, y + h, x, y + h, cr); c.arcTo(x, y + h, x, y, cr); c.arcTo(x, y, x + w, y, cr); c.closePath(); };
+-    const traceGhost = (c, s) => { c.beginPath(); const p = [0, 0, 0, 13.8, 3.6, 10.5, 6.1, 15.6, 8, 14.7, 5.5, 9.6, 10.1, 9.6]; c.moveTo(0, 0); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i] * s, p[i + 1] * s); c.closePath(); };
++    const strokeRR=(c,x,y,w,h,r)=>{c.beginPath();if(isFn(c.roundRect)){c.roundRect(x,y,w,h,r);return}const cr=mx(0,mn(r,w*.5,h*.5));c.moveTo(x+cr,y);c.arcTo(x+w,y,x+w,y+h,cr);c.arcTo(x+w,y+h,x,y+h,cr);c.arcTo(x,y+h,x,y,cr);c.arcTo(x,y,x+w,y,cr);c.closePath()};
++    const traceGhost=(c,s)=>{c.beginPath();const p=[0,0,0,13.8,3.6,10.5,6.1,15.6,8,14.7,5.5,9.6,10.1,9.6];c.moveTo(0,0);for(let i=2;i<p.length;i+=2)c.lineTo(p[i]*s,p[i+1]*s);c.closePath()};
+ 
+     const drawRefl = (e, ctx, gx, gy, w, h, dpr, dark, effA, rW, rH, lx, ly) => {
+       if ((rW || 0) * (rH || 0) > 120000) return;
+@@ -223,11 +223,13 @@
        if (dragOff()) return true;
        if (!e || !e.ctx || !e.cv || !e.rect) return false;
        if (!active || amb <= 0.001) { clrEnt(e); return true; }
--      const isM = !!e.mm, isRB = !isM && !!e.rb, isRT = !isM && !!e.rt, ip = e.ip || 0, wpA = wpOn(), actWp = wpA ? wpSpec : null;
-+      const isM = !!e.mm, isRB = !isM && !!e.rb, isRT = !isM && !!e.rt, ip = e.ip || 0, wpA = wpOn();
+-      const isM = !!e.mm, isRB = !isM && !!e.rb, isRT = !isM && !!e.rt, ip = e.ip || 0, sbR = isRB && !ip, wpA = wpOn(), actWp = wpA ? wpSpec : null;
++      const isM = !!e.mm, isRB = !isM && !!e.rb, isRT = !isM && !!e.rt, ip = e.ip || 0, sbR = isRB && !ip, wpA = wpOn();
 +      const accOvr = !dark && (toneKey === 'cobalt' || toneKey === 'iris' || toneKey === 'amber' || toneKey === 'mono');
 +      const actWp = wpA && !accOvr ? wpSpec : null;
        const effA = mx(0, mn(1, amb * (!isM && toneKey === 'mono' ? (actWp ? 0.96 : 0.58) : 1)));
        if (!isRB && !isRT) {
-         const dEdge = Math.hypot(lx < 0 ? -lx : lx > e.rect.width ? lx - e.rect.width : 0, ly < 0 ? -ly : ly > e.rect.height ? ly - e.rect.height : 0);
+         const dEdge = edgeD(lx, ly, e.rect.width, e.rect.height);
 -        const maxDrawR = isM ? mx(radius, dark ? 210 : 200) : (dark && actWp ? radius * 1.16 : radius);
 +        const maxDrawR = isM ? mx(radius, dark ? 210 : 200) : ((actWp || (!dark && wpA)) ? radius * 1.16 : radius);
          if (dEdge >= maxDrawR) { clrEnt(e); return true; }
        }
        let aR = 0;
-@@ -433,6 +435,12 @@
+@@ -253,7 +255,7 @@
+       const ctx = e.ctx;
+       ctx.clearRect(0, 0, w, h);
+       const padOff = ip * 0.5, gx = (lx + padOff) * dpr, gy = (ly + padOff) * dpr, gr = radius * dpr;
+-      const inset = (ip ? 1 : sbR ? 0.5 : 0.75) * dpr, rw = mx(2, w - inset * 2), rh = mx(2, h - inset * 2), rr = mn(rw * 0.5, rh * 0.5, mx(0, cssR - (sbR ? 0.5 : 0)) * dpr);
++      const inset=(ip?1:sbR?0.5:0.75)*dpr,rw=mx(2,w-inset*2),rh=mx(2,h-inset*2),rr=mn(rw*0.5,rh*0.5,mx(0,cssR-(sbR?0.5:0))*dpr);
+       const prevA = ctx.globalAlpha, resA = () => { ctx.globalAlpha = prevA ?? 1; return true; };
+       const canS = isFn(ctx.save), canClip = canS && isFn(ctx.clip), canTr = canS && isFn(ctx.translate) && isFn(ctx.restore);
+       const clipBox = (x, y, cw, ch, cr, drawFn) => { ctx.save(); strokeRR(ctx, x, y, cw, ch, cr); ctx.clip(); drawFn(); ctx.restore(); };
+@@ -300,8 +302,8 @@
+           strokeRad(isRT ? 'rt' : 'rb', `${grR}|${tkK}`, gx, gyR, grR, (dark ? (actWp ? 1.2 : 1.15) : sbR ? 1.25 : 1.4) * dpr, aR, mkPal);
+           if (canClip) {
+             clipBox(inset, inset, rw, rh, rr, () => {
+-              const wh = mn(rh * (sbR ? .36 : 1), (isRT ? 16 : 14) * dpr), wr = mx(grR * (dark ? .72 : .76), (dark ? 160 : 150) * dpr), wy = isRT ? -2 * dpr : h + 2 * dpr;
+-              const yTop = isRT ? inset : mx(0, h - wh), wa = (isRT ? (dark ? .085 : .09) : (dark ? .032 : .045)) * aR, wc = dark ? W : LB, w1 = `rgba(${wc},1)`, w0 = rz(wc);
++              const wh=mn(rh*(sbR?.36:1),(isRT?16:14)*dpr),wr=mx(grR*(dark?.72:.76),(dark?160:150)*dpr),wy=isRT?-2*dpr:h+2*dpr;
++              const yTop=isRT?inset:mx(0,h-wh),wa=(isRT?(dark?.085:.09):(dark?.032:.045))*aR,wc=dark?W:LB,w1=`rgba(${wc},1)`,w0=rz(wc);
+               if (canTr) {
+                 ctx.globalAlpha = wa;
+                 const sc = isRT && isFn(ctx.scale) && wr > 0 && wh > 0;
+@@ -346,6 +348,12 @@
            ctx.strokeStyle = canTr ? cGrad(e, 'nmc', `${crR}`, () => mkC(0, 0, crR)) : mkC(gx, gy, crR);
            st2(1.15, nmA);
          });
@@ -1032,7 +1081,59 @@ index 5434015..72ceda7 100644
        } else strokeRad('nm', `${gr}|${tkK}`, gx, gy, gr, (dark ? 1.45 : 1.55) * dpr, nmA, mkPal);
        return resA();
      };
-
+@@ -368,7 +376,7 @@
+       const v = T(() => parseFloat(getComputedStyle(el).borderTopLeftRadius || ''));
+       return Number.isFinite(v) && v >= 0 ? v : fb;
+     };
+-    const spOk = (e) => !dis(e) && !isSk(e) && !e.hidden && ga(e, 'aria-hidden') !== 'true' && ga(e, 'data-state') !== 'closed' && ga(e, 'aria-expanded') !== 'false' && e.style?.display !== 'none' && e.style?.visibility !== 'hidden' && !/(?:^|\s)(?:hidden|sr-only|grid-rows-\[0fr\]|h-0|max-h-0)(?:\s|$)/.test(e.className || '');
++    const spOk=(e)=>!dis(e)&&!isSk(e)&&!e.hidden&&ga(e,'aria-hidden')!=='true'&&ga(e,'data-state')!=='closed'&&ga(e,'aria-expanded')!=='false'&&e.style?.display!=='none'&&e.style?.visibility!=='hidden'&&!/(?:^|\s)(?:hidden|sr-only|grid-rows-\[0fr\]|h-0|max-h-0)(?:\s|$)/.test(e.className||'');
+     const inVp = (r) => !!(r && r.width >= 4 && r.height >= 4 && r.bottom > 0 && r.right > 0 && r.top < (G.innerHeight || 900) && r.left < (G.innerWidth || 1440));
+     const isVis = (on, br) => on && (!br || (br.width >= 4 && br.height >= 4)) ? 1 : 0;
+     const spIo = () => {
+@@ -502,7 +510,7 @@
+     const SB_SEL = 'aside,' + SB_SPLIT + ',[data-testid="conversation-row-sidebar"],[data-testid="project-header"],[data-hover-card-popup]';
+     let sbT = null, sbR = false, sbAt = 0;
+     const inSb = (t, now) => (t && t === sbT && now - sbAt < 120) ? sbR : (sbT = t || null, sbAt = now, sbR = !!T(() => t?.closest?.(SB_SEL)));
+-    const farRect = (e, d, px0 = ptr.x, py0 = ptr.y) => { const r = e?.rect; return !!(r && !dis(e.box) && (r.width < 4 || r.height < 4 || px0 < r.left - d || px0 > r.right + d || py0 < r.top - d || py0 > r.bottom + d)); };
++    const farRect=(e,d,px0=ptr.x,py0=ptr.y)=>{const r=e?.rect;return!!(r&&!dis(e.box)&&(r.width<4||r.height<4||px0<r.left-d||px0>r.right+d||py0<r.top-d||py0>r.bottom+d))};
+     const farAll = (px0 = ptr.x, py0 = ptr.y) => rectAt > 0 && pB.every((e) => e.cl && farRect(e, 360, px0, py0)) && (!oE || (oE.cl && farRect(oE, 200, px0, py0)));
+     const onPointerMove = (ev) => {
+       if (dead() || isWB()) return;
+@@ -559,9 +567,9 @@
+     const mountMissing = () => { let n = 0; for (const b of qsa(`[${PB}="1"]`)) if (!dis(b) && ga(b, CV_A) !== '1') { ensureCv(b); n = 1; } return n; };
+     const mountNewBoxes = () => { rstD(1); if (!dead() && !offOrHide()) gM(() => { prOrp(0); mountMissing(); if (!isWB() && !dragOff() && (ptrIn() || hasLitRim())) { drawAt = 0; schedRaf(); } }); };
+     const rescanNow = () => { rstD(1); clrSb(); readWpSpec(); if (!dead() && !offOrHide()) { const now = pNow(); rfBox(now, ptrIn()); rectAt = ptrIn() ? now : 0; wake(); } };
+-    const markDirty = (deferRaf) => { pD = true; rectAt = 0; clrSb(); rstBr(); rstP(); if (dead()) return; if (deferRaf && raf) { clrRaf(); schedRaf(); } syncSp(0); gM(() => { prOrp(0); if (!isRimOn()) return offRim(); if (!deferRaf && canDraw() && mountMissing()) { rectAt = drawAt = 0; schedRaf(); } }); };
++    const markDirty=(deferRaf)=>{pD=true;rectAt=0;clrSb();rstBr();rstP();if(dead())return;if(deferRaf&&raf){clrRaf();schedRaf()}syncSp(0);gM(()=>{prOrp(0);if(!isRimOn())return offRim();if(!deferRaf&&canDraw()&&mountMissing()){rectAt=drawAt=0;schedRaf()}})};
+     const syncRimHook = alive(rescanNow);
+-    const setSyncHook = (on) => { const w = winOf(); for (const t of w && w !== G ? [G, w] : [G]) T(() => { if (on) t.__agPrismRimSync = syncRimHook; else if (t.__agPrismRimSync === syncRimHook) delete t.__agPrismRimSync; }); };
++    const setSyncHook=(on)=>{const w=winOf();for(const t of w&&w!==G?[G,w]:[G])T(()=>{if(on)t.__agPrismRimSync=syncRimHook;else if(t.__agPrismRimSync===syncRimHook)delete t.__agPrismRimSync})};
+     setSyncHook(1);
+     const teardown = () => {
+       setSyncHook(0); clrRaf(); emitComp(null); bindEv('removeEventListener'); shrinkRims(1); trkCvs.clear(); clrSb(); rectAt = 0;
+diff --git a/src/channels/builders-ch18-ch19.cjs b/src/channels/builders-ch18-ch19.cjs
+index aa6cb8b..d8471aa 100644
+--- a/src/channels/builders-ch18-ch19.cjs
++++ b/src/channels/builders-ch18-ch19.cjs
+@@ -387,7 +387,7 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
+     const hashJson = serializeJsonForEval(targetHash);
+     const runtimeHashJson = serializeJsonForEval(runtimeCodeHash);
+ 
+-    return tagChannelExpressionHash(`(() => {
++    const expression = `(() => {
+   try {
+ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
+     const cleanupCustomAssets = () => {\n      ${CUSTOM_ASSETS_CLEANUP_BODY}\n    };
+@@ -451,7 +451,8 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
+     const msg = String((err && err.message) || err).slice(0, 300);
+     return { ok: false, status: 'error', channel: 'customAssets', message: msg, error: msg, stack: String((err && err.stack) || '').slice(0, 600) };
+   }
+-})()`, targetHash);
++})()`;
++    return tagChannelExpressionHash(minifySingleSource(expression, { allowMemberProps: false }), targetHash);
+   }
+ 
+   return {
 diff --git a/src/channels/builders-wallpaper.cjs b/src/channels/builders-wallpaper.cjs
 index 093dec5..4239001 100644
 --- a/src/channels/builders-wallpaper.cjs
@@ -1049,7 +1150,30 @@ index 093dec5..4239001 100644
          try { existing.sync?.(); } catch {}
          mountSettingsSlot();
          return { ok: true, reused: true, codeHash: targetHash };
-
+diff --git a/src/daemon/module-lifecycle-service.mjs b/src/daemon/module-lifecycle-service.mjs
+index 6ae351c..b543407 100644
+--- a/src/daemon/module-lifecycle-service.mjs
++++ b/src/daemon/module-lifecycle-service.mjs
+@@ -33,7 +33,6 @@ const has = Object.hasOwn;
+ const isObj = (v) => Boolean(v && typeof v === 'object' && !Array.isArray(v));
+ const trim = (v) => (typeof v === 'string' ? v.trim() : '');
+ const resOpt = (v) => (trim(v) ? path.resolve(v.trim()) : '');
+-const isPreTheme = (v) => v === 'auto' || v === 'dark' || v === 'light';
+ const isSceneMedia = (v) => v === 'scene' || v === 'live-scene';
+ const isSceneSlot = (s) => isObj(s) && (isSceneMedia(s.mediaType) || s.bakedScene === true || s.source?.mediaType === 'scene' || s.source?.bakedScene === true);
+ const modErr = (code, msg) => Object.assign(new Error(msg), { code });
+@@ -420,11 +419,6 @@ export function disableModule(baseDir, moduleId, currentCfg = null, opts = {}) {
+     nextCfg.features = withFeat(cfg, 'wallpaper', false);
+     patchFiles(findWpConfigs(roots, opts), WP_FILE, writes, (c) => {
+       remSide.wallpaperEnabled = c.enabled !== false;
+-      if (isPreTheme(c.preWallpaperTheme) && cfg.themeOverride !== c.preWallpaperTheme && !has(remCfg, 'themeOverride')) {
+-        remCfg.themeOverride = cfg.themeOverride ?? 'auto';
+-        nextCfg.themeOverride = c.preWallpaperTheme;
+-        undoExtra = { themeOverride: cfg.themeOverride };
+-      }
+       c.enabled = false;
+     });
+   }
 diff --git a/src/daemon/wallpaper-studio-server.mjs b/src/daemon/wallpaper-studio-server.mjs
 index f9e7599..cf1746a 100644
 --- a/src/daemon/wallpaper-studio-server.mjs
@@ -1064,7 +1188,6 @@ index f9e7599..cf1746a 100644
    } else if (result && result.ok && studioPort > 0) {
      result = attachStudioMetaToResult(result, studioPort, { themeOverride, hostTheme, studioToken });
    }
-
 diff --git a/src/daemon/wallpaper-theme-rpc.mjs b/src/daemon/wallpaper-theme-rpc.mjs
 index 581afe1..b6dbb1f 100644
 --- a/src/daemon/wallpaper-theme-rpc.mjs
@@ -1123,14 +1246,13 @@ index 581afe1..b6dbb1f 100644
        await svc.reconcileActiveLiveScene('theme-switch', { activeTheme: 'dark' }).catch(() => null);
      }
    } catch {}
-
 diff --git a/src/runtime/theme-toggle.js b/src/runtime/theme-toggle.js
-index d961c19..5d3e6b1 100644
+index 84c99f9..4eb251a 100644
 --- a/src/runtime/theme-toggle.js
 +++ b/src/runtime/theme-toggle.js
 @@ -21,6 +21,7 @@
    const TC = 'theme-dark|theme-light|dark|light|dark-theme|light-theme'.split('|');
-   const NT = 'no-transitions';
+   const NT = 'ag-th-sw';
    const CS = 'color-scheme';
 +  const DT = 'data-theme';
  
@@ -1236,15 +1358,16 @@ index d961c19..5d3e6b1 100644
        const rt = ed ? 'dark' : 'light';
        const d = { mode: nv, resolvedTheme: rt, themeOverride: nv, effectiveTheme: rt, ...(pauseWp ? { pausedWallpaper: true, preWallpaperTheme: preWp } : {}) };
        const g = ++gn, r = bt?.isConnected ? bt.getBoundingClientRect?.() : null, iw = W.innerWidth || 1280, ih = W.innerHeight || 800;
-@@ -161,6 +191,7 @@
+@@ -161,7 +191,7 @@
            if (skipWp) syncWpClient(false);
            else void wpSave(false, preWp);
          }
+-        dom(isWpOn() ? 'dark' : nv, h);
 +        dom(nv, h);
          sO(nv); aR();
          try { W.dispatchEvent?.(new CustomEvent('ag-prism-theme-switch', { detail: { ...d, forceSlotSync: true } })); } catch {}
          if (pauseWp && !skipWp) tst(preWp);
-@@ -237,13 +268,13 @@
+@@ -240,13 +270,13 @@
        sO: (v) => { S.config.themeOverride = v; ok(() => W?.__agPrism?.sync?.({ themeOverride: v })); },
        gL: () => S.lang || S.config.language || 'en', isD: isDead,
        mR: () => (W?.__agPrismReducedMotion ? !!W.__agPrismReducedMotion(D, W) : (!S.config.ignoreReducedMotion && !!ok(() => W.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches))),
@@ -1260,12 +1383,26 @@ index d961c19..5d3e6b1 100644
        hasBtn: () => ctl.hasBtn(),
        dispose: () => ctl.dispose(),
      };
-
+diff --git a/src/runtime/titlebar-overlay.js b/src/runtime/titlebar-overlay.js
+index f64f467..5fd15cd 100644
+--- a/src/runtime/titlebar-overlay.js
++++ b/src/runtime/titlebar-overlay.js
+@@ -108,8 +108,8 @@
+     const ga = (k) => h?.getAttribute?.(k);
+     const pal = td ? 'host' : String(opts.palette || 'obsidian'), lp = String(opts.lightPreset || 'crystal'), sId = String(opts.styleId || 'ag-prism-css');
+     const okC = td || pal === 'host' || Boolean(doc?.getElementById?.(sId)?.sheet);
+-    const lv = ga('data-ag-wp-live'), wpOn = !td && (ga('data-ag-prism-wallpaper') === 'on' || lv === '1' || lv === 'dark') && ga('data-ag-prism-wallpaper-hole') !== '1';
+-    const dk = wpOn ? true : (typeof opts.isDark === 'boolean' ? opts.isDark : dDk(doc, win));
++    const lv = ga('data-ag-wp-live'), wpOn = !td && (ga('data-ag-prism-wallpaper') === 'on' || lv === '1' || lv === 'dark' || lv === 'light') && ga('data-ag-prism-wallpaper-hole') !== '1';
++    const dk = typeof opts.isDark === 'boolean' ? opts.isDark : dDk(doc, win);
+     if (td) ub();
+     else {
+       if (bW !== win) {
 diff --git a/stream-choreography.js b/stream-choreography.js
-index 9b4d011..49feace 100644
+index 0993106..96cd1ef 100644
 --- a/stream-choreography.js
 +++ b/stream-choreography.js
-@@ -561,7 +561,7 @@
+@@ -569,7 +569,7 @@
        const h = docOf()?.documentElement;
        if (!h || ga(h, 'data-ag-prism-wallpaper-hole') === '1') return false;
        const lv = ga(h, 'data-ag-wp-live');
@@ -1274,12 +1411,11 @@ index 9b4d011..49feace 100644
      };
  
      const triggerHomeLiftoffRippleBurst = () => {
-
 diff --git a/ui-runtime.js b/ui-runtime.js
-index 51357dc..3748fe6 100644
+index 8036449..5b752c4 100644
 --- a/ui-runtime.js
 +++ b/ui-runtime.js
-@@ -328,10 +328,9 @@ if (pre?.length) Promise.resolve().then(() => !destroyed && (b?.replayRecords ?
+@@ -323,10 +323,9 @@ if (pre?.length) Promise.resolve().then(() => !destroyed && (b?.replayRecords ?
  
  const setAttrIfChanged = (el, name, val) => { if (el && ga(el, name) !== val) sa(el, name, val); };
  const tA = (e, k, on, v = '1') => { if (e) { if (on) setAttrIfChanged(e, k, v); else if (ha(e, k)) ra(e, k); } };
@@ -1291,9 +1427,8 @@ index 51357dc..3748fe6 100644
  const ov = thOv(); if (ov !== 'auto') return ov === 'dark';
  const es = [D.body, de()], hasC = (s) => es.some((e) => spB(s).some((c) => clHas(e, c)));
  if (hasC('theme-light|light-theme|light')) return false;
-
 diff --git a/vendor/prism-dock/dock-bridges.js b/vendor/prism-dock/dock-bridges.js
-index 98bfe7f..ac47b7c 100644
+index 8fdee91..d7fc688 100644
 --- a/vendor/prism-dock/dock-bridges.js
 +++ b/vendor/prism-dock/dock-bridges.js
 @@ -214,8 +214,8 @@ function rHT(d){
@@ -1307,15 +1442,14 @@ index 98bfe7f..ac47b7c 100644
  function rTA(c={},d,w,io={}){
    const W=dW(w),D=dD(d,W),pl=c.palette==='claude'?'warm':(c.palette||'obsidian');
    return{theme:rTh(c,D),lang:rLang(c,D,W),accent:c.accentTone||'follow',darkTone:pl==='warm'?'warm':(pl==='host'?'host':'obsidian'),lightPaper:c.lightPreset==='alabaster'?'alabaster':'crystal',glass:c.performanceMode==='performance'?'solid':'',skin:'',agyDockManaged:!!(io?.agyDockManaged||W?.__agPrismAgyDockManaged||G.__agPrismAgyDockManaged||D?.documentElement?.getAttribute?.('data-agy-dock')==='1')};
-
 diff --git a/vendor/prism-dock/dock-host-trigger.js b/vendor/prism-dock/dock-host-trigger.js
-index a2747d2..7497081 100644
+index 03bfef7..ea350e7 100644
 --- a/vendor/prism-dock/dock-host-trigger.js
 +++ b/vendor/prism-dock/dock-host-trigger.js
-@@ -45,16 +45,14 @@ function createDockHostTrigger(R){
+@@ -46,16 +46,14 @@ function createDockHostTrigger(R){
      for(const n of want)if(!roT.has(n)){ok(()=>rOb.observe(n));roT.add(n);}
    };
-   const ly=()=>{const h=R.h;if(!h||!D)return;const insetPx=mInset(W,D),inFlow=inFl(),hW=inFlow?(rc(h)?.width||rdW()||400):0,bh=mBh(hW),sh=q(D,'.agy-sheet'),ax=q(D,AX)||q(D,'[data-testid="overview-panel-host"]')?.parentNode,a=(S.open&&(S.pinned||bh.fy))?(sh||ax):null,pExist=a?null:(D.getElementById?.('ag-prism-overlay-portal')||q(D,'#ag-prism-overlay-portal')),p=a||pExist||getPortal(D)||D.body,l=S.pinned?'pinned':(S.open&&bh.fy&&a?'pinned':'overlay');S.layout=l;sa(h,'data-dock-layout',l);oA(D.documentElement,YLD,a&&sh&&a===sh?'1':'');const off=l==='overlay'&&S.open&&bh.off>0?bh.off:0;sP(DRO,off>0?off+'px':'');oA(h,'data-dock-yield',off>0?'1':'');sP('--dock-titlebar-inset',insetPx+'px');sW();if(p&&h.parentNode!==p)p.appendChild(h);tC(R.sc,CL,!S.open||l==='pinned');tC(R.sc,'is-open',S.open&&l!=='pinned');if(R.pB){tC(R.pB,ACT,S.pinned);sa(R.pB,'aria-pressed',yn(S.pinned));lb(R.pB,t(S.pinned?'actUnpin':'actPin'));}sRO();};
+   const ly=()=>{const h=R.h;if(!h||!D)return;const insetPx=mInset(W,D),inFlow=inFl(),hW=inFlow?(rc(h)?.width||rdW()||400):0,bh=mBh(hW),sh=q(D,'.agy-sheet'),ax=q(D,AX)||q(D,'[data-testid="overview-panel-host"]')?.parentNode,a=(S.open&&(S.pinned||bh.fy))?(sh||ax):null,pExist=a?null:(D.getElementById?.('ag-prism-overlay-portal')||q(D,'#ag-prism-overlay-portal')),p=a||pExist||getPortal(D)||D.body,l=S.pinned?'pinned':(S.open&&bh.fy&&a?'pinned':'overlay'),yld=!!(a&&sh&&a===sh),rs=findRs(D),rsy=!!(yld&&(insetPx===0||(rs&&q(rs,'[data-testid="toggle-aux-sidebar"]')&&!q(rs,'[data-testid="custom-window-controls"]')))),pinInset=rsy?0:Math.max(0,insetPx-Math.max(0,Math.round(+(rc(a||h)?.top)||0)));S.layout=l;sa(h,'data-dock-layout',l);oA(D.documentElement,YLD,yld?'1':'');oA(D.documentElement,RSY,rsy?'1':'');const off=l==='overlay'&&S.open&&bh.off>0?bh.off:0;sP(DRO,off>0?off+'px':'');oA(h,'data-dock-yield',off>0?'1':'');sP(DTI,insetPx+'px');sP(DPI,l==='pinned'?pinInset+'px':'');sW();if(p&&h.parentNode!==p)p.appendChild(h);tC(R.sc,CL,!S.open||l==='pinned');tC(R.sc,'is-open',S.open&&l!=='pinned');if(R.pB){tC(R.pB,ACT,S.pinned);sa(R.pB,'aria-pressed',yn(S.pinned));lb(R.pB,t(S.pinned?'actUnpin':'actPin'));}sRO();};
 -  const tm=()=>{if(!R.h)return;const a=B.resolveThemeAttrs(S.config,D,W,io),e=wO(D)?'dark':a.theme;S.theme=e;S.lang=a.lang;S.agyDockManaged=a.agyDockManaged;sas(R.h,{'data-theme':e,'data-accent':a.accent,'data-dark-tone':a.darkTone,'data-light-paper':a.lightPaper,'data-skin':a.skin,[OPEN]:S.open?'1':'0'});oA(R.h,'data-glass',a.glass);oA(R.h,'data-agy-dock',a.agyDockManaged?'1':'');const fs=String(S.config?.uiFontSize||'');sP('--ag-dock-font-size',/^(?:12|14|16)px$/.test(fs)?fs:'');if(rH)sa(rH,AL,t('dockResizeLabel'));sS();};
 -  const sHT=(ov,ef)=>{if(R.d)return;const pT=S.theme,pO=S.config.themeOverride,rE=wO(D)?'dark':ef;if(aO(ov))S.config.themeOverride=ov;else if(S.config.themeOverride!=='auto'&&aT(ef))S.config.themeOverride=ef;tm();if(aT(rE)&&S.config.themeOverride==='auto'&&S.theme!==rE){S.theme=rE;sa(R.h,'data-theme',rE);}sS();if(S.theme!==pT||S.config.themeOverride!==pO){uH();if(S.open&&(S.activeTab==='appearance'||S.activeTab==='wallpaper'||S.modifiedOnly))dr({preserveScroll:true});}};
 +  const tm=()=>{if(!R.h)return;const a=B.resolveThemeAttrs(S.config,D,W,io),e=a.theme;S.theme=e;S.lang=a.lang;S.agyDockManaged=a.agyDockManaged;sas(R.h,{'data-theme':e,'data-accent':a.accent,'data-dark-tone':a.darkTone,'data-light-paper':a.lightPaper,'data-skin':a.skin,[OPEN]:S.open?'1':'0'});oA(R.h,'data-glass',a.glass);oA(R.h,'data-agy-dock',a.agyDockManaged?'1':'');const fs=String(S.config?.uiFontSize||'');sP('--ag-dock-font-size',/^(?:12|14|16)px$/.test(fs)?fs:'');if(rH)sa(rH,AL,t('dockResizeLabel'));sS();};
@@ -1333,7 +1467,7 @@ index a2747d2..7497081 100644
    };
    const onHA=(recs)=>{
      const h=D?.documentElement;if(R.d||!h)return;
-@@ -154,7 +152,7 @@ function resetModItem(R,o){
+@@ -155,7 +153,7 @@ function resetModItem(R,o){
    if(o.wpField){
      if(o.wpField==='enabled'){
        const wp=st?.getState?.()?.wallpaper||{},pr=wp.preWallpaperTheme||wp.config?.preWallpaperTheme||'auto';
@@ -1342,9 +1476,8 @@ index a2747d2..7497081 100644
      }
      return Promise.resolve(cW('reset-optics-field',{field:o.wpField==='bottomAura'?'advanced.bottomAura':o.key,slotKey:o.slotKey})).then(async(r)=>{if(r&&r.ok!==false&&st){if(isO(r.config)||isO(r.slots))S.wallpaper=st.setWallpaperState(r);else{await st.setConfigKey(o.key,o.defVal,R.ctx);S.wallpaper=st.getState().wallpaper;}}else if(r&&r.ok===false)shErr(r);rd();});
    }
-
 diff --git a/vendor/prism-dock/dock-shell.js b/vendor/prism-dock/dock-shell.js
-index 9f080d0..b63f86d 100644
+index aa9e5e0..7490883 100644
 --- a/vendor/prism-dock/dock-shell.js
 +++ b/vendor/prism-dock/dock-shell.js
 @@ -25,7 +25,7 @@ const iF=(v)=>typeof v==='function',iS=(v)=>typeof v==='string',iB=(v)=>typeof v
@@ -1361,13 +1494,12 @@ index 9f080d0..b63f86d 100644
   const eTC=()=>{if(dead||!D)return;let s=D.getElementById?.(TRIG_CSS_ID);if(!s){s=el('style',{id:TRIG_CSS_ID,'data-ag-owned':'1'});(D.head||D.documentElement)?.appendChild?.(s);}if(s.textContent!==TRIG_CSS)s.textContent=TRIG_CSS;};
   const R={W,D,B,S,io,ALL_TABS:TABS,h:0,sc:0,pB:0,tC:0,d:0,el:0,m:0,sr:0,dv,bt,ic,t,tabLbl,hidSet:hSet,gMod,clrQ,reenable,switchTab:swT,setPinned:sPn,shErr,empty,reg,qA,eTC,sS,aCfg,sAT,pC:pCf,cW,cD,ts:toast,gS:gSt,uH:()=>uH(),css:()=>css(),dPr:()=>dPr(),init:()=>init(),dr:(o)=>draw(o),tg:(o)=>toggle(o),isD,gB,gT:getTh,isO:iO,yn,ok,ra,oA:(n,k,v)=>(v?sa(n,k,v):ra(n,k)),tC0:tog,wO:isWpOn};
 - const ht=R.ht=hm?.createDockHostTrigger?hm.createDockHostTrigger(R):/* CH20_ELIDE_START */(()=>{let b=0;const P='ag-prism-overlay-portal',p=()=>D.getElementById?.(P)||qs(D,'#'+P)||(D?.body?D.body.appendChild(el('div',{id:P})):0),lay=()=>{if(!host||!D)return;const a=S.pinned&&(qs(D,`[${TI}="aux-pane-split"]`)||qs(D,`[${TI}="overview-panel-host"]`)?.parentNode),r=a||p()||D.body,y=a?'pinned':'overlay';S.layout=y;sa(host,'data-dock-layout',y);r&&host.parentNode!==r&&r.appendChild(host);},thm=()=>{S.theme=isWpOn(D)?'dark':(S.config.themeOverride==='light'?'light':'dark');host&&sas(host,{'data-theme':S.theme,[OPEN]:S.open?'1':'0'});},trig=()=>{const w=qs(D,`[${TI}="pane-titlebar-toolbar"]`);if(!dead&&w){if(!b){b=bt('ag-prism-dock-trigger',{[TI]:'ag-prism-dock-trigger','data-ag-no-i18n':'1',onClick:()=>toggle()});const g=ic('prism',18);g&&b.appendChild(g);}const o=qs(w,`[${TI}="toggle-overview-panel"]`);o&&o.parentNode===w?w.insertBefore(b,o):w.appendChild(b);return 1;}};return{syncInset:()=>36,lay,thm,setThemeMode:m=>{const nx=m==='toggle'?(S.theme==='dark'?'light':'dark'):m;if(isWpOn(D)&&nx==='light'){const h=D?.documentElement;ra(h,'data-ag-prism-wallpaper');ra(h,'data-ag-wp-live');void cW('save-config',{enabled:!1});}pCf({themeOverride:nx});},onThemeSwitch:thm,trig,bindObservers:trig,getTriggerBtn:()=>b,destroy:()=>ok(()=>b?.remove?.())};})()/* CH20_ELIDE_END */;
-+ const ht=R.ht=hm?.createDockHostTrigger?hm.createDockHostTrigger(R):/* CH20_ELIDE_START */(()=>{let b=0;const P='ag-prism-overlay-portal',p=()=>D.getElementById?.(P)||qs(D,'#'+P)||(D?.body?D.body.appendChild(el('div',{id:P})):0),lay=()=>{if(!host||!D)return;const a=S.pinned&&(qs(D,`[${TI}="aux-pane-split"]`)||qs(D,`[${TI}="overview-panel-host"]`)?.parentNode),r=a||p()||D.body,y=a?'pinned':'overlay';S.layout=y;sa(host,'data-dock-layout',y);r&&host.parentNode!==r&&r.appendChild(host);},thm=()=>{S.theme=B.resolveTheme(S.config,D);host&&sas(host,{'data-theme':S.theme,[OPEN]:S.open?'1':'0'});},trig=()=>{const w=qs(D,`[${TI}="pane-titlebar-toolbar"]`);if(!dead&&w){if(!b){b=bt('ag-prism-dock-trigger',{[TI]:'ag-prism-dock-trigger','data-ag-no-i18n':'1',onClick:()=>toggle()});const g=ic('prism',18);g&&b.appendChild(g);}const o=qs(w,`[${TI}="toggle-overview-panel"]`);o&&o.parentNode===w?w.insertBefore(b,o):w.appendChild(b);return 1;}};return{syncInset:()=>36,lay,thm,setThemeMode:m=>{const nx=m==='toggle'?(S.theme==='dark'?'light':'dark'):m;pCf({themeOverride:nx});},onThemeSwitch:thm,trig,bindObservers:trig,getTriggerBtn:()=>b,destroy:()=>ok(()=>b?.remove?.())};})()/* CH20_ELIDE_END */;
++ const ht=R.ht=hm?.createDockHostTrigger?hm.createDockHostTrigger(R):/* CH20_ELIDE_START */(()=>{let b=0;const P='ag-prism-overlay-portal',p=()=>D.getElementById?.(P)||qs(D,'#'+P)||(D?.body?D.body.appendChild(el('div',{id:P})):0),lay=()=>{if(!host||!D)return;const a=S.pinned&&(qs(D,`[${TI}="aux-pane-split"]`)||qs(D,`[${TI}="overview-panel-host"]`)?.parentNode),r=a||p()||D.body,y=a?'pinned':'overlay';S.layout=y;sa(host,'data-dock-layout',y);r&&host.parentNode!==r&&r.appendChild(host);},thm=()=>{S.theme=iF(B?.resolveTheme)?B.resolveTheme(S.config,D):(S.config?.themeOverride==='light'?'light':'dark');host&&sas(host,{'data-theme':S.theme,[OPEN]:S.open?'1':'0'});},trig=()=>{const w=qs(D,`[${TI}="pane-titlebar-toolbar"]`);if(!dead&&w){if(!b){b=bt('ag-prism-dock-trigger',{[TI]:'ag-prism-dock-trigger','data-ag-no-i18n':'1',onClick:()=>toggle()});const g=ic('prism',18);g&&b.appendChild(g);}const o=qs(w,`[${TI}="toggle-overview-panel"]`);o&&o.parentNode===w?w.insertBefore(b,o):w.appendChild(b);return 1;}};return{syncInset:()=>36,lay,thm,setThemeMode:m=>{const nx=m==='toggle'?(S.theme==='dark'?'light':'dark'):m;pCf({themeOverride:nx});},onThemeSwitch:thm,trig,bindObservers:trig,getTriggerBtn:()=>b,destroy:()=>ok(()=>b?.remove?.())};})()/* CH20_ELIDE_END */;
   const css=()=>{if(!sty)return;const x=gf('__agPrismDockCssText',W),n=iS(x)?x:iCss||FB_CSS;if(sty.textContent!==n)sty.textContent=n;};
   const uH=()=>{const hid=sAT(),tB=ht.getTriggerBtn();sa(dock,'data-active-tab',S[AT]);if(tit)tit.textContent=tabLbl(S[AT])||t('dockTitle');for(const[b,k]of[[thB,'actToggleTheme'],[pkB,'actPeek'],[clB,'actClose'],[tB,'dockTriggerTooltip']])b&&lbl(b,t(k));if(thB&&IC){const p=qs(thB,'path');p&&sa(p,'d',IC[S.theme==='light'?'sun':'theme']);}if(qEl){const ph=t('searchPlaceholder');qEl.placeholder=ph;sa(qEl,AL,ph);}if(cBtn){cBtn.hidden=!S[SQ];sa(cBtn,AL,t('searchClear'));}const n=gMod().length;S.modifiedCount=n;if(mPill){const l=t('modifiedPill',{n});mPill.textContent=l;sas(mPill,{'data-count':n,title:l,[AL]:l,[AP]:yn(S[MO])});tog(mPill,ACT,S[MO]);tog(mPill,'has-modified',n>0);tog(mPill,'is-hidden',n===0);}for(const[id,b]of rBtns.entries()){const isHid=!CTB.has(id)&&hid.has(id);b.hidden=isHid;tog(b,'is-hidden-module',isHid);const on=!S[SQ].trim()&&!S[MO]&&S[AT]===id;tog(b,ACT,on);sas(b,{'aria-selected':yn(on),[AL]:tabLbl(id)});}sa(addB,AL,t('railAddTooltip'));};
   function rSl(ct,tabId,sec){const{slots}=reg(W);if(!ct||!slots.length)return 0;let c=0;for(const s of slots.filter((x)=>x&&x.tab===tabId&&iF(x.render)&&(sec===U||x.section===sec)).sort((a,b)=>(+a.order||100)-(+b.order||100))){const sid=St(s.id||`slot-${c}`);if(qs(ct,`[data-dock-slot-id="${sid}"]`))continue;const w=el('div',{class:'dock-slot','data-dock-slot-id':sid,'data-dock-slot-section':s.section||''});ok(()=>{s.render(w,ctx);if(w.childNodes?.length||w.children?.length){ct.appendChild(w);c++;}});}return c;}
-
 diff --git a/vendor/prism-dock/dock-tab-appearance.js b/vendor/prism-dock/dock-tab-appearance.js
-index c749b91..173102c 100644
+index fbc31bb..cea025b 100644
 --- a/vendor/prism-dock/dock-tab-appearance.js
 +++ b/vendor/prism-dock/dock-tab-appearance.js
 @@ -17,8 +17,8 @@ const subBox=(x,M,id,col,ks)=>{const w=M(x,'div',{class:'ws-subparams','data-app
@@ -1381,7 +1513,6 @@ index c749b91..173102c 100644
  const gEN=(x)=>{const e=gW(x)?.electronNative;return e&&typeof e.getZoomLevel==='function'&&typeof e.zoomIn==='function'&&typeof e.zoomOut==='function'&&typeof e.resetZoom==='function'?e:null;};
  const gMf=(x,id)=>id==='classic'?{id:'classic',name:'Classic Obsidian',capabilities:{...CC}}:(x?.state?.themeManifest&&(!x.state.themeManifest.id||x.state.themeManifest.id===id)?x.state.themeManifest:(C.m&&C.mt===id?C.m:{id,name:id,capabilities:{...CC}}));
  const hC=(id,m,k)=>id==='classic'||!m?.capabilities||typeof m.capabilities!=='object'||!Object.prototype.hasOwnProperty.call(m.capabilities,k)||m.capabilities[k]!==false;
-
 diff --git a/vendor/prism-dock/dock-tab-wallpaper.js b/vendor/prism-dock/dock-tab-wallpaper.js
 index e06e64a..fb9a733 100644
 --- a/vendor/prism-dock/dock-tab-wallpaper.js
@@ -1399,23 +1530,35 @@ index e06e64a..fb9a733 100644
      syncActiveSelection(c);c.refresh?.({preserveScroll:true});
    };
    ui.subBarHost=dv(c,'wp-subtabs-host',[buildSubTabs(c,kit,sn.isScene)],'subtabs');
-
+diff --git a/vendor/pulse-dashboard/capsule-skin.js b/vendor/pulse-dashboard/capsule-skin.js
+index 969dced..5376011 100644
+--- a/vendor/pulse-dashboard/capsule-skin.js
++++ b/vendor/pulse-dashboard/capsule-skin.js
+@@ -110,7 +110,8 @@
+     .replace(/\$b/g, 'box-shadow:')
+     .replace(/\$w/g, ':host([data-pv-wp="1"])')
+     .replace(/\$c/g, ':host([data-pv-wp="1"][data-pv-crit="1"])')
+-    .replace(/\$s/g, ':is(.pv-trk,.pv-cmp,.pv-well,#context-ring,.pv-cb)');
++    .replace(/\$s/g, ':is(.pv-trk,.pv-cmp,.pv-well,#context-ring,.pv-cb)') +
++    ':host([data-pv-wp="1"][data-pv-light="1"]){--w1:color-mix(in srgb,var(--em) 62%,#334155);--w3:color-mix(in srgb,var(--em) 30%,transparent)}:host([data-pv-wp="1"][data-pv-light="1"]) .pv-cmp{color:#334155;text-shadow:none}';
+ 
+   const CAP = '#context-ring{display:inline-block!important;position:relative;width:18px!important;height:5px!important;flex:none;border-radius:999px!important;overflow:hidden;box-shadow:inset 0 1px 1.5px #0006;transform:none!important;transition:none!important;will-change:auto!important;background:var(--pulse-track,#94a3b840)!important}#context-ring::after{content:"";position:absolute;inset:0 auto 0 0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--capsule-base),var(--capsule-tint))!important;width:var(--capsule-fill)}';
+   const WCAP = '#context-ring{box-shadow:0 0 0 1px var(--capsule-em),0 0 8px -1px var(--capsule-tint)!important}#context-ring::after{background:' + DIAG.replace(/\$t/g, 'transparent') + ' 0 0/7px 7px,linear-gradient(90deg,var(--capsule-base),var(--capsule-tint),var(--capsule-em))!important}';
 diff --git a/vendor/wallpaper/living-stage.js b/vendor/wallpaper/living-stage.js
-index 5c4353a..da250cf 100644
+index 893ffc4..a393f98 100644
 --- a/vendor/wallpaper/living-stage.js
 +++ b/vendor/wallpaper/living-stage.js
 @@ -354,7 +354,7 @@
      const noopFalse = () => false;
      const micaCtl = isFn(micaMod?.createMicaSamplerController)
        ? micaMod.createMicaSamplerController({
--          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot,
-+          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile,
+-          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getLayoutMetrics: ctx.getLayoutMetrics,
++          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile, getLayoutMetrics: ctx.getLayoutMetrics,
            getMediaEl, getMediaTag, getRenderMode, getIsLivePaused, isLiveSceneWorkerMica,
            isPeekOrSplitActive,
            isReducedMotion: () => isReducedMotionActive(doc, win),
-
 diff --git a/vendor/wallpaper/mica-sampler.js b/vendor/wallpaper/mica-sampler.js
-index 8cc9e98..8f44fc6 100644
+index 1a1cad5..93af5c6 100644
 --- a/vendor/wallpaper/mica-sampler.js
 +++ b/vendor/wallpaper/mica-sampler.js
 @@ -70,8 +70,12 @@
@@ -1436,8 +1579,8 @@ index 8cc9e98..8f44fc6 100644
  
    function createMicaSamplerController(ctx) {
      const {
--      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot,
-+      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile,
+-      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getLayoutMetrics,
++      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile, getLayoutMetrics,
        getMediaEl, getMediaTag, getRenderMode, getIsLivePaused, isLiveSceneWorkerMica,
        isPeekOrSplitActive, isReducedMotion, isEcoMode, isStreamActive, isPerfBusy, getLastInputAt,
        getOpticalComposition, ensureScrollListener, scheduleRvfcFrame, cancelRvfcLoop, isAmbilightActive, getRvfcHandle,
@@ -1558,7 +1701,7 @@ index 8cc9e98..8f44fc6 100644
      function reapplyCachedMicaNodes() {
        if (!micaSampledOnce) return;
        for (let i = 0; i < MICA_VARS.length; i++) {
-@@ -439,8 +460,9 @@
+@@ -446,8 +467,9 @@
        const vw = Math.max(1, Number(win?.innerWidth) || Number(doc?.documentElement?.clientWidth) || 1440);
        const vh = Math.max(1, Number(win?.innerHeight) || Number(doc?.documentElement?.clientHeight) || 900);
        const comp = getStaticComp(isFn(getActiveSlot) ? getActiveSlot() : null, opts);
@@ -1566,10 +1709,10 @@ index 8cc9e98..8f44fc6 100644
        const imgSrc = String(imgEl.currentSrc || imgEl.src || '');
 -      const contentSig = `${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
 +      const contentSig = `${curPol}|${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
-       const geomSig = `${vw}x${vh}`;
+       const geomSig = readGeomSig(vw, vh);
        if (!force && micaSampledOnce && contentSig === lastStaticContentSig && geomSig === lastStaticGeomSig && !opts?.layoutChanged) return false;
        const scale = Math.min(0.5, IMG_MAX_BAKE_W / vw, IMG_MAX_BAKE_H / vh);
-@@ -453,7 +475,7 @@
+@@ -460,7 +482,7 @@
        const coverFn = isFn(stageMod?.calcCoverRect) ? stageMod.calcCoverRect : fallbackCalcCoverRect;
        const cr = coverFn(nw, nh, bw, bh, comp.fx, comp.fy, comp.contain);
        try {
@@ -1578,7 +1721,7 @@ index 8cc9e98..8f44fc6 100644
          try { if ('filter' in bakeCtx || typeof bakeCtx.filter === 'string' || bakeCtx.filter === undefined) bakeCtx.filter = `blur(${comp.micaBlurPx}px) saturate(108%)`; } catch {}
          bakeCtx.drawImage(imgEl, cr.x, cr.y, cr.width, cr.height);
          try { if ('filter' in bakeCtx) bakeCtx.filter = 'none'; } catch {}
-@@ -622,6 +644,8 @@
+@@ -629,6 +651,8 @@
          micaSampledOnce = false; micaEma = null; lastMicaRvfcMs = 0; lastMicaRgbs = [null, null, null, null, null]; lastMicaVars = {};
          if (html && (!html.hasAttribute || html.hasAttribute(MICA_ATTR))) html.removeAttribute?.(MICA_ATTR);
        }
@@ -1587,13 +1730,13 @@ index 8cc9e98..8f44fc6 100644
        if (tag === 'IMG') {
          micaTimer = clrT(micaTimer);
          if (!(isFn(isAmbilightActive) && isAmbilightActive())) cancelRvfcLoop?.();
-@@ -629,10 +653,11 @@
+@@ -636,10 +660,11 @@
          const vw = Math.max(1, Number(win?.innerWidth) || Number(doc?.documentElement?.clientWidth) || 1440);
          const vh = Math.max(1, Number(win?.innerHeight) || Number(doc?.documentElement?.clientHeight) || 900);
          const comp = getStaticComp(isFn(getActiveSlot) ? getActiveSlot() : null, opts);
 -        const nextContentSig = `${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
 +        const nextContentSig = `${curPol}|${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
-         const nextGeomSig = `${vw}x${vh}`;
+         const nextGeomSig = readGeomSig(vw, vh);
 -        if (!micaSampledOnce || opts?.layoutChanged || nextContentSig !== lastStaticContentSig) {
 +        if (!micaSampledOnce || polChanged || opts?.layoutChanged || nextContentSig !== lastStaticContentSig) {
            staticResizeTimer = clrT(staticResizeTimer);
@@ -1601,7 +1744,7 @@ index 8cc9e98..8f44fc6 100644
            bakeStaticImgMica(true, opts);
          } else if (nextGeomSig !== lastStaticGeomSig) {
            onStaticResize();
-@@ -644,6 +669,9 @@
+@@ -651,6 +676,9 @@
          return;
        }
        syncStaticResizeListener(false); staticResizeTimer = clrT(staticResizeTimer);
@@ -1611,9 +1754,8 @@ index 8cc9e98..8f44fc6 100644
        if (tag === 'LIVE_SCENE' && isFn(isLiveSceneWorkerMica) && isLiveSceneWorkerMica()) {
          micaTimer = clrT(micaTimer);
          if (!(isFn(isAmbilightActive) && isAmbilightActive())) cancelRvfcLoop?.();
-
 diff --git a/vendor/wallpaper/optics-css-secondary.js b/vendor/wallpaper/optics-css-secondary.js
-index ef009a1..f4f3c7e 100644
+index 01d8c6b..98fa2a2 100644
 --- a/vendor/wallpaper/optics-css-secondary.js
 +++ b/vendor/wallpaper/optics-css-secondary.js
 @@ -31,6 +31,21 @@
@@ -1639,9 +1781,9 @@ index ef009a1..f4f3c7e 100644
      // T1.1: Bare message action toolbars & inset scrollable overscroll/hairline scrollbars
      `${WP_1}{& ${MSG_TOOLBAR}{${NO_BOX}opacity:1 !important;}& ${SCROLL_INSET}{overscroll-behavior:contain;&::-webkit-scrollbar{width:4px;height:4px;}&::-webkit-scrollbar-track{background:transparent !important;}}}`,
 @@ -58,6 +73,27 @@
-       `& ${SCROLL_INSET}{&::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.16) !important;border-radius:999px !important;transition:background .16s !important;}&:hover::-webkit-scrollbar-thumb{background:rgba(${GUIDE_D},0.46) !important;}}}`,
-     `${WP_D3} ${CODE_SCOPE}{& :is(code,.ag-prism-thought-code){background:rgba(255,255,255,0.09) !important;${BLUR_NONE}border:1px solid rgba(255,255,255,0.10) !important;border-radius:4px !important;box-shadow:none !important;color:#E8EEF8 !important;opacity:1 !important;text-shadow:none !important;}& pre :is(code,.ag-prism-thought-code){background-color:transparent !important;background-image:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:inherit !important;}}`,
-     `${WP_D2} ${MD_SCOPE} :is(table,table.md-table-el){background:rgba(10,13,20,0.44) !important;${BLUR_NONE}border:0 !important;box-shadow:none !important;border-radius:8px !important;}`,
+       `& ${SCROLL_INSET}{&::-webkit-scrollbar-thumb{background:rgba(148,163,184,.16)!important;border-radius:999px!important;transition:background .16s!important}&:hover::-webkit-scrollbar-thumb{background:rgba(${GUIDE_D},.46)!important}}}`,
+     `${WP_D3} ${CODE_SCOPE}{& :is(code,.ag-prism-thought-code){background:rgba(255,255,255,0.09) !important;${BLUR_NONE}border:1px solid #ffffff1a!important;border-radius:4px!important;box-shadow:none!important;color:#E8EEF8!important;opacity:1!important;text-shadow:none!important}& pre :is(code,.ag-prism-thought-code){background-color:transparent !important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:inherit!important}}`,
+     `${WP_D2} ${MD_SCOPE} :is(table,table.md-table-el){background:rgba(10,13,20,.44)!important;${BLUR_NONE}border:0!important;box-shadow:none!important;border-radius:8px!important}`,
 +
 +    // Light glass counterparts; dark cinema declarations above are preserved.
 +    `${WP_L4}{` +
@@ -1666,9 +1808,8 @@ index ef009a1..f4f3c7e 100644
    ];
  
    const exported = { SECONDARY_CSS_RULES };
-
 diff --git a/vendor/wallpaper/optics-css-stages.js b/vendor/wallpaper/optics-css-stages.js
-index c483f0c..70e75fa 100644
+index 5dce77b..83bfb97 100644
 --- a/vendor/wallpaper/optics-css-stages.js
 +++ b/vendor/wallpaper/optics-css-stages.js
 @@ -57,6 +57,41 @@
@@ -1723,26 +1864,26 @@ index c483f0c..70e75fa 100644
 +    `${WP_D4}[data-ag-wp-sb-scrolled="1"]${ECO_GATE} ${SB1} :is(${SB_STICKY},${SB_STICKY_EXTRA}){${BF_NONE}background:linear-gradient(180deg,rgba(${RGB_D},0.84) 70%,transparent) !important;}`,
  
 -    // Shared WP_2 inner clear, host ::after seam removal, bottom conv-aura gate & brand-glow hide
--    `${WP_2}[data-ag-wp-bottom-aura="0"] :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow){display:none !important;visibility:hidden !important;opacity:0 !important;}`,
+-    `${WP_2}[data-ag-wp-bottom-aura="0"] :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow){display:none !important;visibility:hidden!important;opacity:0!important}`,
 +    // Home glow only; never revive the fullscreen pointer field or conversation ripple.
 +    `${WP_2}:is([data-ag-wp-bottom-aura="0"],[data-ag-wp-admire="1"],[data-ag-prism-wp-peek="1"]) .ag-cs-ripple-host[data-ripple-mode="home"]{display:none !important;visibility:hidden !important;opacity:0 !important;}`,
-+    // Shared WP_2 inner clear, host ::after seam removal, bottom aura gate (conv + home brand-glow)
-+    `${WP_2}[data-ag-wp-bottom-aura="0"] :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow,.ag-cs-brand-glow){display:none !important;visibility:hidden !important;opacity:0 !important;}`,
++    // Shared WP_2 inner clear, host ::after seam removal, bottom aura gate
++    `${WP_2}[data-ag-wp-bottom-aura="0"] :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow,.ag-cs-brand-glow){display:none !important;visibility:hidden!important;opacity:0!important}`,
      `${WP_2} :is([data-main-content-body],[data-side-panel-body])::after{box-shadow:none !important;border:none !important;background:${TI};background-image:none !important;content:none !important;}`,
      `${WP_4} ${SB1} :is(aside,.bg-sidebar,.bg-background,.bg-ide-sidebar-background,[data-testid="section-header"],[data-testid="coordinator-section-header"]):not([data-testid="title-menu-bar"],[data-sidebar-section-drop-id],[class*="sticky"],[style*="sticky"]){background:${TI};background-color:${TI};${BF_NONE}}`,
--    `${WP_2}{& .ag-cs-brand-glow{display:none !important;visibility:hidden !important;opacity:0 !important;}&[data-ag-prism-wp-scene="conv"] [data-testid="aux-pane-split"]>div:first-child,& [data-testid="subagent-tab-conversation"] div.pointer-events-none[class*="bottom-0"]{background:${TI};}& ${AUX}{border-left:1px solid var(--ag-wp-glass-border,rgba(128,136,152,0.12)) !important;border-top:0 !important;border-right:0 !important;border-bottom:0 !important;overflow:hidden !important;box-shadow:inset 1px 0 0 ${RIM_D} !important;transition:background .32s !important;}& ${AUX} :is([data-side-panel-strip],[data-side-panel-focus-scope="true"],[data-testid="subagent-tab-content"],[data-testid="subagent-tab-sidebar"],[data-testid="subagent-tab-composer"],aside,.bg-sidebar,:is(.bg-background,.bg-card):not(.surface-composer-card),[class*="shell-canvas"],div.flex-grow.basis-0.overflow-hidden:not([data-has-browser-hole="true"])){background:${TI};${BF_NONE}}& ${TLP}::after,& ${TLP} :is(.bg-background:not(.surface-composer-card),[class*="shell-canvas"]){background:${TI};${BF_NONE}}}`,
-+    `${WP_2}{&[data-ag-prism-wp-scene="conv"] [data-testid="aux-pane-split"]>div:first-child,& [data-testid="subagent-tab-conversation"] div.pointer-events-none[class*="bottom-0"]{background:${TI};}& ${AUX}{border-left:1px solid var(--ag-wp-glass-border,rgba(128,136,152,0.12)) !important;border-top:0 !important;border-right:0 !important;border-bottom:0 !important;overflow:hidden !important;box-shadow:inset 1px 0 0 ${RIM_D} !important;transition:background .32s !important;}& ${AUX} :is([data-side-panel-strip],[data-side-panel-focus-scope="true"],[data-testid="subagent-tab-content"],[data-testid="subagent-tab-sidebar"],[data-testid="subagent-tab-composer"],aside,.bg-sidebar,:is(.bg-background,.bg-card):not(.surface-composer-card),[class*="shell-canvas"],div.flex-grow.basis-0.overflow-hidden:not([data-has-browser-hole="true"])){background:${TI};${BF_NONE}}& ${TLP}::after,& ${TLP} :is(.bg-background:not(.surface-composer-card),[class*="shell-canvas"]){background:${TI};${BF_NONE}}}`,
-     `${WP_SMOKED_CONV} ${SEAT}{padding:6px 8px 8px 6px !important;&>.ag-cs-conv-aura-host{clip-path:inset(0 8px 8px 6px round 0 0 14px 14px) !important;}}`,
+-    `${WP_2}{& .ag-cs-brand-glow{display:none !important;visibility:hidden!important;opacity:0!important}&[data-ag-prism-wp-scene="conv"] [data-testid="aux-pane-split"]>div:first-child,& [data-testid="subagent-tab-conversation"] div.pointer-events-none[class*="bottom-0"]{background:${TI}}& ${AUX}{border-left:1px solid var(--ag-wp-glass-border,#8088981f)!important;border-top:0!important;border-right:0!important;border-bottom:0!important;overflow:hidden!important;box-shadow:inset 1px 0 0 ${RIM_D}!important}& ${AUX} :is([data-side-panel-strip],[data-side-panel-focus-scope="true"],[data-testid="subagent-tab-content"],[data-testid="subagent-tab-sidebar"],[data-testid="subagent-tab-composer"],aside,.bg-sidebar,:is(.bg-background,.bg-card):not(.surface-composer-card),[class*="shell-canvas"],div.flex-grow.basis-0.overflow-hidden:not([data-has-browser-hole="true"])){background:${TI};${BF_NONE}}& ${TLP}::after,& ${TLP} :is(.bg-background:not(.surface-composer-card),[class*="shell-canvas"]){background:${TI};${BF_NONE}}}`,
++    `${WP_2}{&[data-ag-prism-wp-scene="conv"] [data-testid="aux-pane-split"]>div:first-child,& [data-testid="subagent-tab-conversation"] div.pointer-events-none[class*="bottom-0"]{background:${TI}}& ${AUX}{border-left:1px solid var(--ag-wp-glass-border,#8088981f)!important;border-top:0!important;border-right:0!important;border-bottom:0!important;overflow:hidden!important;box-shadow:inset 1px 0 0 ${RIM_D}!important}& ${AUX} :is([data-side-panel-strip],[data-side-panel-focus-scope="true"],[data-testid="subagent-tab-content"],[data-testid="subagent-tab-sidebar"],[data-testid="subagent-tab-composer"],aside,.bg-sidebar,:is(.bg-background,.bg-card):not(.surface-composer-card),[class*="shell-canvas"],div.flex-grow.basis-0.overflow-hidden:not([data-has-browser-hole="true"])){background:${TI};${BF_NONE}}& ${TLP}::after,& ${TLP} :is(.bg-background:not(.surface-composer-card),[class*="shell-canvas"]){background:${TI};${BF_NONE}}}`,
+     `${WP_SMOKED_CONV} ${SEAT}{padding:6px 8px 8px 6px!important;&>.ag-cs-conv-aura-host{clip-path:inset(0 8px 8px 6px round 0 0 14px 14px) !important;}}`,
  
      // Home Theater Mode + Center Conversation Clear Full-Bleed Canvas
 @@ -107,8 +144,8 @@
-     `${WP_D3} [data-side-panel-maximized] [data-side-panel-body]{background:rgba(${RGB_D},var(--ag-wp-glass-aux-a,.56))!important;${BF_D}}`,
+     `${WP_D4} [data-side-panel-maximized] [data-side-panel-body]{background:rgba(${RGB_D},max(.92,min(.96,calc(var(--ag-wp-glass-aux-a,.56) + .34))))!important;${BF_D}}`,
      `${WP_6}[data-ag-wp-surface="smoked"] ${AUX}{${BF_D}}`,
  
--    // Wave K1 Video/Static Mica Mode: disable live DOM backdrop-filter on persistent shells + sticky sidebar header (keep live frosted glass on HDR::before)
--    `${WP_MICA_ALL} :is(:is(.agy-shell,.agy-inset-shell)>div.shrink-0.flex:not(.absolute),.agy-shell>div:not([data-testid="sidebar-split"])>div.shrink-0.flex.bg-sidebar:not(.absolute),.agy-shell [data-testid="title-menu-bar"],${SB1},${AUX},${TLP},[data-side-panel-maximized] [data-side-panel-body],.surface-composer-card,.ag-cs-home-panel){${BF_NONE_MICA}background-size:100% 100%!important}`,
-+    // Wave K1 Video/Static Mica Mode: disable live DOM backdrop-filter on persistent shells + sticky sidebar header (keep live frosted glass on HDR::before and .surface-composer-card)
-+    `${WP_MICA_ALL} :is(:is(.agy-shell,.agy-inset-shell)>div.shrink-0.flex:not(.absolute),.agy-shell>div:not([data-testid="sidebar-split"])>div.shrink-0.flex.bg-sidebar:not(.absolute),.agy-shell [data-testid="title-menu-bar"],${SB1},${AUX},${TLP},[data-side-panel-maximized] [data-side-panel-body],.ag-cs-home-panel){${BF_NONE_MICA}background-size:100% 100%!important}`,
+-    // Wave K1 Video/Static Mica Mode: disable live DOM backdrop-filter on persistent shells + sticky sidebar header (keep live frosted glass on HDR::before & .ag-cs-home-panel)
+-    `${WP_MICA_ALL} :is(:is(.agy-shell,.agy-inset-shell)>div.shrink-0.flex:not(.absolute),.agy-shell>div:not([data-testid="sidebar-split"])>div.shrink-0.flex.bg-sidebar:not(.absolute),.agy-shell [data-testid="title-menu-bar"],${SB1},${AUX},${TLP},[data-side-panel-maximized] [data-side-panel-body],.surface-composer-card){${BF_NONE_MICA}background-size:100% 100%!important}`,
++    // Wave K1 Video/Static Mica Mode: disable live DOM backdrop-filter on persistent shells + sticky sidebar header (keep live frosted glass on HDR::before & .ag-cs-home-panel and .surface-composer-card)
++    `${WP_MICA_ALL} :is(:is(.agy-shell,.agy-inset-shell)>div.shrink-0.flex:not(.absolute),.agy-shell>div:not([data-testid="sidebar-split"])>div.shrink-0.flex.bg-sidebar:not(.absolute),.agy-shell [data-testid="title-menu-bar"],${SB1},${AUX},${TLP},[data-side-panel-maximized] [data-side-panel-body]){${BF_NONE_MICA}background-size:100% 100%!important}`,
      `${WP_MICA_ALL} ${SEAT}::before{${BF_NONE_MICA}background-size:100% 100%!important}`,
      `${TOP_ROW_SEL(WP_MICA_D3)}{background-color:rgba(${RGB_D},min(.88,calc(var(--ag-wp-glass-top-a,.68) + .1)))!important;background-image:${TOP_FEATHER_D},var(--ag-wp-mica-top,none)!important;${BF_NONE}}`,
      `${WP_MICA_D3} ${SB1}{background-color:rgba(${RGB_D},min(.84,calc(var(--ag-wp-glass-side-a,.54) + .08)))!important;background-image:var(--ag-wp-mica-side,none)!important;${BF_NONE}}`,
@@ -1750,15 +1891,15 @@ index c483f0c..70e75fa 100644
      `${WP_MICA_D2}[data-ag-prism-wp-scene="conv"][data-ag-wp-surface="smoked"] ${SEAT}::before{--ag-wp-mica-read:inherit;background-color:rgba(${RGB_D},min(.88,calc(var(--ag-wp-glass-read-a,.74) + .06)))!important;background-image:var(--ag-wp-mica-read,var(--ag-prism-wp-local-cloud,none))!important;${BF_NONE}}`,
  
      // Hold-to-Peek (instant unobstructed artwork reveal)
--    `${WP_ON}[data-ag-prism-wp-peek="1"]{& .agy-shell{opacity:0.08 !important;transition:opacity .18s !important;}& :is(.agy-inset-shell,.agy-sheet,.bg-sidebar,[data-testid="title-menu-bar"],${HDR},[data-ag-cs-home-sheet="1"],[data-main-content-body],[data-side-panel-body],${SEAT},${SB1},[data-testid="aux-pane-split"]>div:first-child,${AUX},[data-testid="agent-input-box"],.surface-composer-card,[data-ag-cs-overview-shell="1"],.ag-cs-home-panel){background:${TI};${BF_NONE}box-shadow:none !important;border-color:${TI};}& ${SEAT}::before,& ${SEAT}::after,& ${HDR}::before,& :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow){opacity:0 !important;${BF_NONE}}& ${WPR} .ag-prism-wp-media{opacity:1 !important;filter:none !important;animation:none !important;}& ${WPR} :is(.ag-prism-wp-dim,.ag-prism-wp-grain){opacity:0 !important;}}`,
-+    `${WP_ON}[data-ag-prism-wp-peek="1"]{& .agy-shell{opacity:0.08 !important;transition:opacity .18s !important;}& :is(.agy-inset-shell,.agy-sheet,.bg-sidebar,[data-testid="title-menu-bar"],${HDR},[data-ag-cs-home-sheet="1"],[data-main-content-body],[data-side-panel-body],${SEAT},${SB1},[data-testid="aux-pane-split"]>div:first-child,${AUX},[data-testid="agent-input-box"],.surface-composer-card,[data-ag-cs-overview-shell="1"],.ag-cs-home-panel){background:${TI};${BF_NONE}box-shadow:none !important;border-color:${TI};}& ${SEAT}::before,& ${SEAT}::after,& ${HDR}::before,& :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow,.ag-cs-brand-glow){opacity:0 !important;${BF_NONE}}& ${WPR} .ag-prism-wp-media{opacity:1 !important;filter:none !important;animation:none !important;}& ${WPR} :is(.ag-prism-wp-dim,.ag-prism-wp-grain){opacity:0 !important;}}`,
+-    `${WP_ON}[data-ag-prism-wp-peek="1"]{& .agy-shell{opacity:.08!important;transition:opacity .18s!important}& :is(.agy-inset-shell,.agy-sheet,.bg-sidebar,[data-testid="title-menu-bar"],${HDR},[data-ag-cs-home-sheet="1"],[data-main-content-body],[data-side-panel-body],${SEAT},${SB1},[data-testid="aux-pane-split"]>div:first-child,${AUX},[data-testid="agent-input-box"],.surface-composer-card,[data-ag-cs-overview-shell="1"],.ag-cs-home-panel){background:${TI};${BF_NONE}box-shadow:none!important;border-color:${TI}}& ${SEAT}::before,& ${SEAT}::after,& ${HDR}::before,& :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow){opacity:0!important;${BF_NONE}}& ${WPR} .ag-prism-wp-media{opacity:1!important;filter:none!important;animation:none!important}& ${WPR} :is(.ag-prism-wp-dim,.ag-prism-wp-grain){opacity:0!important}}`,
++    `${WP_ON}[data-ag-prism-wp-peek="1"]{& .agy-shell{opacity:.08!important;transition:opacity .18s!important}& :is(.agy-inset-shell,.agy-sheet,.bg-sidebar,[data-testid="title-menu-bar"],${HDR},[data-ag-cs-home-sheet="1"],[data-main-content-body],[data-side-panel-body],${SEAT},${SB1},[data-testid="aux-pane-split"]>div:first-child,${AUX},[data-testid="agent-input-box"],.surface-composer-card,[data-ag-cs-overview-shell="1"],.ag-cs-home-panel){background:${TI};${BF_NONE}box-shadow:none!important;border-color:${TI}}& ${SEAT}::before,& ${SEAT}::after,& ${HDR}::before,& :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow,.ag-cs-brand-glow){opacity:0!important;${BF_NONE}}& ${WPR} .ag-prism-wp-media{opacity:1!important;filter:none!important;animation:none!important}& ${WPR} :is(.ag-prism-wp-dim,.ag-prism-wp-grain){opacity:0!important}}`,
  
      // Split Curtain Blade Compare (pure ASCII)
-     `${WP_1}[data-ag-prism-wp-split="1"]{& :is(.agy-shell,.agy-inset-shell),& ${WPR} .ag-prism-wp-dim{clip-path:inset(0 0 0 var(--ag-prism-wp-split-x,50%))!important;}& ${WPR} .ag-prism-wp-raw-mirror{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--ag-prism-wp-fit,cover);object-position:var(--ag-prism-wp-obj-pos,center);opacity:1;filter:none;clip-path:inset(0 calc(100% - var(--ag-prism-wp-split-x,50%)) 0 0);pointer-events:none;display:block;}}`,
+     `${WP_1}[data-ag-prism-wp-split="1"]{& :is(.agy-shell,.agy-inset-shell),& ${WPR} .ag-prism-wp-dim{clip-path:inset(0 0 0 var(--ag-prism-wp-split-x,50%))!important}& ${WPR} .ag-prism-wp-raw-mirror{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--ag-prism-wp-fit,cover);object-position:var(--ag-prism-wp-obj-pos,center);opacity:1;filter:none;clip-path:inset(0 calc(100% - var(--ag-prism-wp-split-x,50%)) 0 0);pointer-events:none;display:block}}`,
 @@ -156,6 +193,47 @@
      // Motion=off guard & Browser Hole strict avoidance
-     `${WP_ON}[data-ag-cs-motion="off"] :is(.agy-shell,.agy-inset-shell,${SEAT},${SB1},${WPR} .ag-prism-wp-media,${PLQ}),${WP_ON}[data-ag-cs-motion="off"] ${SEAT}::before,${WP_ON}[data-ag-cs-motion="off"] ${SEAT}::after,${WP_ON}[data-ag-cs-motion="off"] ${SB1}::before,${WP_ON}[data-ag-cs-motion="off"] ${SB1}::after{transition:none !important;animation:none !important;}`,
-     `:is(body[data-has-browser-hole="true"],body[data-has-drawer-browser-hole="true"],html[data-ag-prism-wallpaper-hole="1"]) :is(${WPR},#ag-prism-wp-split-curtain,${PLQ}){display:none !important;visibility:hidden !important;opacity:0 !important;}`,
+     `${WP_ON}[data-ag-cs-motion="off"] :is(.agy-shell,.agy-inset-shell,${SEAT},${SB1},${WPR} .ag-prism-wp-media,${PLQ}),${WP_ON}[data-ag-cs-motion="off"] ${SEAT}::before,${WP_ON}[data-ag-cs-motion="off"] ${SEAT}::after,${WP_ON}[data-ag-cs-motion="off"] ${SB1}::before,${WP_ON}[data-ag-cs-motion="off"] ${SB1}::after{transition:none!important;animation:none!important}`,
+     `:is(body[data-has-browser-hole="true"],body[data-has-drawer-browser-hole="true"],html[data-ag-prism-wallpaper-hole="1"]) :is(${WPR},#ag-prism-wp-split-curtain,${PLQ}){display:none!important;visibility:hidden!important;opacity:0!important}`,
 +
 +    // Light glass counterparts; dark cinema declarations above are preserved.
 +    `${WP_L1}{--ag-wp-top-f:linear-gradient(90deg,transparent calc(100% - 260px),rgba(var(--ag-wp-titlebar-overlay-rgb,246,248,252),0.72) calc(100% - 145px),var(--ag-wp-titlebar-overlay-bg,#F8FAFD) calc(100% - 137px));&[data-ag-custom-win-controls="1"]{--ag-wp-top-f:linear-gradient(#0000,#0000);}}`,
@@ -1784,7 +1925,7 @@ index c483f0c..70e75fa 100644
 +    `${TOP_ROW_SEL(WP_MICA_L3)}{background-color:rgba(${RGB_L},min(.88,calc(var(--ag-wp-glass-top-a,.68) + .1)))!important;background-image:${TOP_FEATHER_L},var(--ag-wp-mica-top,none)!important;${BF_NONE}}`,
 +    `${WP_MICA_L3} ${SB1}{background-color:rgba(${RGB_L},min(.84,calc(var(--ag-wp-glass-side-a,.54) + .08)))!important;background-image:var(--ag-wp-mica-side,none)!important;${BF_NONE}}`,
 +    `${WP_MICA_L3}[data-ag-wp-sb-scrolled="1"] ${SB1} :is(${SB_STICKY},${SB_STICKY_EXTRA}){${BF_NONE_MICA}background:linear-gradient(180deg,rgba(${RGB_L},.72) 60%,rgba(${RGB_L},.26) 88%,transparent)!important;border-radius:6px}`,
-+    `${WP_MICA_L2} :is(${AUX},${TLP},[data-side-panel-maximized] [data-side-panel-body]){background-color:rgba(${RGB_L},min(.84,calc(var(--ag-wp-glass-aux-a,.56) + .08)))!important;background-image:var(--ag-wp-mica-aux,none)!important;${BF_NONE}}`,
++    `${WP_MICA_L2} :is(${AUX},${TLP}){background-color:rgba(${RGB_L},min(.84,calc(var(--ag-wp-glass-aux-a,.56) + .08)))!important;background-image:var(--ag-wp-mica-aux,none)!important;${BF_NONE}}`,
 +    `${WP_MICA_L2}[data-ag-prism-wp-scene="conv"][data-ag-wp-surface="smoked"] ${SEAT}::before{--ag-wp-mica-read:inherit;background-color:rgba(${RGB_L},min(.88,calc(var(--ag-wp-glass-read-a,.74) + .06)))!important;background-image:var(--ag-wp-mica-read,var(--ag-prism-wp-local-cloud,none))!important;${BF_NONE}}`,
 +
 +
@@ -1803,18 +1944,55 @@ index c483f0c..70e75fa 100644
    ];
  
    const exported = { STAGE_CSS_RULES };
-
 diff --git a/vendor/wallpaper/optics-css-surfaces.js b/vendor/wallpaper/optics-css-surfaces.js
-index 2799979..06ee06d 100644
+index 400d99c..06b704f 100644
 --- a/vendor/wallpaper/optics-css-surfaces.js
 +++ b/vendor/wallpaper/optics-css-surfaces.js
-@@ -56,6 +56,33 @@
+@@ -1,11 +1,9 @@
+ // Obsidian Prism - Channel 7 L1 Unified Dark Cinema Adaptive Surfaces, Spatial Field, Chrome Fusion & Admire CSS Module
+ // Strictly 100% pure ASCII, 0 pseudo-has, 0 universal selector, 0 stepped keyframes, 0 :is(...::before/after), balanced braces.
+-
+ (function (root) {
+   'use strict';
+   const G = root || (typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null);
+   if (!G) return;
+-
+   const _L = '[data-ag-wp-live]';
+   const WP_1 = `html${_L}`, WP_2 = `html${_L.repeat(2)}`, WP_5 = `html${_L.repeat(5)}`;
+   const WP_6 = `html${_L.repeat(6)}`, WP_7 = `html${_L.repeat(7)}`, WP_8 = `html${_L.repeat(8)}`;
+@@ -18,7 +16,6 @@
+   const WP_TINT_D1 = `${WP_D1}${TINT_S}`, WP_TINT_D2 = `${WP_D2}${TINT_S}`, WP_TINT_D4 = `${WP_D4}${TINT_S}`, WP_TINT_D6 = `${WP_D6}${TINT_S}`;
+   const WP_MICA_D = `${WP_D1}${MICA_GATE}`, WP_MONO_D2 = `${WP_D2}${ACH_M}`, WP_ADMIRE_1 = `${WP_1}[data-ag-wp-admire="1"]`;
+   const WP_ECO_COMMON = `${WP_TINT_6}${ECO}`, WP_ECO_D = `${WP_TINT_D6}${ECO}`;
+-
+   const V_RGB_DEF = 'var(--ag-wp-vibrant-rgb,154,161,173)', M_RGB_DEF = 'var(--ag-wp-muted-rgb,24,27,34)';
+   const S_RGB_DEF = 'var(--ag-wp-surface-tint-rgb,24,27,34)', SG_RGB_DEF = 'var(--ag-wp-glass-rgb,22,26,36)';
+   const S_BD = 'var(--ag-wp-surface-border,rgba(255,255,255,.12))';
+@@ -39,34 +36,73 @@
+   const COMP_TRIGGERS = ':is(.agy-composer-footer>div:nth-child(1)>button[aria-haspopup="menu"],.agy-composer-footer [data-testid="model-selector-trigger"])';
+   const SIDE_SEL = ':is([data-testid="conversation-row-sidebar"][data-selected="true"],.agy-sidebar-row[data-selected="true"],[data-testid="subagent-tab-sidebar"] :is([data-selected="true"],[aria-selected="true"],[aria-current="true"]))';
+   const T_SMOOTH = '.35s cubic-bezier(.22,1,.36,1)';
+-  const BLUR_D = 'backdrop-filter:blur(var(--ag-wp-glass-blur,14px)) saturate(108%) !important;';
+-  const BLUR_NONE = 'backdrop-filter:none !important;';
+-  const BLUR_NONE_MICA = 'backdrop-filter:none !important;-webkit-backdrop-filter:none !important;';
+-
+-  // 4-zone borderless feathered spatial luminance cloud (dark cinema stage)
++  const BLUR_D = 'backdrop-filter:blur(var(--ag-wp-glass-blur,14px)) saturate(108%)!important;';
++  const BLUR_NONE = 'backdrop-filter:none!important;';
+   const ZONE_CLOUD_D = [
+     `linear-gradient(180deg,rgba(${M_RGB},var(--ag-wp-zone-top-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-top-a,0)*.42)) 9%,#0000 19%)`,
+     `linear-gradient(90deg,rgba(${M_RGB},var(--ag-wp-zone-left-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-left-a,0)*.48)) 14%,#0000 26%)`,
+     `radial-gradient(56% 52% at 50% 48%,rgba(${M_RGB},var(--ag-wp-zone-center-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-center-a,0)*.42)) 58%,#0000)`,
+     `linear-gradient(0deg,rgba(${M_RGB},var(--ag-wp-zone-bottom-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-bottom-a,0)*.46)) 12%,#0000 24%)`,
+   ].join(',');
+-
+   const SURFACE_HTML_ATTRS = Object.freeze([
+     'data-ag-dock-open', 'data-ag-wp-adaptive-tint', 'data-ag-wp-tint',
      'data-ag-wp-persona', 'data-ag-wp-mono', 'data-ag-wp-admire',
    ]);
- 
+-
 +  const WP_D5 = `${WP_D1}${_L.repeat(4)}`;
 +  const WP_D7 = `${WP_D1}${_L.repeat(6)}`;
-+  // Light polarity: shared geometry, white glass and slate ink.
 +  const WP_L1 = 'html[data-ag-wp-live="light"]';
 +  const WP_L2 = `${WP_L1}${_L}`;
 +  const WP_L4 = `${WP_L1}${_L.repeat(3)}`;
@@ -1823,81 +2001,150 @@ index 2799979..06ee06d 100644
 +  const WP_TINT_L2 = `${WP_L2}${TINT_S}`;
 +  const WP_TINT_L4 = `${WP_L4}${TINT_S}`;
 +  const WP_TINT_L6 = `${WP_L6}${TINT_S}`;
-+  const WP_MICA_L = `${WP_L1}${MICA_GATE}`;
 +  const WP_MONO_L2 = `${WP_L2}${ACH_M}`;
 +  const WP_ECO_L = `${WP_TINT_L6}${ECO}`;
-+  const BLUR_L = 'backdrop-filter:blur(var(--ag-wp-glass-blur,14px)) saturate(108%) !important;';
++  const BLUR_L = 'backdrop-filter:blur(var(--ag-wp-glass-blur,14px)) saturate(108%)!important;';
 +  const WP_L5 = `${WP_L1}${_L.repeat(4)}`;
 +  const WP_L7 = `${WP_L1}${_L.repeat(6)}`;
-+  const WP_L3 = `${WP_L1}${_L.repeat(2)}`;
 +  const WP_L8 = `${WP_L1}${_L.repeat(7)}`;
-+  const WP_L9 = `${WP_L1}${_L.repeat(8)}`;
 +  const ZONE_CLOUD_L = [
 +    `linear-gradient(180deg,rgba(${M_RGB},var(--ag-wp-zone-top-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-top-a,0)*.42)) 9%,#0000 19%)`,
 +    `linear-gradient(90deg,rgba(${M_RGB},var(--ag-wp-zone-left-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-left-a,0)*.48)) 14%,#0000 26%)`,
 +    `radial-gradient(56% 52% at 50% 48%,rgba(${M_RGB},var(--ag-wp-zone-center-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-center-a,0)*.42)) 58%,#0000)`,
 +    `linear-gradient(0deg,rgba(${M_RGB},var(--ag-wp-zone-bottom-a,0)),rgba(${M_RGB},calc(var(--ag-wp-zone-bottom-a,0)*.46)) 12%,#0000 24%)`,
 +  ].join(',');
-+
++  const runningTintRules = (scope, shadow, smallShadow) =>
++    `${scope}{` +
++      `& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-running="1"]::after,& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-from-running="1"]::before{background:var(--_rb)!important;box-shadow:0 0 7px rgba(${G0_RGB},.52)!important}` +
++      `& :is([data-ag-cs-row-running="1"],[data-ag-sub-running="1"],[data-ag-sp-running="1"]){box-shadow:0 0 16px -6px rgba(${G0_RGB},.50)!important;transition:box-shadow ${T_SMOOTH}!important;& svg{color:${G0}!important}}` +
++      `& [data-testid="status-loading-spinner"]{background:var(--ag-cs-run-core)!important;box-shadow:var(--_ro)!important;&::before{background:var(--_rr)!important}&::after{background:var(--ag-cs-run-core)!important}& [data-agent-state-dot]{background:var(--ag-cs-run-star)!important;box-shadow:var(--_rs)!important}}` +
++      `& .ag-prism-sb-spin{border-color:rgba(${G0_RGB},.24)!important;border-top-color:${G0}!important;border-right-color:${G1}!important}` +
++      `& ${ROW_SCOPE} ${DONE_DOT},& .ag-prism-sb-dot:is([data-status="running"],[data-status="done"],[data-status="completed"],[data-status="unread"],[data-unread="1"]){background:${G0}!important;box-shadow:0 0 8px rgba(${G0_RGB},.80),0 0 2px #ffffff5c!important}` +
++      `& ${ROW_SCOPE} ${DONE_ICO},& [data-testid="status-task-running"]{color:${G0}!important;filter:drop-shadow(0 0 5px rgba(${G0_RGB},.58))!important}` +
++      `& [data-testid="step-plan-item"][data-status="done"]{--_sc:${G0}!important}` +
++      `& [data-testid="step-plan-chip"]>svg circle:last-child{stroke:${G0}!important}` +
++      `& [data-testid="overview-panel"] .p-1>button[data-ag-sub-sec-running="1"]{background-image:radial-gradient(88px 140% at 14px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.07) 52%,#0000)!important}` +
++      `& ${SUB_RUN}{background-image:radial-gradient(92px 150% at 18px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.09) 48%,#0000),linear-gradient(90deg,rgba(${G0_RGB},.10),rgba(${G1_RGB},.05) 56%,#0000)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.18),0 0 16px -6px rgba(${G0_RGB},.44)!important;& [data-testid="status-loading-spinner"]{box-shadow:0 0 7px rgba(${G0_RGB},.56),0 0 13px -2px rgba(${G1_RGB},.40)!important}&::before{background:linear-gradient(#0000,rgba(${G0_RGB},.88) 30%,rgba(${G1_RGB},.84) 70%,#0000)!important;box-shadow:0 0 8px rgba(${G0_RGB},.50)!important}}` +
++      `& [data-testid="step-plan"][data-ag-sp-running="1"]{border-color:rgba(${G0_RGB},.40)!important;background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.18),rgba(${G1_RGB},.11) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.07),#0000 38%)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.42),0 4px 12px -6px ${shadow},0 1px 2px ${smallShadow}!important;&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}` +
++      `& [data-ag-cs-caustic="1"]::after{background:linear-gradient(90deg,#0000,rgba(${G0_RGB},.88) 34%,#fffffff5 50%,rgba(${G2_RGB},.82) 66%,#0000) 0 0/100% 1px no-repeat,linear-gradient(115deg,#0000 8%,rgba(${G0_RGB},.26) 30%,rgba(${G1_RGB},.22) 50%,rgba(${G2_RGB},.24) 70%,#0000 92%)!important}` +
++      `& .ag-cs-liftoff-ring::after{border-color:rgba(${G0_RGB},.64)!important;box-shadow:0 0 24px rgba(${G0_RGB},.44)!important}}`;
++  const adaptiveChrome = (scope, shadow) => `${scope}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row,[data-ag-cs-overview-shell="1"],.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"],[data-hover-card-popup],[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[role="dialog"]){transition:background-color ${T_SMOOTH},border-color ${T_SMOOTH},box-shadow ${T_SMOOTH}!important}&[data-ag-pp-open="1"] :is(.ag-pp-modal,.ag-pp-panel,.ag-pp-shell,.ag-pp-card){border-color:rgba(${P0_RGB},.30)!important;box-shadow:0 0 0 1px rgba(${P0_RGB},.16),0 20px 48px -16px ${shadow}!important}& #ag-prism-periodic-picker-root .ag-pp2d-shell{border-color:rgba(${P0_RGB},.28)!important}& ::-webkit-scrollbar-thumb{background:rgba(${V_RGB},.28)!important}& ::-webkit-scrollbar-thumb:hover{background:rgba(${V_RGB},.56)!important}}`;
++  const selectedRows = (scope, shadow) => `${scope}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-selected="true"]:not([data-ag-cs-row-running="1"])::after{background:var(--_sb)!important;box-shadow:var(--_sg)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-ag-cs-row-running="1"][data-selected="true"]::before{background:var(--_rb)!important;box-shadow:0 0 9px rgba(${G0_RGB},.64)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:rgba(${P0_RGB},.08)!important}& :is(.ag-pp-key,.ag-pp-mini-keycap,.ag-pp-tile):is(:hover,[data-selected="true"]){background:rgba(${P0_RGB},.22)!important;border-color:rgba(${P0_RGB},.66)!important;box-shadow:inset 0 1px 0 #ffffff3d,0 0 14px -3px rgba(${P0_RGB},.48)!important}& [data-testid="model-selector-panel"] [data-ces-model-selected="true"]{background:rgba(${P0_RGB},.16)!important;box-shadow:inset 0 0 0 1px rgba(${P0_RGB},.28)!important}}`;
++  const headerTint = (scope, shadow) => `${scope}{& [data-main-content-header="true"]::before{background-image:linear-gradient(180deg,rgba(${S_RGB},min(0.88,calc(var(--ag-wp-glass-top-a,.68)*.96))) 0,rgba(${S_RGB},min(0.78,calc(var(--ag-wp-glass-top-a,.68)*.82))) 58%,rgba(${S_RGB},min(0.28,calc(var(--ag-wp-glass-top-a,.68)*.30))) 86%,#0000)!important}& ::selection{background:rgba(${V_RGB},.32)!important;color:inherit}}`;
++  const sidebarTint = (scope, shadow) => `${scope}{& ${SIDE_SEL}{background:rgba(${P0_RGB},.15)!important;background-image:linear-gradient(108deg,rgba(${P0_RGB},.22),rgba(${P1_RGB},.12) 48%,rgba(${P2_RGB},.08) 82%,transparent)!important;border-color:rgba(${P0_RGB},.42)!important;box-shadow:inset 0 1px 0 #ffffff24,0 0 16px -6px rgba(${P0_RGB},.52)!important}& [data-side-panel-strip] :is([aria-selected="true"],[data-state="active"]){border-bottom-color:${P0}!important}& :is([role="menu"] [role="menuitem"]:is(:hover,[data-highlighted]),.ag-cs-ctx-menu .ag-cs-ctx-item:hover,:is([data-testid*="slash"],[class*="slash"]) :is([role="option"]:hover,[aria-selected="true"])){background:rgba(${V_RGB},.20)!important;color:inherit!important}}`;
++  const overviewGlass = (scope, shadow) => `${scope} [data-ag-cs-overview-shell="1"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(${S_RGB},.58)!important;background-image:linear-gradient(168deg,rgba(${V_RGB},.12),#0000 48%)!important;backdrop-filter:blur(22px) saturate(108%)!important}`;
++  const overviewShell = (scope, light) => `${scope} [data-ag-cs-overview-shell="1"]{background:transparent!important;${BLUR_NONE}border-radius:14px!important;border-color:rgba(${P0_RGB_DEF},.26)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.20),0 16px 40px -14px ${light ? 'rgba(15,23,42,.12)' : '#00000070'}!important}`;
++  const runningOverview = (scope, light) => `${scope} [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"]{border-color:rgba(${P0_RGB_DEF},.34)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.28),0 22px 48px -14px ${light ? 'rgba(15,23,42,.12)' : '#000000b8'}!important;&::before{background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.22) 0,rgba(${G1_RGB},.12) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.08),#0000 38%)!important}&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}`;
++  const modelOverlay = (scope, light) => `${scope} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"],[data-ag-cs-model-submenu="1"] .agy-overlay){background:rgba(${SG_RGB},.78)!important;background-image:linear-gradient(160deg,#ffffff14,transparent 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border:1px solid rgba(${P0_RGB},.24)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 18px 46px -14px ${light ? 'rgba(15,23,42,.12)' : '#0000008a'}!important}`;
++  const effortBar = (scope, light) => `${scope} [data-testid="model-selector-panel"] [data-testid="orchestrator-effort-bar"]{background:#ffffff0c!important;border:1px solid rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.14)!important}`;
++  const effortControls = (scope, light) => `${scope}{& [data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"]{color:color-mix(in srgb,${P0} 78%,${light ? '#334155' : '#F1F5F9'})!important;opacity:.94!important}& .ag-pp-mini-keycap{background:rgba(${P0_RGB_DEF},.14)!important;border-color:rgba(${P0_RGB},.32)!important;color:color-mix(in srgb,${P0} 36%,${light ? '#334155' : '#F8FAFC'})!important;box-shadow:inset 0 1px 0 #ffffff26,0 0 10px -4px rgba(${P0_RGB},.30)!important}& :is(.ces-ag-effort-row,[data-ces-effort-row="true"])[data-ces-max="true"]{background:rgba(${G0_RGB},.08)!important;box-shadow:inset 0 0 0 1px rgba(${G0_RGB},.44),0 0 14px -4px rgba(${G0_RGB},.46)!important}& .ces-root[data-theme="claude"] .ces-fill{background:linear-gradient(90deg,rgba(${G3_RGB},.20),rgba(${G0_RGB},.30))!important}& .ces-root[data-theme="claude"][data-energy="1"] .ces-fill{background:transparent!important}}`;
    const SURFACE_CSS_RULES = [
-     // Moat 1 & 2: Smart Subject Yield, Video Filter Split & Overview Host Protection
-     `${WP_1} #ag-prism-wallpaper-root :is(video:not(.ag-prism-wp-raw-mirror),canvas.ag-prism-wp-live-scene){filter:none !important;}`,
-@@ -64,7 +91,7 @@
-     `${WP_1}[data-ag-cs-motion="off"] #ag-prism-wallpaper-root .ag-prism-wp-media{transition:none !important;}`,
- 
-     // Shared WP_1 rules: Subject Yield, Model Dropdown Effort Labels, Reasoning Effort Slider & 2D Periodic Picker (@host-compat)
+-    // Moat 1 & 2: Smart Subject Yield, Video Filter Split & Overview Host Protection
+-    `${WP_1} #ag-prism-wallpaper-root :is(video:not(.ag-prism-wp-raw-mirror),canvas.ag-prism-wp-live-scene){filter:none !important;}`,
+-    `${WP_1}[data-ag-wp-video-blur="1"]:not([data-ag-wp-admire="1"]) #ag-prism-wallpaper-root :is(video:not(.ag-prism-wp-raw-mirror),canvas.ag-prism-wp-live-scene){filter:blur(var(--ag-prism-wp-blur,0px)) !important;}`,
+-    `${WP_1} [data-testid="overview-panel-host"]{background:transparent !important;${BLUR_NONE}border:none !important;box-shadow:none !important;}`,
+-    `${WP_1}[data-ag-cs-motion="off"] #ag-prism-wallpaper-root .ag-prism-wp-media{transition:none !important;}`,
+-
+-    // Shared WP_1 rules: Subject Yield, Model Dropdown Effort Labels, Reasoning Effort Slider & 2D Periodic Picker (@host-compat)
 -    `${WP_1}{` +
+-      `& #ag-prism-wallpaper-root .ag-prism-wp-media{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;transition:opacity ${T_SMOOTH},filter ${T_SMOOTH},object-position ${T_SMOOTH} !important;}` +
+-      `& #ag-prism-wallpaper-root .ag-prism-wp-raw-mirror{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;}` +
++    `${WP_1} #ag-prism-wallpaper-root :is(video:not(.ag-prism-wp-raw-mirror),canvas.ag-prism-wp-live-scene){filter:none!important;}`,
++    `${WP_1}[data-ag-wp-video-blur="1"]:not([data-ag-wp-admire="1"]) #ag-prism-wallpaper-root :is(video:not(.ag-prism-wp-raw-mirror),canvas.ag-prism-wp-live-scene){filter:blur(var(--ag-prism-wp-blur,0px))!important;}`,
++    `${WP_1} [data-testid="overview-panel-host"]{background:transparent!important;${BLUR_NONE}border:none!important;box-shadow:none!important;}`,
++    `${WP_1}[data-ag-cs-motion="off"] #ag-prism-wallpaper-root .ag-prism-wp-media{transition:none!important;}`,
 +    `${WP_D1}{` +
-       `& #ag-prism-wallpaper-root .ag-prism-wp-media{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;transition:opacity ${T_SMOOTH},filter ${T_SMOOTH},object-position ${T_SMOOTH} !important;}` +
-       `& #ag-prism-wallpaper-root .ag-prism-wp-raw-mirror{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;}` +
++      `& #ag-prism-wallpaper-root .ag-prism-wp-media{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%)!important;transition:opacity ${T_SMOOTH},filter ${T_SMOOTH},object-position ${T_SMOOTH}!important;}` +
++      `& #ag-prism-wallpaper-root .ag-prism-wp-raw-mirror{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%)!important;}` +
        `& :is(.agy-overlay[data-ag-cs-model-overlay="1"],[data-testid="model-selector-panel"]) :is([data-testid="model-selector-effort-group"]+span,[data-ces-eff-key]),& [data-ag-cs-model-submenu="1"] :is([data-ces-orch-row="1"],[data-testid="orchestrator-picker-row"]) span.opacity-70{color:color-mix(in srgb,${P0} 72%,#fff)!important;opacity:.94!important}` +
-@@ -79,7 +106,7 @@
+       `& [data-testid="model-selector-panel"] [data-ces-model-selected="true"] :is([data-testid="model-selector-effort-group"]+span,[data-ces-eff-key]){color:color-mix(in srgb,${P0} 84%,#fff)!important;text-shadow:0 0 8px rgba(${P0_RGB},.34)!important;opacity:1!important}` +
+       `& .ces-ag-effort-row:not([data-ag-orch-p]) :is(.ces-ag-effort-value,[data-ces-part="value"]){color:color-mix(in srgb,${G0} 76%,#fff)!important;--ces-glow-color:rgba(${G0_RGB},.88)!important;text-shadow:0 0 10px rgba(${G0_RGB},.42)!important}` +
+@@ -79,71 +115,85 @@
        `& .ces-root[data-theme="claude"] .ces-knob-notch{background:color-mix(in srgb,${G0} 44%,#11141c)!important}` +
        `& .ces-set{background:rgba(${SG_RGB},.86)!important;border-color:rgba(${P0_RGB},.26)!important;& .ces-set-opt.is-on{background:rgba(${P0_RGB},.24)!important;border-color:rgba(${P0_RGB},.68)!important}}` +
        `& #ag-prism-periodic-picker-root[data-in-flow="0"] .ag-pp2d-shell{background:rgba(${SG_RGB},.76)!important;background-image:linear-gradient(164deg,#ffffff14,#0000 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border-color:rgba(${P0_RGB},.26)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 20px 48px -14px #0000008a!important}` +
 -      `& :is(a[href^="sidecar://"],button[data-sidecar],[data-testid="sidecar-pill"],[data-testid="plugin-nav-pill"]){text-decoration:none!important;border-radius:999px!important}}`,
+-
+-    // Dark 4-Zone Spatial Luminance Field & Adaptive Breakout Glow Aliases
+-    `${WP_D1}{--ag-vr:${V_RGB_DEF};--ag-mr:${M_RGB_DEF};--ag-sr:${S_RGB_DEF};--ag-sgr:${SG_RGB_DEF};--ag-p0r:${P0_RGB_DEF};--ag-g0:${G0_DEF};--ag-g1:${G1_DEF};--ag-g2:${G2_DEF};--ag-g3:${G3_DEF};--ag-g0r:${G0R_DEF};--ag-g1r:${G1R_DEF};--ag-g2r:${G2R_DEF};--ag-g3r:${G3R_DEF};& #ag-prism-wallpaper-root .ag-prism-wp-dim{background-image:${ZONE_CLOUD_D};transition:opacity ${T_SMOOTH},background-color ${T_SMOOTH},background-image ${T_SMOOTH} !important;}}`,
 +      `& :is(a[href^="sidecar://"],button[data-sidecar],[data-testid="sidecar-pill"],[data-testid="plugin-nav-pill"]){text-decoration:none!important;border-radius:999px!important}& .ag-cs-smooth-caret{background:#2563EB!important;box-shadow:0 0 8px rgba(37,99,235,.85),0 0 3px rgba(37,99,235,.95)!important}}`,
- 
-     // Dark 4-Zone Spatial Luminance Field & Adaptive Breakout Glow Aliases
-     `${WP_D1}{--ag-vr:${V_RGB_DEF};--ag-mr:${M_RGB_DEF};--ag-sr:${S_RGB_DEF};--ag-sgr:${SG_RGB_DEF};--ag-p0r:${P0_RGB_DEF};--ag-g0:${G0_DEF};--ag-g1:${G1_DEF};--ag-g2:${G2_DEF};--ag-g3:${G3_DEF};--ag-g0r:${G0R_DEF};--ag-g1r:${G1R_DEF};--ag-g2r:${G2R_DEF};--ag-g3r:${G3R_DEF};& #ag-prism-wallpaper-root .ag-prism-wp-dim{background-image:${ZONE_CLOUD_D};transition:opacity ${T_SMOOTH},background-color ${T_SMOOTH},background-image ${T_SMOOTH} !important;}}`,
-@@ -87,8 +114,8 @@
++    `${WP_D1}{--ag-vr:${V_RGB_DEF};--ag-mr:${M_RGB_DEF};--ag-sr:${S_RGB_DEF};--ag-sgr:${SG_RGB_DEF};--ag-p0r:${P0_RGB_DEF};--ag-g0:${G0_DEF};--ag-g1:${G1_DEF};--ag-g2:${G2_DEF};--ag-g3:${G3_DEF};--ag-g0r:${G0R_DEF};--ag-g1r:${G1R_DEF};--ag-g2r:${G2R_DEF};--ag-g3r:${G3R_DEF};& #ag-prism-wallpaper-root .ag-prism-wp-dim{background-image:${ZONE_CLOUD_D};transition:opacity ${T_SMOOTH},background-color ${T_SMOOTH},background-image ${T_SMOOTH}!important;}}`,
+     `${WP_TINT_D4},${WP_TINT_D4}>body{--ag-prism-cobalt:${G0}!important;--ag-prism-iris:${G1}!important;--ag-prism-coral:${G2}!important;--ag-prism-amber:${G3}!important;--_x4:conic-gradient(${C0},${C1} 95deg,${C2} 185deg,${C3} 275deg,${C0})!important;--_ks:0 0 13px -2px rgba(${G0_RGB},.58),0 2px 6px #00000066!important;--_sb:linear-gradient(180deg,${C0},${C1} 36%,${C2} 70%,${C3})!important;--_rb:linear-gradient(180deg,${C3},${C2} 28%,${C1} 64%,${C0})!important;--ag-cs-run-star:${C0}!important;--_na:${C0}!important;--_ps:#FFFFFFE8,${C0} 24%,${C1} 50%,${C2} 75%,${C3} 92%,transparent!important;--_sg:0 0 11px rgba(${G0_RGB},.84),0 0 5px rgba(${G2_RGB},.58),0 0 2px #ffffff5e!important;--ag-cs-run-wash:linear-gradient(90deg,rgba(${G0_RGB},.18),rgba(${G1_RGB},.09) 55%,transparent)!important;--_rr:conic-gradient(rgba(${G0_RGB},.34),${C0} 112deg,${C1} 204deg,${C2} 276deg,${C3} 330deg,rgba(${G0_RGB},.34))!important;--ag-cs-run-core:rgba(${S_RGB},.92)!important;--_rs:0 0 8px rgba(${G0_RGB},.86)!important;--_ro:0 0 10px rgba(${G0_RGB},.48)!important;--_nd:color-mix(in srgb,${C1} 42%,#ecf0f878)!important;--_ng:0 0 9px rgba(${G0_RGB},.78),0 0 3px #ffffff52!important;--_cb:${C0}!important;--_cs:0 0 9px rgba(${G0_RGB},.84)!important;--_s1:rgba(${G0_RGB},.44)!important;--_s2:rgba(${G1_RGB},.24)!important;--_s3:rgba(${G0_RGB},.07)!important}`,
      `${WP_TINT_6} nav[data-testid="conversation-navigator"] :is([data-active="true"],[aria-current="true"])>span{background:linear-gradient(135deg,${C0},${C1})!important;box-shadow:var(--_ng)!important}`,
- 
-     // Shared WP_TINT_1 / WP_TINT_2 / WP_TINT_7 / WP_TINT_D1 adaptive surface chrome
--    `${WP_TINT_1}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row,[data-ag-cs-overview-shell="1"],.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-hover-card-popup],[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[role="dialog"]){transition:background-color ${T_SMOOTH},border-color ${T_SMOOTH},box-shadow ${T_SMOOTH}!important}&[data-ag-pp-open="1"] :is(.ag-pp-modal,.ag-pp-panel,.ag-pp-shell,.ag-pp-card){border-color:rgba(${P0_RGB},.30)!important;box-shadow:0 0 0 1px rgba(${P0_RGB},.16),0 20px 48px -16px #00000085!important}& #ag-prism-periodic-picker-root .ag-pp2d-shell{border-color:rgba(${P0_RGB},.28)!important}& ::-webkit-scrollbar-thumb{background:rgba(${V_RGB},.28)!important}& ::-webkit-scrollbar-thumb:hover{background:rgba(${V_RGB},.56)!important}}`,
+-
+-    // Shared WP_TINT_1 / WP_TINT_2 / WP_TINT_7 / WP_TINT_D1 adaptive surface chrome
+-    `${WP_TINT_1}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row,[data-ag-cs-overview-shell="1"],.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"],[data-hover-card-popup],[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[role="dialog"]){transition:background-color ${T_SMOOTH},border-color ${T_SMOOTH},box-shadow ${T_SMOOTH}!important}&[data-ag-pp-open="1"] :is(.ag-pp-modal,.ag-pp-panel,.ag-pp-shell,.ag-pp-card){border-color:rgba(${P0_RGB},.30)!important;box-shadow:0 0 0 1px rgba(${P0_RGB},.16),0 20px 48px -16px #00000085!important}& #ag-prism-periodic-picker-root .ag-pp2d-shell{border-color:rgba(${P0_RGB},.28)!important}& ::-webkit-scrollbar-thumb{background:rgba(${V_RGB},.28)!important}& ::-webkit-scrollbar-thumb:hover{background:rgba(${V_RGB},.56)!important}}`,
 -    `${WP_TINT_2}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-selected="true"]:not([data-ag-cs-row-running="1"])::after{background:var(--_sb)!important;box-shadow:var(--_sg)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-ag-cs-row-running="1"][data-selected="true"]::before{background:var(--_rb)!important;box-shadow:0 0 9px rgba(${G0_RGB},.64)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:rgba(${P0_RGB},.08)!important}& :is(.ag-pp-key,.ag-pp-mini-keycap,.ag-pp-tile):is(:hover,[data-selected="true"]){background:rgba(${P0_RGB},.22)!important;border-color:rgba(${P0_RGB},.66)!important;box-shadow:inset 0 1px 0 #ffffff3d,0 0 14px -3px rgba(${P0_RGB},.48)!important}& [data-testid="model-selector-panel"] [data-ces-model-selected="true"]{background:rgba(${P0_RGB},.16)!important;box-shadow:inset 0 0 0 1px rgba(${P0_RGB},.28)!important}}`,
-+    `${WP_TINT_D1}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row,[data-ag-cs-overview-shell="1"],.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-hover-card-popup],[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[role="dialog"]){transition:background-color ${T_SMOOTH},border-color ${T_SMOOTH},box-shadow ${T_SMOOTH}!important}&[data-ag-pp-open="1"] :is(.ag-pp-modal,.ag-pp-panel,.ag-pp-shell,.ag-pp-card){border-color:rgba(${P0_RGB},.30)!important;box-shadow:0 0 0 1px rgba(${P0_RGB},.16),0 20px 48px -16px #00000085!important}& #ag-prism-periodic-picker-root .ag-pp2d-shell{border-color:rgba(${P0_RGB},.28)!important}& ::-webkit-scrollbar-thumb{background:rgba(${V_RGB},.28)!important}& ::-webkit-scrollbar-thumb:hover{background:rgba(${V_RGB},.56)!important}}`,
-+    `${WP_TINT_D2}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-selected="true"]:not([data-ag-cs-row-running="1"])::after{background:var(--_sb)!important;box-shadow:var(--_sg)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-ag-cs-row-running="1"][data-selected="true"]::before{background:var(--_rb)!important;box-shadow:0 0 9px rgba(${G0_RGB},.64)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:rgba(${P0_RGB},.08)!important}& :is(.ag-pp-key,.ag-pp-mini-keycap,.ag-pp-tile):is(:hover,[data-selected="true"]){background:rgba(${P0_RGB},.22)!important;border-color:rgba(${P0_RGB},.66)!important;box-shadow:inset 0 1px 0 #ffffff3d,0 0 14px -3px rgba(${P0_RGB},.48)!important}& [data-testid="model-selector-panel"] [data-ces-model-selected="true"]{background:rgba(${P0_RGB},.16)!important;box-shadow:inset 0 0 0 1px rgba(${P0_RGB},.28)!important}}`,
++    adaptiveChrome(WP_TINT_D1, '#00000085'),
++    selectedRows(WP_TINT_D2, '#00000085'),
      `${WP_TINT_7}{& :is([data-testid="overlay-scrollbar-thumb"],[data-testid="vertical-scrollbar-thumb"],[data-testid="horizontal-scrollbar-thumb"]){background:rgba(${V_RGB},.28)!important;transition:background-color .18s!important}& :is([data-testid="overlay-scrollbar"]:hover [data-testid="overlay-scrollbar-thumb"],[data-testid="overlay-scrollbar"][data-expanded="true"] [data-testid="overlay-scrollbar-thumb"],[data-testid="vertical-scrollbar-thumb"]:hover,[data-testid="horizontal-scrollbar-thumb"]:hover){background:rgba(${V_RGB},.56)!important}}`,
-     `${WP_TINT_D1}{& [data-main-content-header="true"]::before{background-image:linear-gradient(180deg,rgba(${S_RGB},min(0.88,calc(var(--ag-wp-glass-top-a,.68)*.96))) 0,rgba(${S_RGB},min(0.78,calc(var(--ag-wp-glass-top-a,.68)*.82))) 58%,rgba(${S_RGB},min(0.28,calc(var(--ag-wp-glass-top-a,.68)*.30))) 86%,#0000)!important}& ::selection{background:rgba(${V_RGB},.32)!important;color:inherit}}`,
- 
-@@ -122,12 +149,12 @@
-     `${WP_MICA_D} :is(.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl,.ag-cs-home-panel)[class]{background-color:rgba(${S_RGB},min(.88,calc(var(--ag-wp-glass-input-a,.74) + .08)))!important;background-image:var(--ag-wp-mica-input,none)!important;background-size:100% 100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid ${S_BD}!important;box-shadow:inset 0 1px 0 var(--ag-wp-glass-rim,#ffffff1a),0 10px 28px -12px #00000061!important}`,
- 
-     // Composer Triggers (+ button, model selector), Hover Preview Card, Model Overlay, Effort Row & Periodic Keycap (@host-compat)
+-    `${WP_TINT_D1}{& [data-main-content-header="true"]::before{background-image:linear-gradient(180deg,rgba(${S_RGB},min(0.88,calc(var(--ag-wp-glass-top-a,.68)*.96))) 0,rgba(${S_RGB},min(0.78,calc(var(--ag-wp-glass-top-a,.68)*.82))) 58%,rgba(${S_RGB},min(0.28,calc(var(--ag-wp-glass-top-a,.68)*.30))) 86%,#0000)!important}& ::selection{background:rgba(${V_RGB},.32)!important;color:inherit}}`,
+-
+-    // Moat 3 - Surface 1 (Ordinary chrome on prism-0; isolated from --ag-g0)
+-    `${WP_TINT_D2}{& ${SIDE_SEL}{background:rgba(${P0_RGB},.15)!important;background-image:linear-gradient(108deg,rgba(${P0_RGB},.22),rgba(${P1_RGB},.12) 48%,rgba(${P2_RGB},.08) 82%,transparent)!important;border-color:rgba(${P0_RGB},.42)!important;box-shadow:inset 0 1px 0 #ffffff24,0 0 16px -6px rgba(${P0_RGB},.52)!important}& [data-side-panel-strip] :is([aria-selected="true"],[data-state="active"]){border-bottom-color:${P0}!important}& :is([role="menu"] [role="menuitem"]:is(:hover,[data-highlighted]),.ag-cs-ctx-menu .ag-cs-ctx-item:hover,:is([data-testid*="slash"],[class*="slash"]) :is([role="option"]:hover,[aria-selected="true"])){background:rgba(${V_RGB},.20)!important;color:inherit!important}}`,
+-
+-    // Breakout glow rules for running/completion badges, spinners, Sidebar Studio, step-plan & overview inner rows (excludes overview outer shell border/shadow)
+-    `${WP_TINT_D2}{` +
+-      `& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-running="1"]::after,& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-from-running="1"]::before{background:var(--_rb)!important;box-shadow:0 0 7px rgba(${G0_RGB},.52)!important}` +
+-      `& :is([data-ag-cs-row-running="1"],[data-ag-sub-running="1"],[data-ag-sp-running="1"]){box-shadow:0 0 16px -6px rgba(${G0_RGB},.50)!important;transition:box-shadow ${T_SMOOTH}!important;& svg{color:${G0}!important}}` +
+-      `& [data-testid="status-loading-spinner"]{background:var(--ag-cs-run-core)!important;box-shadow:var(--_ro)!important;&::before{background:var(--_rr)!important}&::after{background:var(--ag-cs-run-core)!important}& [data-agent-state-dot]{background:var(--ag-cs-run-star)!important;box-shadow:var(--_rs)!important}}` +
+-      `& .ag-prism-sb-spin{border-color:rgba(${G0_RGB},.24)!important;border-top-color:${G0}!important;border-right-color:${G1}!important}` +
+-      `& ${ROW_SCOPE} ${DONE_DOT},& .ag-prism-sb-dot:is([data-status="running"],[data-status="done"],[data-status="completed"],[data-status="unread"],[data-unread="1"]){background:${G0}!important;box-shadow:0 0 8px rgba(${G0_RGB},.80),0 0 2px #ffffff5c!important}` +
+-      `& ${ROW_SCOPE} ${DONE_ICO},& [data-testid="status-task-running"]{color:${G0}!important;filter:drop-shadow(0 0 5px rgba(${G0_RGB},.58))!important}` +
+-      `& [data-testid="step-plan-item"][data-status="done"]{--_sc:${G0}!important}` +
+-      `& [data-testid="step-plan-chip"]>svg circle:last-child{stroke:${G0}!important}` +
+-      `& [data-testid="overview-panel"] .p-1>button[data-ag-sub-sec-running="1"]{background-image:radial-gradient(88px 140% at 14px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.07) 52%,#0000)!important}` +
+-      `& ${SUB_RUN}{background-image:radial-gradient(92px 150% at 18px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.09) 48%,#0000),linear-gradient(90deg,rgba(${G0_RGB},.10),rgba(${G1_RGB},.05) 56%,#0000)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.18),0 0 16px -6px rgba(${G0_RGB},.44)!important;& [data-testid="status-loading-spinner"]{box-shadow:0 0 7px rgba(${G0_RGB},.56),0 0 13px -2px rgba(${G1_RGB},.40)!important}&::before{background:linear-gradient(#0000,rgba(${G0_RGB},.88) 30%,rgba(${G1_RGB},.84) 70%,#0000)!important;box-shadow:0 0 8px rgba(${G0_RGB},.50)!important}}` +
+-      `& [data-testid="step-plan"][data-ag-sp-running="1"]{border-color:rgba(${G0_RGB},.40)!important;background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.18),rgba(${G1_RGB},.11) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.07),#0000 38%)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.42),0 4px 12px -6px #00000061,0 1px 2px #00000038!important;&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}` +
+-      `& [data-ag-cs-caustic="1"]::after{background:linear-gradient(90deg,#0000,rgba(${G0_RGB},.88) 34%,#fffffff5 50%,rgba(${G2_RGB},.82) 66%,#0000) 0 0/100% 1px no-repeat,linear-gradient(115deg,#0000 8%,rgba(${G0_RGB},.26) 30%,rgba(${G1_RGB},.22) 50%,rgba(${G2_RGB},.24) 70%,#0000 92%)!important}` +
+-      `& .ag-cs-liftoff-ring::after{border-color:rgba(${G0_RGB},.64)!important;box-shadow:0 0 24px rgba(${G0_RGB},.44)!important}}`,
+-
+-    // Moat 3 - Surface 2 (Overview Panel): Idle & Running outer borders strictly stay on wallpaper primary prism-0-rgb; inner wash/sweep use glow-0..2
+-    `${WP_TINT_D6} [data-ag-cs-overview-shell="1"]{background:transparent !important;${BLUR_NONE}border-radius:14px!important;border-color:rgba(${P0_RGB_DEF},.26)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.20),0 16px 40px -14px #00000070!important}`,
+-    `${WP_TINT_D6} [data-ag-cs-overview-shell="1"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(${S_RGB},.58)!important;background-image:linear-gradient(168deg,rgba(${V_RGB},.12),#0000 48%)!important;backdrop-filter:blur(22px) saturate(108%)!important}`,
+-    `${WP_TINT_D6} [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"]{border-color:rgba(${P0_RGB_DEF},.34)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.28),0 22px 48px -14px #000000b8!important;&::before{background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.22) 0,rgba(${G1_RGB},.12) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.08),#0000 38%)!important}&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}`,
++    headerTint(WP_TINT_D1, '#00000085'),
++    sidebarTint(WP_TINT_D2, '#00000085'),
++    runningTintRules(WP_TINT_D2, '#00000061', '#00000038'),
++    overviewShell(WP_TINT_D6, false),
++    overviewGlass(WP_TINT_D6, '#00000085'),
++    runningOverview(WP_TINT_D6, false),
+     `${WP_TINT_D6} [role="dialog"]{background:rgba(${S_RGB},.84)!important;${BLUR_D}border-color:rgba(${V_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1f,0 22px 54px -16px #0000008a!important}`,
+-
+-    // Moat 3 - Surface 3 & 4 (Composer, Queued/Ask Cards, Menus & Video Mica Input)
+     `${WP_TINT_D4}{& ${COMP_ALL}{position:relative!important;background-color:rgba(${S_RGB},var(--ag-wp-glass-input-a,.70))!important;border-color:rgba(${P0_RGB},.44)!important;box-shadow:inset 0 1px 0 #ffffff36,inset 0 0 0 1px rgba(${P0_RGB},.14),0 0 12px -2px rgba(${P0_RGB},.22),0 10px 28px -12px #0000005c!important;&:focus-within{border-color:rgba(${P0_RGB},.58)!important;box-shadow:inset 0 1px 0 #ffffff47,inset 0 0 0 1px rgba(${P0_RGB},.16),0 10px 32px -12px rgba(${G0_RGB},.34),0 4px 20px -8px rgba(${G2_RGB},.24)!important}}& :is([data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"]){position:relative!important;background:rgba(${S_RGB},.74)!important;${BLUR_D}border-color:rgba(${P0_RGB},.28)!important;box-shadow:inset 0 1px 0 #ffffff24,0 10px 26px -12px #0000006b!important}& :is([role="menu"],[data-testid="title-menu-bar"] [data-browser-occluder="true"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[data-testid*="slash"],[class*="slash"][role="listbox"],[class*="slash-menu"]){background:rgba(${S_RGB},.82)!important;${BLUR_D}border-color:rgba(${V_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 36px -12px #0000007a!important}}`,
+     `${WP_MICA_D} :is(.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl)[class]{background-color:rgba(${S_RGB},min(.88,calc(var(--ag-wp-glass-input-a,.74) + .08)))!important;background-image:var(--ag-wp-mica-input,none)!important;background-size:100% 100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid ${S_BD}!important;box-shadow:inset 0 1px 0 var(--ag-wp-glass-rim,#ffffff1a),0 10px 28px -12px #00000061!important}`,
+-
+-    // Composer Triggers (+ button, model selector), Hover Preview Card, Model Overlay, Effort Row & Periodic Keycap (@host-compat)
 -    `${WP_6} ${COMP_TRIGGERS}{background:rgba(${SG_RGB},.42)!important;border-color:rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1c!important;color:#f1f5f9eb!important}`,
 -    `${WP_7} ${COMP_TRIGGERS}:is(:hover:not(:disabled),[aria-expanded="true"]){background:rgba(${P0_RGB},.16)!important;border-color:rgba(${P0_RGB},.44)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 0 12px -4px rgba(${P0_RGB},.34)!important;color:#fff!important}`,
 -    `${WP_6} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"],[data-ag-cs-model-submenu="1"] .agy-overlay){background:rgba(${SG_RGB},.78)!important;background-image:linear-gradient(160deg,#ffffff14,transparent 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border:1px solid rgba(${P0_RGB},.24)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 18px 46px -14px #0000008a!important}`,
-+    `${WP_D6} ${COMP_TRIGGERS}{background:rgba(${SG_RGB},.42)!important;border-color:rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1c!important;color:#f1f5f9eb!important}`,
-+    `${WP_D7} ${COMP_TRIGGERS}:is(:hover:not(:disabled),[aria-expanded="true"]){background:rgba(${P0_RGB},.16)!important;border-color:rgba(${P0_RGB},.44)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 0 12px -4px rgba(${P0_RGB},.34)!important;color:#fff!important}`,
-+    `${WP_D6} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"],[data-ag-cs-model-submenu="1"] .agy-overlay){background:rgba(${SG_RGB},.78)!important;background-image:linear-gradient(160deg,#ffffff14,transparent 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border:1px solid rgba(${P0_RGB},.24)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 18px 46px -14px #0000008a!important}`,
-     `${WP_8}{& [data-hover-card-popup]{background-color:rgba(${SG_RGB},0.72) !important;}& [data-ag-diff-chip-file="1"] :is([data-testid="entity-pill"],.inline-pill){background:transparent !important;${BLUR_NONE}border:0!important;box-shadow:none!important}}`,
+-    `${WP_8}{& [data-hover-card-popup]{background-color:rgba(${SG_RGB},0.72) !important;}& [data-ag-diff-chip-file="1"] :is([data-testid="entity-pill"],.inline-pill){background:transparent !important;${BLUR_NONE}border:0!important;box-shadow:none!important}}`,
 -    `${WP_5} [data-testid="model-selector-panel"] [data-testid="orchestrator-effort-bar"]{background:#ffffff0c!important;border:1px solid rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.14)!important}`,
 -    `${WP_2}{& [data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"]{color:color-mix(in srgb,${P0} 78%,#F1F5F9) !important;opacity:.94!important}& .ag-pp-mini-keycap{background:rgba(${P0_RGB_DEF},.14)!important;border-color:rgba(${P0_RGB},.32)!important;color:color-mix(in srgb,${P0} 36%,#F8FAFC)!important;box-shadow:inset 0 1px 0 #ffffff26,0 0 10px -4px rgba(${P0_RGB},.30)!important}& :is(.ces-ag-effort-row,[data-ces-effort-row="true"])[data-ces-max="true"]{background:rgba(${G0_RGB},.08)!important;box-shadow:inset 0 0 0 1px rgba(${G0_RGB},.44),0 0 14px -4px rgba(${G0_RGB},.46)!important}& .ces-root[data-theme="claude"] .ces-fill{background:linear-gradient(90deg,rgba(${G3_RGB},.20),rgba(${G0_RGB},.30))!important}& .ces-root[data-theme="claude"][data-energy="1"] .ces-fill{background:transparent!important}}`,
-+    `${WP_D5} [data-testid="model-selector-panel"] [data-testid="orchestrator-effort-bar"]{background:#ffffff0c!important;border:1px solid rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.14)!important}`,
-+    `${WP_D2}{& [data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"]{color:color-mix(in srgb,${P0} 78%,#F1F5F9) !important;opacity:.94!important}& .ag-pp-mini-keycap{background:rgba(${P0_RGB_DEF},.14)!important;border-color:rgba(${P0_RGB},.32)!important;color:color-mix(in srgb,${P0} 36%,#F8FAFC)!important;box-shadow:inset 0 1px 0 #ffffff26,0 0 10px -4px rgba(${P0_RGB},.30)!important}& :is(.ces-ag-effort-row,[data-ces-effort-row="true"])[data-ces-max="true"]{background:rgba(${G0_RGB},.08)!important;box-shadow:inset 0 0 0 1px rgba(${G0_RGB},.44),0 0 14px -4px rgba(${G0_RGB},.46)!important}& .ces-root[data-theme="claude"] .ces-fill{background:linear-gradient(90deg,rgba(${G3_RGB},.20),rgba(${G0_RGB},.30))!important}& .ces-root[data-theme="claude"][data-energy="1"] .ces-fill{background:transparent!important}}`,
- 
-     // Persona refinement: Moonlight Opal sidebar whisper + crisp zero-blur inline/sidecar/plugin pills
+-
+-    // Persona refinement: Moonlight Opal sidebar whisper + crisp zero-blur inline/sidecar/plugin pills
++    `${WP_D6} ${COMP_TRIGGERS}{background:rgba(${SG_RGB},.42)!important;border-color:rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1c!important;color:#f1f5f9eb!important}`,
++    `${WP_D7} ${COMP_TRIGGERS}:is(:hover:not(:disabled),[aria-expanded="true"]){background:rgba(${P0_RGB},.16)!important;border-color:rgba(${P0_RGB},.44)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 0 12px -4px rgba(${P0_RGB},.34)!important;color:#fff!important}`,
++    modelOverlay(WP_D6, false),
++    `${WP_8}{& [data-hover-card-popup]{background-color:rgba(${SG_RGB},0.72)!important;}& [data-ag-diff-chip-file="1"] :is([data-testid="entity-pill"],.inline-pill){background:transparent!important;${BLUR_NONE}border:0!important;box-shadow:none!important}}`,
++    effortBar(WP_D5, false),
++    effortControls(WP_D2, false),
      `${WP_MONO_D2}{& ${SIDE_SEL}{background:rgba(220,226,236,0.11)!important;background-image:radial-gradient(58% 130% at 0 50%,rgba(${P0_RGB},.16),#0000 68%)!important;border-color:rgba(${P0_RGB},.34)!important;box-shadow:inset 0 1px 0 #ffffff24,0 0 12px -6px rgba(${P0_RGB},.32)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:#dce2ec12!important}}`,
-@@ -142,6 +169,71 @@
+     `${WP_D4} ${INLINE_PILL}{background:rgba(${S_RGB},.80)!important;border:1px solid #ffffff29!important;box-shadow:inset 0 1px 0 #ffffff24,0 2px 8px -3px #00000057!important;color:#EEF3FA!important;opacity:1!important;text-shadow:none!important;&:hover{background:rgba(${S_RGB},.86)!important;border-color:rgba(${P0_RGB},.56)!important;box-shadow:inset 0 1px 0 #ffffff38,0 0 12px -4px rgba(${P0_RGB},.42)!important;color:#fff!important}& :is(span,svg,a,code){color:inherit!important;opacity:1!important;text-shadow:none!important}}`,
+-
+-    // Moat 5: Hold-to-Admire (Alt+Shift+V / double-click blank area -> 220ms fade to silhouette)
+     `${WP_ADMIRE_1}{& .agy-shell{opacity:.05!important;transition:opacity .22s cubic-bezier(.22,1,.36,1)!important}& :is([data-testid="sidebar-split"]>div:first-child,[data-ag-cs-conv-seat="1"],[data-testid="aux-pane-split"]>div:last-child){transition:opacity .22s cubic-bezier(.22,1,.36,1)!important}& [data-ag-cs-conv-seat="1"]::before,& [data-main-content-header="true"]::before,& :is(.ag-cs-conv-aura-host,.ag-cs-conv-glow){opacity:0!important}& #ag-prism-wallpaper-root :is(.ag-prism-wp-media,.ag-prism-wp-webgl){opacity:1!important;filter:none!important;transition:opacity .22s cubic-bezier(.22,1,.36,1),filter .22s cubic-bezier(.22,1,.36,1)!important}& #ag-prism-wallpaper-root :is(.ag-prism-wp-dim,.ag-prism-wp-grain){opacity:0!important;transition:opacity .22s cubic-bezier(.22,1,.36,1)!important}}`,
+-
+-    // Eco & Reduced-Motion guardrails
+     `${WP_ECO_COMMON} :is(.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-ag-cs-top-card="1"],[role="menu"],[data-testid="title-menu-bar"] [data-browser-occluder="true"],.ag-cs-ctx-menu,[role="dialog"]){${BLUR_NONE}}`,
+     `${WP_7}${ECO} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"]){${BLUR_NONE}background:rgba(${SG_RGB},.88)!important}`,
      `${WP_1}${ECO} #ag-prism-periodic-picker-root[data-in-flow="0"] .ag-pp2d-shell{${BLUR_NONE}background:rgba(${SG_RGB},.90)!important}`,
      `${WP_ECO_D} [data-ag-cs-overview-shell="1"]::before{${BLUR_NONE}background:rgba(${S_RGB},.84)!important}`,
      '@media (prefers-reduced-motion:reduce){html[data-ag-prism-wallpaper="on"] #ag-prism-wallpaper-root :is(.ag-prism-wp-media,.ag-prism-wp-dim),html[data-ag-wp-admire="1"] .agy-shell{transition:none!important;animation:none!important}}',
-+
-+    // Light glass counterparts; dark cinema declarations above are preserved.
 +    `${WP_L1}{` +
-+      `& #ag-prism-wallpaper-root .ag-prism-wp-media{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;transition:opacity ${T_SMOOTH},filter ${T_SMOOTH},object-position ${T_SMOOTH} !important;}` +
-+      `& #ag-prism-wallpaper-root .ag-prism-wp-raw-mirror{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%) !important;}` +
++      `& #ag-prism-wallpaper-root .ag-prism-wp-media{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%)!important;transition:opacity ${T_SMOOTH},filter ${T_SMOOTH},object-position ${T_SMOOTH}!important;}` +
++      `& #ag-prism-wallpaper-root .ag-prism-wp-raw-mirror{object-position:calc(var(--ag-wp-focal-x,50%) + var(--ag-wp-yield-shift-x,0%)) var(--ag-wp-focal-y,50%)!important;}` +
 +      `& :is(.agy-overlay[data-ag-cs-model-overlay="1"],[data-testid="model-selector-panel"]) :is([data-testid="model-selector-effort-group"]+span,[data-ces-eff-key]),& [data-ag-cs-model-submenu="1"] :is([data-ces-orch-row="1"],[data-testid="orchestrator-picker-row"]) span.opacity-70{color:color-mix(in srgb,${P0} 72%,#334155)!important;opacity:.94!important}` +
 +      `& [data-testid="model-selector-panel"] [data-ces-model-selected="true"] :is([data-testid="model-selector-effort-group"]+span,[data-ces-eff-key]){color:color-mix(in srgb,${P0} 84%,#334155)!important;text-shadow:0 0 8px rgba(${P0_RGB},.34)!important;opacity:1!important}` +
 +      `& .ces-ag-effort-row:not([data-ag-orch-p]) :is(.ces-ag-effort-value,[data-ces-part="value"]){color:color-mix(in srgb,${G0} 76%,#334155)!important;--ces-glow-color:rgba(${G0_RGB},.88)!important;text-shadow:0 0 10px rgba(${G0_RGB},.42)!important}` +
@@ -1911,45 +2158,30 @@ index 2799979..06ee06d 100644
 +      `& .ces-set{background:rgba(${SG_RGB},.86)!important;border-color:rgba(${P0_RGB},.26)!important;& .ces-set-opt.is-on{background:rgba(${P0_RGB},.24)!important;border-color:rgba(${P0_RGB},.68)!important}}` +
 +      `& #ag-prism-periodic-picker-root[data-in-flow="0"] .ag-pp2d-shell{background:rgba(${SG_RGB},.76)!important;background-image:linear-gradient(164deg,#ffffff14,#0000 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border-color:rgba(${P0_RGB},.26)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 20px 48px -14px rgba(15,23,42,.12)!important}` +
 +      `& :is(a[href^="sidecar://"],button[data-sidecar],[data-testid="sidecar-pill"],[data-testid="plugin-nav-pill"]){text-decoration:none!important;border-radius:999px!important}}`,
-+    `${WP_L1}{--ag-vr:${V_RGB_DEF};--ag-mr:var(--ag-wp-muted-rgb,248,250,253);--ag-sr:var(--ag-wp-surface-tint-rgb,248,250,253);--ag-sgr:var(--ag-wp-glass-rgb,248,250,253);--ag-p0r:${P0_RGB_DEF};--ag-g0:${G0_DEF};--ag-g1:${G1_DEF};--ag-g2:${G2_DEF};--ag-g3:${G3_DEF};--ag-g0r:${G0R_DEF};--ag-g1r:${G1R_DEF};--ag-g2r:${G2R_DEF};--ag-g3r:${G3R_DEF};--ag-l-acc:#2563EB;--ag-l-acc2:#7C3AED;--ag-l-caret:#8CCAF9;& #ag-prism-wallpaper-root .ag-prism-wp-dim{background-image:${ZONE_CLOUD_L};transition:opacity ${T_SMOOTH},background-color ${T_SMOOTH},background-image ${T_SMOOTH} !important;}}`,
++    `${WP_L1}{--ag-vr:${V_RGB_DEF};--ag-mr:var(--ag-wp-muted-rgb,248,250,253);--ag-sr:var(--ag-wp-surface-tint-rgb,248,250,253);--ag-sgr:var(--ag-wp-glass-rgb,248,250,253);--ag-p0r:${P0_RGB_DEF};--ag-g0:${G0_DEF};--ag-g1:${G1_DEF};--ag-g2:${G2_DEF};--ag-g3:${G3_DEF};--ag-g0r:${G0R_DEF};--ag-g1r:${G1R_DEF};--ag-g2r:${G2R_DEF};--ag-g3r:${G3R_DEF};--ag-l-acc:#2563EB;--ag-l-acc2:#7C3AED;--ag-l-caret:#8CCAF9;& #ag-prism-wallpaper-root .ag-prism-wp-dim{background-image:${ZONE_CLOUD_L};transition:opacity ${T_SMOOTH},background-color ${T_SMOOTH},background-image ${T_SMOOTH}!important;}}`,
 +    `${WP_TINT_L4}:is(:not([data-ag-cs-accent]),[data-ag-cs-accent="follow"]),${WP_TINT_L4}:is(:not([data-ag-cs-accent]),[data-ag-cs-accent="follow"])>body{--ag-l-acc:color-mix(in srgb,${G0} 84%,#2563EB);--ag-l-acc2:${G2};--ag-l-caret:color-mix(in srgb,${G0} 84%,#8CCAF9);--ag-prism-cobalt:${G0}!important;--ag-prism-iris:${G1}!important;--ag-prism-coral:${G2}!important;--ag-prism-amber:${G3}!important;--_x4:conic-gradient(${C0},${C1} 95deg,${C2} 185deg,${C3} 275deg,${C0})!important;--_ks:0 0 13px -2px rgba(${G0_RGB},.58),0 2px 6px rgba(15,23,42,.12)!important;--_sb:linear-gradient(180deg,${C0},${C1} 36%,${C2} 70%,${C3})!important;--_rb:linear-gradient(180deg,${C3},${C2} 28%,${C1} 64%,${C0})!important;--ag-cs-run-star:${C0}!important;--_na:${C0}!important;--_ps:${C0},${C1} 32%,${C2} 65%,${C3} 89%,transparent!important;--_sg:0 0 11px rgba(${G0_RGB},.84),0 0 5px rgba(${G2_RGB},.58),0 0 2px #ffffff5e!important;--ag-cs-run-wash:linear-gradient(90deg,rgba(${G0_RGB},.18),rgba(${G1_RGB},.09) 55%,transparent)!important;--_rr:conic-gradient(rgba(${G0_RGB},.34),${C0} 112deg,${C1} 204deg,${C2} 276deg,${C3} 330deg,rgba(${G0_RGB},.34))!important;--ag-cs-run-core:rgba(${S_RGB},.92)!important;--_rs:0 0 8px rgba(${G0_RGB},.86)!important;--_ro:0 0 10px rgba(${G0_RGB},.48)!important;--_nd:color-mix(in srgb,${C1} 42%,#ecf0f878)!important;--_ng:0 0 9px rgba(${G0_RGB},.78),0 0 3px #ffffff52!important;--_cb:${C0}!important;--_cs:0 0 9px rgba(${G0_RGB},.84)!important;--_s1:rgba(${G0_RGB},.44)!important;--_s2:rgba(${G1_RGB},.24)!important;--_s3:rgba(${G0_RGB},.07)!important}`,
 +    `${WP_L6}[data-ag-cs-accent="cobalt"]{--ag-l-acc:#2563EB;--ag-l-acc2:#0EA5E9;--ag-l-caret:#8CCAF9;}`,
 +    `${WP_L6}[data-ag-cs-accent="iris"]{--ag-l-acc:#7C3AED;--ag-l-acc2:#DB2777;--ag-l-caret:#7C3AED;}`,
 +    `${WP_L6}[data-ag-cs-accent="amber"]{--ag-l-acc:#D97706;--ag-l-acc2:#EA580C;--ag-l-caret:#D97706;}`,
 +    `${WP_L6}[data-ag-cs-accent="mono"]{--ag-l-acc:#475569;--ag-l-acc2:#64748B;--ag-l-caret:#475569;}`,
-+    `${WP_TINT_L1}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row,[data-ag-cs-overview-shell="1"],.surface-composer-card,[data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-hover-card-popup],[role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[role="dialog"]){transition:background-color ${T_SMOOTH},border-color ${T_SMOOTH},box-shadow ${T_SMOOTH}!important}&[data-ag-pp-open="1"] :is(.ag-pp-modal,.ag-pp-panel,.ag-pp-shell,.ag-pp-card){border-color:rgba(${P0_RGB},.30)!important;box-shadow:0 0 0 1px rgba(${P0_RGB},.16),0 20px 48px -16px rgba(15,23,42,.12)!important}& #ag-prism-periodic-picker-root .ag-pp2d-shell{border-color:rgba(${P0_RGB},.28)!important}& ::-webkit-scrollbar-thumb{background:rgba(${V_RGB},.28)!important}& ::-webkit-scrollbar-thumb:hover{background:rgba(${V_RGB},.56)!important}}`,
-+    `${WP_TINT_L2}{& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-selected="true"]:not([data-ag-cs-row-running="1"])::after{background:var(--_sb)!important;box-shadow:var(--_sg)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-ag-cs-row-running="1"][data-selected="true"]::before{background:var(--_rb)!important;box-shadow:0 0 9px rgba(${G0_RGB},.64)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:rgba(${P0_RGB},.08)!important}& :is(.ag-pp-key,.ag-pp-mini-keycap,.ag-pp-tile):is(:hover,[data-selected="true"]){background:rgba(${P0_RGB},.22)!important;border-color:rgba(${P0_RGB},.66)!important;box-shadow:inset 0 1px 0 #ffffff3d,0 0 14px -3px rgba(${P0_RGB},.48)!important}& [data-testid="model-selector-panel"] [data-ces-model-selected="true"]{background:rgba(${P0_RGB},.16)!important;box-shadow:inset 0 0 0 1px rgba(${P0_RGB},.28)!important}}`,
-+    `${WP_TINT_L1}{& [data-main-content-header="true"]::before{background-image:linear-gradient(180deg,rgba(${S_RGB},min(0.88,calc(var(--ag-wp-glass-top-a,.68)*.96))) 0,rgba(${S_RGB},min(0.78,calc(var(--ag-wp-glass-top-a,.68)*.82))) 58%,rgba(${S_RGB},min(0.28,calc(var(--ag-wp-glass-top-a,.68)*.30))) 86%,#0000)!important}& ::selection{background:rgba(${V_RGB},.32)!important;color:inherit}}`,
-+    `${WP_TINT_L2}{& ${SIDE_SEL}{background:rgba(${P0_RGB},.15)!important;background-image:linear-gradient(108deg,rgba(${P0_RGB},.22),rgba(${P1_RGB},.12) 48%,rgba(${P2_RGB},.08) 82%,transparent)!important;border-color:rgba(${P0_RGB},.42)!important;box-shadow:inset 0 1px 0 #ffffff24,0 0 16px -6px rgba(${P0_RGB},.52)!important}& [data-side-panel-strip] :is([aria-selected="true"],[data-state="active"]){border-bottom-color:${P0}!important}& :is([role="menu"] [role="menuitem"]:is(:hover,[data-highlighted]),.ag-cs-ctx-menu .ag-cs-ctx-item:hover,:is([data-testid*="slash"],[class*="slash"]) :is([role="option"]:hover,[aria-selected="true"])){background:rgba(${V_RGB},.20)!important;color:inherit!important}}`,
-+    `${WP_TINT_L2}{` +
-+      `& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-running="1"]::after,& .ag-cs-sidebar-glide-pill[data-ag-cs-glide-from-running="1"]::before{background:var(--_rb)!important;box-shadow:0 0 7px rgba(${G0_RGB},.52)!important}` +
-+      `& :is([data-ag-cs-row-running="1"],[data-ag-sub-running="1"],[data-ag-sp-running="1"]){box-shadow:0 0 16px -6px rgba(${G0_RGB},.50)!important;transition:box-shadow ${T_SMOOTH}!important;& svg{color:${G0}!important}}` +
-+      `& [data-testid="status-loading-spinner"]{background:var(--ag-cs-run-core)!important;box-shadow:var(--_ro)!important;&::before{background:var(--_rr)!important}&::after{background:var(--ag-cs-run-core)!important}& [data-agent-state-dot]{background:var(--ag-cs-run-star)!important;box-shadow:var(--_rs)!important}}` +
-+      `& .ag-prism-sb-spin{border-color:rgba(${G0_RGB},.24)!important;border-top-color:${G0}!important;border-right-color:${G1}!important}` +
-+      `& ${ROW_SCOPE} ${DONE_DOT},& .ag-prism-sb-dot:is([data-status="running"],[data-status="done"],[data-status="completed"],[data-status="unread"],[data-unread="1"]){background:${G0}!important;box-shadow:0 0 8px rgba(${G0_RGB},.80),0 0 2px #ffffff5c!important}` +
-+      `& ${ROW_SCOPE} ${DONE_ICO},& [data-testid="status-task-running"]{color:${G0}!important;filter:drop-shadow(0 0 5px rgba(${G0_RGB},.58))!important}` +
-+      `& [data-testid="step-plan-item"][data-status="done"]{--_sc:${G0}!important}` +
-+      `& [data-testid="step-plan-chip"]>svg circle:last-child{stroke:${G0}!important}` +
-+      `& [data-testid="overview-panel"] .p-1>button[data-ag-sub-sec-running="1"]{background-image:radial-gradient(88px 140% at 14px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.07) 52%,#0000)!important}` +
-+      `& ${SUB_RUN}{background-image:radial-gradient(92px 150% at 18px 50%,rgba(${G0_RGB},.18),rgba(${G1_RGB},.09) 48%,#0000),linear-gradient(90deg,rgba(${G0_RGB},.10),rgba(${G1_RGB},.05) 56%,#0000)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.18),0 0 16px -6px rgba(${G0_RGB},.44)!important;& [data-testid="status-loading-spinner"]{box-shadow:0 0 7px rgba(${G0_RGB},.56),0 0 13px -2px rgba(${G1_RGB},.40)!important}&::before{background:linear-gradient(#0000,rgba(${G0_RGB},.88) 30%,rgba(${G1_RGB},.84) 70%,#0000)!important;box-shadow:0 0 8px rgba(${G0_RGB},.50)!important}}` +
-+      `& [data-testid="step-plan"][data-ag-sp-running="1"]{border-color:rgba(${G0_RGB},.40)!important;background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.18),rgba(${G1_RGB},.11) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.07),#0000 38%)!important;box-shadow:inset 0 1px 0 rgba(${G0_RGB},.42),0 4px 12px -6px rgba(15,23,42,.12),0 1px 2px rgba(15,23,42,.12)!important;&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}` +
-+      `& [data-ag-cs-caustic="1"]::after{background:linear-gradient(90deg,#0000,rgba(${G0_RGB},.88) 34%,#fffffff5 50%,rgba(${G2_RGB},.82) 66%,#0000) 0 0/100% 1px no-repeat,linear-gradient(115deg,#0000 8%,rgba(${G0_RGB},.26) 30%,rgba(${G1_RGB},.22) 50%,rgba(${G2_RGB},.24) 70%,#0000 92%)!important}` +
-+      `& .ag-cs-liftoff-ring::after{border-color:rgba(${G0_RGB},.64)!important;box-shadow:0 0 24px rgba(${G0_RGB},.44)!important}}`,
-+    `${WP_TINT_L6} [data-ag-cs-overview-shell="1"]{background:transparent !important;${BLUR_NONE}border-radius:14px!important;border-color:rgba(${P0_RGB_DEF},.26)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.20),0 16px 40px -14px rgba(15,23,42,.12)!important}`,
-+    `${WP_TINT_L6} [data-ag-cs-overview-shell="1"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(${S_RGB},.58)!important;background-image:linear-gradient(168deg,rgba(${V_RGB},.12),#0000 48%)!important;backdrop-filter:blur(22px) saturate(108%)!important}`,
-+    `${WP_TINT_L6} [data-ag-cs-overview-shell="1"][data-ag-overview-running="1"]{border-color:rgba(${P0_RGB_DEF},.34)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.28),0 22px 48px -14px rgba(15,23,42,.12)!important;&::before{background-image:radial-gradient(114% 76px at 50% 0,rgba(${G0_RGB},.22) 0,rgba(${G1_RGB},.12) 48%,#0000 80%),linear-gradient(rgba(${G2_RGB},.08),#0000 38%)!important}&::after{background:radial-gradient(96% 64px at 50% 0,rgba(${G0_RGB},.26),rgba(${G1_RGB},.14) 50%,#0000 82%)!important}}`,
++    adaptiveChrome(WP_TINT_L1, 'rgba(15,23,42,.12)'),
++    selectedRows(WP_TINT_L2, 'rgba(15,23,42,.12)'),
++    headerTint(WP_TINT_L1, 'rgba(15,23,42,.12)'),
++    sidebarTint(WP_TINT_L2, 'rgba(15,23,42,.12)'),
++    runningTintRules(WP_TINT_L2, 'rgba(15,23,42,.12)', 'rgba(15,23,42,.12)'),
++    overviewShell(WP_TINT_L6, true),
++    overviewGlass(WP_TINT_L6, 'rgba(15,23,42,.12)'),
++    runningOverview(WP_TINT_L6, true),
 +    `${WP_TINT_L6} [role="dialog"]{background:rgba(${S_RGB},.84)!important;${BLUR_L}border-color:rgba(${V_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1f,0 22px 54px -16px rgba(15,23,42,.12)!important}`,
 +    `${WP_L4}{& ${COMP_ALL}{position:relative!important;background-color:rgb(255 255 255 / var(--argon-composer-alpha,.52))!important;background-image:none!important;backdrop-filter:blur(16px) saturate(140%)!important;-webkit-backdrop-filter:blur(16px) saturate(140%)!important;border:1px solid rgba(15,23,42,.13)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 8px 24px -10px rgba(30,58,138,.16),0 2px 5px -2px rgba(15,23,42,.08)!important;&:focus-within{border-color:color-mix(in srgb,var(--ag-l-acc,#2563EB) 52%,transparent)!important;box-shadow:inset 0 1px 0 #ffffff,0 0 0 2px color-mix(in srgb,var(--ag-l-acc,#2563EB) 14%,transparent),0 10px 30px -10px color-mix(in srgb,var(--ag-l-acc,#2563EB) 30%,transparent),0 4px 18px -8px color-mix(in srgb,var(--ag-l-acc2,#7C3AED) 22%,transparent)!important}}& .ag-cs-smooth-caret{background:var(--ag-l-caret,var(--ag-l-acc,#8CCAF9))!important;box-shadow:0 0 10px color-mix(in srgb,var(--ag-l-caret,var(--ag-l-acc,#8CCAF9)) 88%,transparent),0 0 4px color-mix(in srgb,var(--ag-l-caret,var(--ag-l-acc,#8CCAF9)) 96%,transparent)!important}}`,
-+    `${WP_TINT_L4}{& :is([data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame){position:relative!important;background:rgba(${S_RGB},.74)!important;${BLUR_L}border-color:rgba(${P0_RGB},.28)!important;box-shadow:inset 0 1px 0 #ffffff24,0 10px 26px -12px rgba(15,23,42,.12)!important}& :is([role="menu"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[data-testid*="slash"],[class*="slash"][role="listbox"],[class*="slash-menu"]){background:rgba(${S_RGB},.82)!important;${BLUR_L}border-color:rgba(${V_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 36px -12px rgba(15,23,42,.12)!important}}`,
-+    `${WP_MICA_L} .ag-cs-home-panel[class]{background-color:rgba(${S_RGB},min(.88,calc(var(--ag-wp-glass-input-a,.74) + .08)))!important;background-image:var(--ag-wp-mica-input,none)!important;background-size:100% 100%!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid var(--ag-wp-surface-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 var(--ag-wp-glass-rim,#ffffff1a),0 10px 28px -12px rgba(15,23,42,.12)!important}`,
++    `${WP_TINT_L4}{& :is([data-testid="queued-messages-card"],[data-testid="side-question-panel"],[data-testid="side-question-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"]){position:relative!important;background:rgba(${S_RGB},.74)!important;${BLUR_L}border-color:rgba(${P0_RGB},.28)!important;box-shadow:inset 0 1px 0 #ffffff24,0 10px 26px -12px rgba(15,23,42,.12)!important}& :is([role="menu"],[data-testid="title-menu-bar"] [data-browser-occluder="true"],.ag-cs-ctx-menu,.ag-cs-diff-ctx-menu,[data-testid*="slash"],[class*="slash"][role="listbox"],[class*="slash-menu"]){background:rgba(${S_RGB},.82)!important;${BLUR_L}border-color:rgba(${V_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1f,0 14px 36px -12px rgba(15,23,42,.12)!important}}`,
 +    `${WP_L6} ${COMP_TRIGGERS}{background:rgba(${SG_RGB},.42)!important;border-color:rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 #ffffff1c!important;color:#334155!important}`,
 +    `${WP_L7} ${COMP_TRIGGERS}:is(:hover:not(:disabled),[aria-expanded="true"]){background:rgba(${P0_RGB},.16)!important;border-color:rgba(${P0_RGB},.44)!important;box-shadow:inset 0 1px 0 #ffffff2e,0 0 12px -4px rgba(${P0_RGB},.34)!important;color:#334155!important}`,
-+    `${WP_L6} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"],[data-ag-cs-model-submenu="1"] .agy-overlay){background:rgba(${SG_RGB},.78)!important;background-image:linear-gradient(160deg,#ffffff14,transparent 48%)!important;backdrop-filter:blur(18px) saturate(118%)!important;border:1px solid rgba(${P0_RGB},.24)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.18),0 18px 46px -14px rgba(15,23,42,.12)!important}`,
-+    `${WP_L5} [data-testid="model-selector-panel"] [data-testid="orchestrator-effort-bar"]{background:#ffffff0c!important;border:1px solid rgba(${P0_RGB},.22)!important;box-shadow:inset 0 1px 0 rgba(${P0_RGB},.14)!important}`,
-+    `${WP_L2}{& [data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"]{color:color-mix(in srgb,${P0} 78%,#334155) !important;opacity:.94!important}& .ag-pp-mini-keycap{background:rgba(${P0_RGB_DEF},.14)!important;border-color:rgba(${P0_RGB},.32)!important;color:color-mix(in srgb,${P0} 36%,#334155)!important;box-shadow:inset 0 1px 0 #ffffff26,0 0 10px -4px rgba(${P0_RGB},.30)!important}& :is(.ces-ag-effort-row,[data-ces-effort-row="true"])[data-ces-max="true"]{background:rgba(${G0_RGB},.08)!important;box-shadow:inset 0 0 0 1px rgba(${G0_RGB},.44),0 0 14px -4px rgba(${G0_RGB},.46)!important}& .ces-root[data-theme="claude"] .ces-fill{background:linear-gradient(90deg,rgba(${G3_RGB},.20),rgba(${G0_RGB},.30))!important}& .ces-root[data-theme="claude"][data-energy="1"] .ces-fill{background:transparent!important}}`,
++    modelOverlay(WP_L6, true),
++    effortBar(WP_L5, true),
++    effortControls(WP_L2, true),
 +    `${WP_MONO_L2}{& ${SIDE_SEL}{background:rgba(220,226,236,0.11)!important;background-image:radial-gradient(58% 130% at 0 50%,rgba(${P0_RGB},.16),#0000 68%)!important;border-color:rgba(${P0_RGB},.34)!important;box-shadow:inset 0 1px 0 #ffffff24,0 0 12px -6px rgba(${P0_RGB},.32)!important}& :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]){background:#dce2ec12!important}}`,
-+    `${WP_L4} ${INLINE_PILL}{background:rgba(255,255,255,.90)!important;border:1px solid rgba(15,23,42,.10)!important;box-shadow:inset 0 1px 0 #ffffff24,0 2px 8px -3px rgba(15,23,42,.12)!important;color:#0F172A!important;opacity:1!important;text-shadow:none !important;&:hover{background:rgba(${S_RGB},.86)!important;border-color:rgba(${P0_RGB},.56)!important;box-shadow:inset 0 1px 0 #ffffff38,0 0 12px -4px rgba(${P0_RGB},.42)!important;color:#334155!important}& :is(span,svg,a,code){color:inherit!important;opacity:1!important;text-shadow:none !important}}`,
-+
++    `${WP_L4} ${INLINE_PILL}{background:rgba(255,255,255,.90)!important;border:1px solid rgba(15,23,42,.10)!important;box-shadow:inset 0 1px 0 #ffffff24,0 2px 8px -3px rgba(15,23,42,.12)!important;color:#0F172A!important;opacity:1!important;text-shadow:none!important;&:hover{background:rgba(${S_RGB},.86)!important;border-color:rgba(${P0_RGB},.56)!important;box-shadow:inset 0 1px 0 #ffffff38,0 0 12px -4px rgba(${P0_RGB},.42)!important;color:#334155!important}& :is(span,svg,a,code){color:inherit!important;opacity:1!important;text-shadow:none!important}}`,
 +    `${WP_ECO_L} [data-ag-cs-overview-shell="1"]::before{${BLUR_NONE}background:rgba(${S_RGB},.84)!important}`,
 +    `${WP_L7} :is(${COMP_TRIGGERS},[data-testid="model-selector-panel"],[data-hover-card-popup],.ag-pp2d-shell,.ces-set){color:#0F172A!important;text-shadow:none!important;}`,
 +    `${WP_L7} :is(.ces-ag-effort-value,[data-ces-part="value"],[data-ces-eff-key],.ag-cs-orch-value,[data-testid="model-selector-effort-group"]+span,[data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"]){color:#334155!important;-webkit-text-fill-color:#334155!important;text-shadow:none!important;}`,
@@ -1959,11 +2191,12 @@ index 2799979..06ee06d 100644
 +    `${WP_L7}${ECO} :is([data-hover-card-popup],.agy-overlay[data-ag-cs-model-overlay="1"],[data-ag-cs-model-submenu="1"]){${BLUR_NONE}background:rgba(${SG_RGB},.92)!important;}`,
 +    `${WP_L1}${ECO} #ag-prism-periodic-picker-root[data-in-flow="0"] .ag-pp2d-shell{${BLUR_NONE}background:rgba(${SG_RGB},.94)!important;}`,
    ];
- 
+-
    const exported = { SURFACE_HTML_ATTRS, SURFACE_CSS_RULES };
-
+   G.__agPrismWpOpticsCssSurfaces = exported;
+   if (typeof window !== 'undefined') window.__agPrismWpOpticsCssSurfaces = exported;
 diff --git a/vendor/wallpaper/optics-css.js b/vendor/wallpaper/optics-css.js
-index dc16e14..e3ce4c7 100644
+index b9ac303..1ccdce1 100644
 --- a/vendor/wallpaper/optics-css.js
 +++ b/vendor/wallpaper/optics-css.js
 @@ -126,6 +126,17 @@
@@ -1987,7 +2220,7 @@ index dc16e14..e3ce4c7 100644
 @@ -175,11 +186,11 @@
  
      // Nested .bg-sidebar / header / pane-titlebar-toolbar deduplication & Home sheet showcase
-     `${WP_D2}{& :is(aside,.agy-shell div.bg-sidebar:not(.shrink-0),.agy-shell aside.bg-sidebar){background:rgba(${G_RGB},var(--ag-wp-glass-side-a,.54))!important}&[data-ag-prism-wp-scene="home"] :is([data-ag-cs-home-sheet="1"],.agy-home){background:radial-gradient(54% 46% at 50% 48%,rgba(${G_RGB},.26) 0,rgba(${G_RGB},.08) 58%,#0000)!important;transition:opacity .42s ${EASE_OUT},background-color .42s ${EASE_OUT}}& [data-testid="changed-files-card"]{border-color:${G_BD}!important}}`,
+     `${WP_D2}{& :is(aside,.agy-shell div.bg-sidebar:not(.shrink-0,.surface-opaque),.agy-shell aside.bg-sidebar){background:rgba(${G_RGB},var(--ag-wp-glass-side-a,.54))!important}&[data-ag-prism-wp-scene="home"] :is([data-ag-cs-home-sheet="1"],.agy-home){background:radial-gradient(54% 46% at 50% 48%,rgba(${G_RGB},.26) 0,rgba(${G_RGB},.08) 58%,#0000)!important;transition:opacity .42s ${EASE_OUT},background-color .42s ${EASE_OUT}}& [data-testid="changed-files-card"]{border-color:${G_BD}!important}}`,
 -    `${WP_2} :is([data-testid="plugin-theme-home-wallpaper"],.ag-cs-ripple-host){display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}`,
 +    `${WP_2} :is([data-testid="plugin-theme-home-wallpaper"],.ag-cs-ripple-host[data-ripple-mode="conv"],.ag-cs-ripple-canvas){display:none !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}`,
      `${WP_2}{& [data-testid="sidebar-split"]>div:first-child:not(.bg-sidebar),& .agy-shell :is(aside,.bg-sidebar) :is(aside,.bg-sidebar):not([data-testid="title-menu-bar"]),&[data-ag-prism-wp-scene="home"] [data-ag-cs-home-sheet="1"] .agy-home{background:transparent!important}& [data-testid="conversation-view"]::before{display:none !important;background:transparent !important;}& :is(.surface-composer-card,.ag-cs-home-panel,[data-ag-cs-overview-shell="1"]){border-radius:14px!important}& :is(.surface-composer-card,[data-testid="user-message-bubble"],.agy-user-bubble){transition:background-color .32s,border-color .26s,box-shadow .32s!important}& :is(.agy-sidebar-row,[data-testid="conversation-row-history"]):is(:hover,:focus-within) .truncate{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 76px),transparent calc(100% - 8px))!important;mask-image:linear-gradient(to right,#000 calc(100% - 76px),transparent calc(100% - 8px))!important}}`,
@@ -1999,7 +2232,7 @@ index dc16e14..e3ce4c7 100644
      // Unified Smoked-Glass Floating Material: Composer, Home Studio, Overview & Cohesive Inner Surface Cards
      `${WP_D4} :is(.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl){background:rgba(${G_RGB},var(--ag-wp-glass-input-a,.74))!important;backdrop-filter:${GLASS_BLUR}!important;border:1px solid ${G_BD}!important;box-shadow:inset 0 1px 0 ${G_RIM},0 10px 28px -12px #0000005c!important}`,
 @@ -189,10 +200,10 @@
-     `${WP_D5}{& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card,[data-testid="changed-files-card-header"]+div>div,[data-testid="running-items-panel"],[data-testid="step-plan-card"],[data-testid="step-plan"],[data-testid="queued-messages-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-testid="cleared-step-notice"]){background:rgba(var(--ag-prism-wp-l2-rgb,24,27,36),.64)!important;border:1px solid ${G_BD}!important;box-shadow:inset 0 1px 0 ${G_RIM9},var(--ag-prism-wp-shadow,0 2px 10px -4px #00000047)!important}& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card):hover{background:rgba(var(--ag-prism-wp-l3-rgb,28,32,42),.76)!important;border-color:var(--ag-prism-wp-border-strong,#ffffff29)!important}}`,
+     `${WP_D5}{& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card,[data-testid="changed-files-card-header"]+div>div,[data-testid="running-items-panel"],[data-testid="step-plan-card"],[data-testid="step-plan"],[data-testid="queued-messages-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"],[data-testid="cleared-step-notice"]){background:rgba(var(--ag-prism-wp-l2-rgb,24,27,36),.64)!important;border:1px solid ${G_BD}!important;box-shadow:inset 0 1px 0 ${G_RIM9},var(--ag-prism-wp-shadow,0 2px 10px -4px #00000047)!important}& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card):hover{background:rgba(var(--ag-prism-wp-l3-rgb,28,32,42),.76)!important;border-color:var(--ag-prism-wp-border-strong,#ffffff29)!important}}`,
  
      // Sidebar hover action frosted micro-capsule + top-level ::before purge (0 :is(...::before) L4 trap)
 -    `${WP_3} :is(:is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]),:is([data-testid="new-conversation-button"],[data-testid="automations-button"],button[data-testid="project-header"]):hover){background:rgba(var(--ag-prism-wp-l2-rgb,24,27,36),.48)!important}`,
@@ -2021,15 +2254,15 @@ index dc16e14..e3ce4c7 100644
 +    // Light glass counterparts; dark cinema declarations above are preserved.
 +
 +    `${WP_L1}[data-ag-prism-wp-grain="1"] #ag-prism-wallpaper-root .ag-prism-wp-grain{opacity:.28}`,
-+    `${WP_L4}:not([data-ag-prism-wp-stage]) :is(aside,[data-testid="sidebar-split"]>div:first-child,.agy-shell .bg-sidebar){background-color:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-side-a,.72))!important}`,
++    `${WP_L4}:not([data-ag-prism-wp-stage]) :is(aside,[data-testid="sidebar-split"]>div:first-child,.agy-shell .bg-sidebar:not(.surface-opaque)){background-color:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-side-a,.72))!important}`,
 +    `${WP_L4}:not([data-ag-prism-wp-stage]) [data-ag-cs-conv-seat="1"]{background-color:color-mix(in srgb,var(--background,#F8FAFD) var(--ag-prism-wp-conv-scrim,52%),transparent) !important;}`,
-+    `${WP_L2}{& :is(aside,.agy-shell div.bg-sidebar:not(.shrink-0),.agy-shell aside.bg-sidebar){background:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-side-a,.54))!important}&[data-ag-prism-wp-scene="home"] :is([data-ag-cs-home-sheet="1"],.agy-home){background:radial-gradient(54% 46% at 50% 48%,rgba(var(--ag-wp-glass-rgb,248,250,253),.26) 0,rgba(var(--ag-wp-glass-rgb,248,250,253),.08) 58%,#0000)!important;transition:opacity .42s ${EASE_OUT},background-color .42s ${EASE_OUT}}& [data-testid="changed-files-card"]{border-color:var(--ag-wp-glass-border,rgba(15,23,42,.10))!important}}`,
++    `${WP_L2}{& :is(aside,.agy-shell div.bg-sidebar:not(.shrink-0,.surface-opaque),.agy-shell aside.bg-sidebar){background:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-side-a,.54))!important}&[data-ag-prism-wp-scene="home"] :is([data-ag-cs-home-sheet="1"],.agy-home){background:radial-gradient(54% 46% at 50% 48%,rgba(var(--ag-wp-glass-rgb,248,250,253),.26) 0,rgba(var(--ag-wp-glass-rgb,248,250,253),.08) 58%,#0000)!important;transition:opacity .42s ${EASE_OUT},background-color .42s ${EASE_OUT}}& [data-testid="changed-files-card"]{border-color:var(--ag-wp-glass-border,rgba(15,23,42,.10))!important}}`,
 +    `${WP_L4}{& :is(.agy-shell>div.shrink-0.flex,:is(.agy-shell,.agy-inset-shell)>div.shrink-0.flex [class*="shell-canvas"],[data-testid="legacy-window-controls-reserve"],[data-testid="pane-titlebar-toolbar"]>div.absolute.right-0,[data-testid="pane-titlebar-toolbar"] [class*="shell-canvas"],[data-testid="pane-titlebar-toolbar"]>div>div,[data-testid="right-cluster-fade"],[data-testid="pane-titlebar-toolbar"] div.right-full,[data-testid="pane-titlebar-toolbar"] [class*="right-full"],.agy-inset-shell div.right-full,.agy-inset-shell>div.absolute.left-0,.agy-inset-shell>div.absolute.left-0>div,.agy-inset-shell>div.absolute.left-0>*,.agy-inset-shell>div.absolute.right-0,.agy-inset-shell>div.absolute.right-0>div,.agy-inset-shell>div.absolute.right-0>*,.agy-inset-shell>div.absolute.right-0 [class*="shell-canvas"],div.browser-hole-ancestor[class*="shell-canvas"]){background:transparent!important;background-image:none!important;backdrop-filter:none!important;box-shadow:none!important}& :is([data-testid="planner-response-text"],[data-testid="agent-response"],[data-testid="artifact-view"]){& :is(pre:not([data-ag-cs-rich-pre="1"]),pre>div:is(.border,.bg-muted)){background:rgba(var(--ag-prism-wp-code-rgb,248,250,253),var(--ag-prism-wp-code-alpha,.92))!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 var(--ag-wp-glass-rim,#ffffff14)!important}& pre>div>:is([data-ag-cs-code-sticky="1"],div.border-b:first-child){background:rgba(var(--ag-prism-wp-code-head-rgb,241,245,249),.95)!important;border-bottom:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important}}& :is([data-testid="tiling-splitter"],[data-testid="tiling-splitter"]:hover,[data-testid="tiling-splitter"]:active,[data-testid="tiling-splitter"][data-dragging]:not([data-dragging="false"])){background:var(--ag-wp-glass-border,#ffffff1a)!important;opacity:1!important}}`,
 +    `${WP_L4} :is(.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl){background:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-input-a,.74))!important;backdrop-filter:${GLASS_BLUR}!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 28px -12px rgba(15,23,42,.12)!important}`,
 +    `${WP_L3}{& .ag-cs-home-panel{background:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-aux-a,.72))!important;backdrop-filter:${GLASS_BLUR}!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 16px 40px -14px rgba(15,23,42,.12)!important}& :is([data-testid="user-message-bubble"],.agy-user-bubble){background:rgba(var(--ag-prism-wp-l2-rgb,255,255,255),.82)!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--ag-prism-wp-shadow,0 2px 10px -4px rgba(15,23,42,.12))!important}&:not([data-ag-wp-adaptive-tint="1"]) :is([data-testid="conversation-row-sidebar"],.agy-sidebar-row)[data-selected="true"]{background:#ffffff17!important;border:1px solid var(--ag-wp-glass-border,#ffffff1a)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85)!important}}`,
 +    `${WP_L7} [data-ag-cs-overview-shell="1"]{background:transparent!important;backdrop-filter:none!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 16px 40px -14px rgba(15,23,42,.12)!important}`,
 +    `${WP_L5} [data-ag-cs-overview-shell="1"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:rgba(var(--ag-wp-glass-rgb,248,250,253),var(--ag-wp-glass-aux-a,0.72)) !important;backdrop-filter:blur(22px) saturate(var(--ag-wp-glass-sat,108%)) !important;}`,
-+    `${WP_L5}{& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card,[data-testid="changed-files-card-header"]+div>div,[data-testid="running-items-panel"],[data-testid="step-plan-card"],[data-testid="step-plan"],[data-testid="queued-messages-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-testid="cleared-step-notice"]){background:rgba(var(--ag-prism-wp-l2-rgb,255,255,255),.82)!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--ag-prism-wp-shadow,0 2px 10px -4px rgba(15,23,42,.12))!important}& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card):hover{background:rgba(var(--ag-prism-wp-l3-rgb,241,245,249),.76)!important;border-color:var(--ag-prism-wp-border-strong,#ffffff29)!important}}`,
++    `${WP_L5}{& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card,[data-testid="changed-files-card-header"]+div>div,[data-testid="running-items-panel"],[data-testid="step-plan-card"],[data-testid="step-plan"],[data-testid="queued-messages-card"],[data-testid="interaction-takeover-card"],.agy-takeover-frame,[data-ag-cs-top-card="1"],[data-testid="cleared-step-notice"]){background:rgba(var(--ag-prism-wp-l2-rgb,255,255,255),.82)!important;border:1px solid var(--ag-wp-glass-border,rgba(15,23,42,.10))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),var(--ag-prism-wp-shadow,0 2px 10px -4px rgba(15,23,42,.12))!important}& :is([data-testid="artifact-card"],[data-testid="bubble-artifact-card"],.artifact-card):hover{background:rgba(var(--ag-prism-wp-l3-rgb,241,245,249),.76)!important;border-color:var(--ag-prism-wp-border-strong,#ffffff29)!important}}`,
 +    `${WP_L3} :is(:is([data-testid="conversation-row-sidebar"],.agy-sidebar-row):hover:not([data-selected="true"]),:is([data-testid="new-conversation-button"],[data-testid="automations-button"],button[data-testid="project-header"]):hover){background:rgba(var(--ag-prism-wp-l2-rgb,255,255,255),.48)!important}`,
 +    `${WP_L3} :is(.agy-sidebar-row,[data-testid="conversation-row-history"]) .agy-row-actions{top:3px!important;bottom:3px!important;right:3px!important;padding-left:5px!important;padding-right:4px!important;border-radius:8px!important;background:rgba(255,255,255,.92)!important;backdrop-filter:blur(10px) saturate(112%)!important;border:1px solid rgba(15,23,42,.10)!important;box-shadow:inset 0 1px 0 #ffffff1a,0 4px 12px -4px rgba(15,23,42,.12)!important}`,
 +    `${WP_L3} :is(.agy-sidebar-row,[data-testid="conversation-row-history"]) .agy-row-actions button:hover{background:rgba(15,23,42,.07)!important;border-radius:6px!important}`,
@@ -2041,7 +2274,6 @@ index dc16e14..e3ce4c7 100644
    ];
  
    const STAGE_RULES = Array.isArray(stagesMod && stagesMod.STAGE_CSS_RULES) ? stagesMod.STAGE_CSS_RULES : [];
-
 diff --git a/vendor/wallpaper/optics-vars-applier.js b/vendor/wallpaper/optics-vars-applier.js
 index 8560c9c..1192496 100644
 --- a/vendor/wallpaper/optics-vars-applier.js
@@ -2151,9 +2383,8 @@ index 8560c9c..1192496 100644
        for (const [a, v] of [
          [C.WALLPAPER_STAGE_ATTR, stage], [C.WALLPAPER_SCENE_ATTR, lm.scene], [C.WALLPAPER_NARROW_ATTR, lm.narrow ? '1' : '0'],
          [C.WALLPAPER_CURATED_ATTR, '1'], [C.WALLPAPER_PAPER_VEIL_ATTR, null],
-
 diff --git a/vendor/wallpaper/runtime-dom.js b/vendor/wallpaper/runtime-dom.js
-index c3c6e40..a746342 100644
+index 23d8bec..4a2fd8e 100644
 --- a/vendor/wallpaper/runtime-dom.js
 +++ b/vendor/wallpaper/runtime-dom.js
 @@ -54,7 +54,8 @@
@@ -2209,7 +2440,6 @@ index c3c6e40..a746342 100644
        const isMonoP = resolvedP === 'achromatic-silver' || dp.isMonochrome, persona = tintOn ? resolvedP : null;
        syncDockOpenAttr(); syncWpLiveAttr();
        for (const [a, v] of [[TINT_A, tintOn ? '1' : '0'], [TINT_S, tintOn ? '1' : '0'], [PERS_A, persona], [MONO_A, tintOn && isMonoP ? '1' : null], [BAURA_A, adv.bottomAura === false ? '0' : '1'], [BRIGHT_A, null], [C.WALLPAPER_SURFACE_ATTR || 'data-ag-wp-surface', sMode]]) setAD(h, a, v);
-
 diff --git a/vendor/wallpaper/wallpaper-client.js b/vendor/wallpaper/wallpaper-client.js
 index 0455c04..4313f60 100644
 --- a/vendor/wallpaper/wallpaper-client.js
@@ -2264,16 +2494,186 @@ index 0455c04..4313f60 100644
          } else notify();
        } else if (res?.offline) {
          lastError = 'bridge-offline'; l1?.setLastError('bridge-offline'); notify();
-
 diff --git a/vendor/wallpaper/wallpaper-runtime.js b/vendor/wallpaper/wallpaper-runtime.js
-index 561d686..55be87d 100644
+index 3403d9f..f61ab7d 100644
 --- a/vendor/wallpaper/wallpaper-runtime.js
 +++ b/vendor/wallpaper/wallpaper-runtime.js
-@@ -185,7 +185,20 @@
+@@ -1,30 +1,30 @@
+ // Obsidian Prism - Ch7 L1 Optical Curator Runtime Factory
+ (function (root) {
+   'use strict';
+-  const G = root || (typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null);
++  const G=root||(typeof globalThis!=='undefined'?globalThis:typeof window!=='undefined'?window:null);
+   if (!G) return;
+ 
+-  const isFn = (v) => typeof v === 'function', req = isFn(typeof require !== 'undefined' ? require : null) ? require : null;
+-  const pick = (k, rel, opt) => G[k] || (typeof window !== 'undefined' && window[k]) || (req ? (opt ? (() => { try { return req(rel); } catch { return null; } })() : req(rel)) : null);
+-  const colorMod = pick('__agPrismWpOpticsColor', './optics-color.js'), C = pick('__agPrismWpOpticsCss', './optics-css.js');
+-  const layoutMod = pick('__agPrismWpOpticsLayout', './optics-layout.js'), livingMod = pick('__agPrismWpLivingStage', './living-stage.js');
+-  const plaqueMod = pick('__agPrismWpHomePlaque', './home-plaque.js'), curatorMod = pick('__agPrismWpRuntimeCurator', './runtime-curator.js');
+-  const stageBridgeMod = pick('__agPrismWpStageBridge', './stage-bridge.js', true), domMod = pick('__agPrismWpRuntimeDom', './runtime-dom.js');
++  const isFn=(v)=>typeof v==='function',req=isFn(typeof require!=='undefined'?require:null)?require:null;
++  const pick=(k,rel,opt)=>G[k]||(typeof window!=='undefined'&&window[k])||(req?(opt?(()=>{try{return req(rel)}catch{return null}})():req(rel)):null);
++  const colorMod=pick('__agPrismWpOpticsColor','./optics-color.js'),C=pick('__agPrismWpOpticsCss','./optics-css.js');
++  const layoutMod=pick('__agPrismWpOpticsLayout','./optics-layout.js'),livingMod=pick('__agPrismWpLivingStage','./living-stage.js');
++  const plaqueMod=pick('__agPrismWpHomePlaque','./home-plaque.js'),curatorMod=pick('__agPrismWpRuntimeCurator','./runtime-curator.js');
++  const stageBridgeMod=pick('__agPrismWpStageBridge','./stage-bridge.js',true),domMod=pick('__agPrismWpRuntimeDom','./runtime-dom.js');
+   const admireMod = pick('__agPrismWpAdmire', './wallpaper-admire.js', true);
+-  if (req && !G.__agPrismWallpaperProcedural) { try { req('./wallpaper-procedural.js'); } catch {} }
+-  const { OPTICAL_PRESETS, clampNum } = colorMod, { markNoTrOwned } = C, VARS_ID = C.WALLPAPER_VARS_STYLE_ID || 'ag-prism-wp-vars-css';
+-  const { createDefaultLayoutMetrics, getSplitChildDivs, measureLayoutMetrics, haveLayoutMetricsChanged } = layoutMod;
+-  const { isReducedMotionActive, isPerformanceEcoMode, isEditableTarget, createLivingStageController, wrapStageBridgeForZeroBlur } = livingMod;
+-  const { createHomePlaqueController } = plaqueMod, { releaseVideoElement, parseHotkeySpec, createCuratorHelpers } = curatorMod, { createRuntimeDomHelpers } = domMod;
+-  const RE_STAGE = /^(?:melt|island|aperture)$/, RE_MOOD = /^(?:auto|editorial|focus|immersive)$/, RE_VIBE = /^(?:static|ambient|reactive)$/;
+-  const normDepth = (ds) => (typeof ds === 'boolean' ? (ds ? 'auto' : 'off') : (ds === 'off' ? 'off' : 'auto'));
+-  const specKey = (sp) => (sp.kind === 'builtin' ? `builtin:${sp.builtinId}` : sp.kind === 'live-scene' ? `live:${sp.liveScene?.workshopId || ''}:${sp.liveScene?.switchSeq || 0}:${sp.liveScene?.port || 0}:${sp.liveScene?.token || ''}` : (sp.mediaUrl || ''));
++  if(req&&!G.__agPrismWallpaperProcedural){try{req('./wallpaper-procedural.js')}catch{}}
++  const{OPTICAL_PRESETS,clampNum}=colorMod,{markNoTrOwned}=C,VARS_ID=C.WALLPAPER_VARS_STYLE_ID||'ag-prism-wp-vars-css';
++  const{createDefaultLayoutMetrics,getSplitChildDivs,measureLayoutMetrics,haveLayoutMetricsChanged}=layoutMod;
++  const{isReducedMotionActive,isPerformanceEcoMode,isEditableTarget,createLivingStageController,wrapStageBridgeForZeroBlur}=livingMod;
++  const{createHomePlaqueController}=plaqueMod,{releaseVideoElement,parseHotkeySpec,createCuratorHelpers}=curatorMod,{createRuntimeDomHelpers}=domMod;
++  const RE_STAGE=/^(?:melt|island|aperture)$/,RE_MOOD=/^(?:auto|editorial|focus|immersive)$/,RE_VIBE=/^(?:static|ambient|reactive)$/;
++  const normDepth=(ds)=>(typeof ds==='boolean'?(ds?'auto':'off'):(ds==='off'?'off':'auto'));
++  const specKey=(sp)=>(sp.kind==='builtin'?`builtin:${sp.builtinId}`:sp.kind==='live-scene'?`live:${sp.liveScene?.workshopId||''}:${sp.liveScene?.switchSeq||0}:${sp.liveScene?.port||0}:${sp.liveScene?.token||''}`:(sp.mediaUrl||''));
+   const NOOP = () => {}, RET_FALSE = () => false, VIDEO_LOAD_TIMEOUT_MS = 6500;
+-  const NOOP_ADMIRE = Object.freeze({ setAdmire: RET_FALSE, onDocDblClick: NOOP, onDocPointerDown: NOOP, handleWindowBlur: NOOP, handleKeyDown: RET_FALSE, handleKeyUp: NOOP, cleanup: NOOP });
++  const NOOP_ADMIRE=Object.freeze({setAdmire:RET_FALSE,onDocDblClick:NOOP,onDocPointerDown:NOOP,handleWindowBlur:NOOP,handleKeyDown:RET_FALSE,handleKeyUp:NOOP,cleanup:NOOP});
+ 
+   function createWallpaperRuntime(opts = {}) {
+     const { window: win, document: doc, bridge, normalizeWallpaperConfig, onNotify } = opts;
+-    const notify = () => { if (isFn(onNotify)) onNotify(); }, getProceduralMod = () => (win && win.__agPrismWallpaperProcedural) || G.__agPrismWallpaperProcedural || null;
++    const notify=()=>{if(isFn(onNotify))onNotify()},getProceduralMod=()=>(win&&win.__agPrismWallpaperProcedural)||G.__agPrismWallpaperProcedural||null;
+ 
+     const rt = {
+       state: opts.initialState || normalizeWallpaperConfig({ enabled: false }), destroyed: false, winBlurred: Boolean(opts.initialWinBlurred),
+@@ -43,7 +43,7 @@
+       procEngine: null, liveSceneCtl: null, dnaCanvas: null, dnaCtx: null, lastVpW: 0, lastVpH: 0, layoutMetrics: createDefaultLayoutMetrics(),
+       brandApplied: false, savedInlineBrand: null, curator: null, dom: null, livingStage: null, homePlaque: null, stageBridge: null,
+     };
+-    const isBrowserHoleActive = () => { const b = doc.body; return !!(b?.getAttribute && (b.getAttribute('data-has-browser-hole') === 'true' || b.getAttribute('data-has-drawer-browser-hole') === 'true')); };
++    const isBrowserHoleActive=()=>{const b=doc.body;return!!(b?.getAttribute&&(b.getAttribute('data-has-browser-hole')==='true'||b.getAttribute('data-has-drawer-browser-hole')==='true'))};
+     const isActiveSidecarIframe = () => {
+       const ae = doc?.activeElement;
+       if (!ae || String(ae.tagName || '').toUpperCase() !== 'IFRAME') return false;
+@@ -57,7 +57,7 @@
+       if (html?.getAttribute) {
+         if (html.getAttribute('data-ag-prism-mode') === 'chat') return true;
+         if (html.getAttribute('data-ag-pp-open') === '1') {
+-          const pm = String(html.dataset?.agCsPerfMode || html.getAttribute('data-ag-cs-perf-mode') || '').trim().toLowerCase();
++          const pm=String(html.dataset?.agCsPerfMode||html.getAttribute('data-ag-cs-perf-mode')||'').trim().toLowerCase();
+           if (pm === 'performance' || pm === 'eco') return true;
+         }
+         if (rt.state.pauseOnBlur !== false && !sidecar && html.getAttribute('data-ag-cs-win-blur') === '1') return true;
+@@ -67,29 +67,29 @@
+ 
+     const alive = () => !rt.destroyed && rt.state.enabled;
+     const clearT = (k) => { if (rt[k]) { try { clearTimeout(rt[k]); } catch {} rt[k] = null; } };
+-    const clearPostIdle = () => { if (!rt.postTransitionIdleId) return; const id = rt.postTransitionIdleId; rt.postTransitionIdleId = 0; try { (win.cancelIdleCallback || (typeof cancelIdleCallback === 'function' ? cancelIdleCallback : null))?.(id); } catch {} };
+-    const isInThemeTransition = () => Boolean(doc.documentElement?.classList?.contains?.('ag-th-sw') || doc.documentElement?.classList?.contains?.('no-transitions'));
++    const clearPostIdle=()=>{if(!rt.postTransitionIdleId)return;const id=rt.postTransitionIdleId;rt.postTransitionIdleId=0;try{(win.cancelIdleCallback||(typeof cancelIdleCallback==='function'?cancelIdleCallback:null))?.(id)}catch{}};
++    const isInThemeTransition=()=>Boolean(doc.documentElement?.classList?.contains?.('ag-th-sw')||doc.documentElement?.classList?.contains?.('no-transitions'));
+     function schedulePostTransitionSync(delayMs = 400) {
+       if (!alive()) return;
+       clearPostIdle(); clearT('postTransitionTimer');
+       rt.postTransitionTimer = setTimeout(() => {
+         rt.postTransitionTimer = null;
+         if (!alive()) return;
+-        const run = () => { if (alive()) { refreshLayout(); rt.dom.applyCssVars({ batch: true }); rt.curator.broadcastCuratorSync(true); } };
+-        const ric = win.requestIdleCallback || (typeof requestIdleCallback === 'function' ? requestIdleCallback : null);
+-        if (isFn(ric)) { clearPostIdle(); rt.postTransitionIdleId = ric(() => { rt.postTransitionIdleId = 0; run(); }, { timeout: 120 }); } else run();
++        const run=()=>{if(alive()){refreshLayout();rt.dom.applyCssVars({batch:true});rt.curator.broadcastCuratorSync(true)}};
++        const ric=win.requestIdleCallback||(typeof requestIdleCallback==='function'?requestIdleCallback:null);
++        if(isFn(ric)){clearPostIdle();rt.postTransitionIdleId=ric(()=>{rt.postTransitionIdleId=0;run()},{timeout:120})}else run();
+       }, Number.isFinite(delayMs) ? delayMs : 400);
+     }
+     function syncSceneViewport() {
+       if (rt.destroyed || !bridge?.isOnline?.()) return;
+-      const vw = Math.round(Number(win.innerWidth) || 0), vh = Math.round(Number(win.innerHeight) || 0);
+-      if (vw > 0 && vh > 0 && (vw !== rt.lastVpW || vh !== rt.lastVpH)) { rt.lastVpW = vw; rt.lastVpH = vh; void bridge.call?.('we-scene-viewport', { viewportWidth: vw, viewportHeight: vh })?.catch?.(() => {}); }
++      const vw=Math.round(Number(win.innerWidth)||0),vh=Math.round(Number(win.innerHeight)||0);
++      if(vw>0&&vh>0&&(vw!==rt.lastVpW||vh!==rt.lastVpH)){rt.lastVpW=vw;rt.lastVpH=vh;void bridge.call?.('we-scene-viewport',{viewportWidth:vw,viewportHeight:vh})?.catch?.(()=>{})}
+     }
+     function refreshLayout() {
+-      const prev = rt.layoutMetrics, next = measureLayoutMetrics(doc, win, { resizeObserver: rt.resizeObserver, observedResizeNodes: rt.observedResizeNodes, enabled: rt.state.enabled, prevMetrics: prev });
++      const prev=rt.layoutMetrics,next=measureLayoutMetrics(doc,win,{resizeObserver:rt.resizeObserver,observedResizeNodes:rt.observedResizeNodes,enabled:rt.state.enabled,prevMetrics:prev});
+       rt.layoutMetrics = next;
+-      const seat = doc.querySelector?.('[data-ag-cs-conv-seat="1"]') || null, shell = doc.querySelector?.('.agy-shell') || null;
+-      rt.lastLayoutChanged = seat !== rt.lastSeatEl || shell !== rt.lastShellEl || (haveLayoutMetricsChanged ? haveLayoutMetricsChanged(prev, next) : (!prev || !next || prev.scene !== next.scene));
++      const seat=doc.querySelector?.('[data-ag-cs-conv-seat="1"]')||null,shell=doc.querySelector?.('.agy-shell')||null;
++      rt.lastLayoutChanged=seat!==rt.lastSeatEl||shell!==rt.lastShellEl||(haveLayoutMetricsChanged?haveLayoutMetricsChanged(prev,next):(!prev||!next||prev.scene!==next.scene));
+       rt.lastSeatEl = seat; rt.lastShellEl = shell;
+       rt.liveSceneCtl?.invalidateGeometry?.();
+       return next;
+@@ -97,7 +97,7 @@
+     function scheduleLayoutRefresh(delayMs, onlyIfChanged) {
+       if (!alive() || rt.layoutThrottleTimer) return;
+       const base = Number.isFinite(delayMs) ? delayMs : 64;
+-      rt.layoutThrottleTimer = setTimeout(() => { rt.layoutThrottleTimer = null; if (!alive()) return; refreshLayout(); if (!onlyIfChanged || rt.lastLayoutChanged) rt.dom.applyCssVars({ batch: true }); }, isInThemeTransition() ? Math.max(base, 400) : base);
++      rt.layoutThrottleTimer=setTimeout(()=>{rt.layoutThrottleTimer=null;if(!alive())return;refreshLayout();if(!onlyIfChanged||rt.lastLayoutChanged)rt.dom.applyCssVars({batch:true})},isInThemeTransition()?Math.max(base,400):base);
+     }
+     function setPeek(active) {
+       if (rt.destroyed) return false;
+@@ -105,7 +105,7 @@
+       if (rt.peekActive === want) return rt.peekActive;
+       rt.peekActive = want;
+       const h = doc.documentElement;
+-      if (h) want ? h.setAttribute(C.WALLPAPER_PEEK_ATTR, '1') : h.removeAttribute(C.WALLPAPER_PEEK_ATTR);
++      if(h)want?h.setAttribute(C.WALLPAPER_PEEK_ATTR,'1'):h.removeAttribute(C.WALLPAPER_PEEK_ATTR);
+       rt.dom?.syncWpLiveAttr?.(); rt.livingStage?.syncMicaLoop?.(); notify(); return rt.peekActive;
+     }
+     const admireCtl = admireMod?.createAdmireController
+@@ -113,10 +113,10 @@
+       : NOOP_ADMIRE;
+     const { setAdmire } = admireCtl;
+ 
+-    const helperCtx = { win, doc, bridge, rt, notify, getProceduralMod, isBrowserHoleActive, shouldPauseDynamic, refreshLayout, syncParallaxListener, styleId: C.WALLPAPER_STYLE_ID };
++    const helperCtx={win,doc,bridge,rt,notify,getProceduralMod,isBrowserHoleActive,shouldPauseDynamic,refreshLayout,syncParallaxListener,styleId:C.WALLPAPER_STYLE_ID};
+     const curator = createCuratorHelpers(helperCtx); rt.curator = curator;
+-    const syncCurator = (f) => (isInThemeTransition() ? (schedulePostTransitionSync(400), 0) : curator.broadcastCuratorSync(f));
+-    const sharedCtrl = { win, doc, markNoTrOwned, isBrowserHoleActive, isDestroyed: () => rt.destroyed, isEnabled: () => !!rt.state.enabled, getActiveSlot: curator.getActiveSlot, getLayoutMetrics: () => rt.layoutMetrics };
++    const syncCurator=(f)=>(isInThemeTransition()?(schedulePostTransitionSync(400),0):curator.broadcastCuratorSync(f));
++    const sharedCtrl={win,doc,markNoTrOwned,isBrowserHoleActive,isDestroyed:()=>rt.destroyed,isEnabled:()=>!!rt.state.enabled,getActiveSlot:curator.getActiveSlot,getLayoutMetrics:()=>rt.layoutMetrics};
+     const livingStage = createLivingStageController({
+       ...sharedCtrl, shouldPauseDynamic, getThemeProfile: curator.getThemeProfile, getRootEl: () => rt.rootEl, getAmbientEl: () => rt.ambientEl,
+       getMediaEl: () => rt.mediaEl, getMediaTag: () => rt.mediaTag, getRenderMode: () => rt.renderMode,
+@@ -139,7 +139,7 @@
+         onMasterDnaReady: (imgEl) => { if (!alive()) return; curator.sampleSourceDna(imgEl); dom.applyCssVars({ batch: false }); dom.syncProceduralState(false); syncCurator(); notify(); },
+         onDepthStateChanged: () => { if (alive()) syncCurator(); },
+       });
+-      rt.stageBridge = wrapStageBridgeForZeroBlur ? wrapStageBridgeForZeroBlur(rawSb, { getStateRef: () => rt.state, getActiveSlot: curator.getActiveSlot }) : rawSb;
++      rt.stageBridge=wrapStageBridgeForZeroBlur?wrapStageBridgeForZeroBlur(rawSb,{getStateRef:()=>rt.state,getActiveSlot:curator.getActiveSlot}):rawSb;
+     }
+ 
+     const dom = createRuntimeDomHelpers(helperCtx);
+@@ -159,7 +159,7 @@
+       const want = isParallaxEligible();
+       if (want === rt.parallaxBound) return want;
+       rt.parallaxBound = want;
+-      try { if (want) doc.addEventListener?.('pointermove', onDocPointerMove, { passive: true }); else { doc.removeEventListener?.('pointermove', onDocPointerMove); dom.cancelParallaxRaf(); } } catch {}
++      try{if(want)doc.addEventListener?.('pointermove',onDocPointerMove,{passive:true});else{doc.removeEventListener?.('pointermove',onDocPointerMove);dom.cancelParallaxRaf()}}catch{}
+       return want;
+     }
+     const isLiveBusy = () => {
+@@ -177,17 +177,30 @@
+       livingStage.syncMicaLoop?.();
+       syncParallaxListener();
+     };
+-    const pauseStage = () => { setPeek(false); admireCtl.handleWindowBlur?.(); livingStage.stopAmbilight(false); };
+-    const onVisibilityChange = () => { if (!rt.destroyed) { if (doc.hidden) pauseStage(); syncPlayback(); } };
+-    const onWindowBlur = () => { if (rt.destroyed) return; if (isActiveSidecarIframe()) { rt.winBlurred = false; admireCtl.handleWindowBlur?.(); } else { rt.winBlurred = true; pauseStage(); } syncPlayback(); };
+-    const onWindowFocus = () => { if (!rt.destroyed) { rt.winBlurred = false; syncPlayback(); scheduleLayoutRefresh(40); } };
+-    const onWindowResize = () => { if (alive()) { scheduleLayoutRefresh(48); rt.stageBridge?.resize?.(); dom.syncProceduralState(true); syncSceneViewport(); } };
++    const pauseStage=()=>{setPeek(false);admireCtl.handleWindowBlur?.();livingStage.stopAmbilight(false)};
++    const onVisibilityChange=()=>{if(!rt.destroyed){if(doc.hidden)pauseStage();syncPlayback()}};
++    const onWindowBlur=()=>{if(rt.destroyed)return;if(isActiveSidecarIframe()){rt.winBlurred=false;admireCtl.handleWindowBlur?.()}else{rt.winBlurred=true;pauseStage()}syncPlayback()};
++    const onWindowFocus=()=>{if(!rt.destroyed){rt.winBlurred=false;syncPlayback();scheduleLayoutRefresh(40)}};
++    const onWindowResize=()=>{if(alive()){scheduleLayoutRefresh(48);rt.stageBridge?.resize?.();dom.syncProceduralState(true);syncSceneViewport()}};
      const onRouteChange = () => { if (alive()) scheduleLayoutRefresh(60); };
+     const onComposerGeomDirty = () => { if (alive()) scheduleLayoutRefresh(32, true); };
      const onWindowMessage = (ev) => { if (!rt.destroyed && ev?.data?.type === 'wallpaper-studio-ready') curator.broadcastCuratorSync(true); };
      const onPerfOrRmChange = () => { if (alive()) { dom.applyCssVars({ batch: true }); syncPlayback(); } };
 -    const onThemeSwitch = () => { if (alive()) { dom.cancelCssBatchRaf?.(); dom.applyCssVars({ batch: false, forceSync: true }); dom.syncProceduralState(false); if (isInThemeTransition()) schedulePostTransitionSync(400); } };
+-    const isPkEv = (ev) => { try { for (const n of (isFn(ev?.composedPath) ? ev.composedPath() : [])) if (n?.getAttribute && (n.getAttribute('data-dock-action') === 'peek' || n.getAttribute('data-testid') === 'prism-dock-peek' || n.getAttribute('data-ag-wp-peek-trigger') === '1')) return true; return !!ev?.target?.closest?.('[data-dock-action="peek"],[data-testid="prism-dock-peek"],[data-ag-wp-peek-trigger="1"]'); } catch { return false; } };
 +    let lastDnaPol = '';
 +    const syncPolarityDna = () => {
 +      const pol = curator.getThemeProfile?.()?.isLight ? 'light' : 'dark';
@@ -2287,13 +2687,39 @@ index 561d686..55be87d 100644
 +        if (cached) { rt.dnaData = rt.paletteData = cached; }
 +      }
 +    };
-+    const onThemeSwitch = () => { if (alive()) { dom.cancelCssBatchRaf?.(); syncPolarityDna(); dom.applyCssVars({ batch: false, forceSync: true }); dom.syncProceduralState(false); if (isInThemeTransition()) schedulePostTransitionSync(400); } };
-     const isPkEv = (ev) => { try { for (const n of (isFn(ev?.composedPath) ? ev.composedPath() : [])) if (n?.getAttribute && (n.getAttribute('data-dock-action') === 'peek' || n.getAttribute('data-testid') === 'prism-dock-peek' || n.getAttribute('data-ag-wp-peek-trigger') === '1')) return true; return !!ev?.target?.closest?.('[data-dock-action="peek"],[data-testid="prism-dock-peek"],[data-ag-wp-peek-trigger="1"]'); } catch { return false; } };
++    const onThemeSwitch=()=>{if(alive()){dom.cancelCssBatchRaf?.();syncPolarityDna();dom.applyCssVars({batch:false,forceSync:true});dom.syncProceduralState(false);if(isInThemeTransition())schedulePostTransitionSync(400)}};
++    const isPkEv=(ev)=>{try{for(const n of(isFn(ev?.composedPath)?ev.composedPath():[]))if(n?.getAttribute&&(n.getAttribute('data-dock-action')==='peek'||n.getAttribute('data-testid')==='prism-dock-peek'||n.getAttribute('data-ag-wp-peek-trigger')==='1'))return true;return!!ev?.target?.closest?.('[data-dock-action="peek"],[data-testid="prism-dock-peek"],[data-ag-wp-peek-trigger="1"]')}catch{return false}};
      const onDocDblClick = admireCtl.onDocDblClick;
      const onDocPointerDown = (ev) => {
-@@ -254,18 +267,22 @@
+       if (rt.destroyed) return;
+@@ -205,7 +218,7 @@
+       if (rt.stageEl?.style) rt.stageEl.style.transform = `translate3d(${nx.px}px,${nx.py}px,0) scale(${nx.scale})`;
+       if (rt.mediaTag !== 'VIDEO') { rt.procEngine?.setPointer?.(nx.nx, nx.ny); rt.stageBridge?.setPointer?.(nx.nx, nx.ny); }
+     };
+-    const getRaf = () => win.requestAnimationFrame || (isFn(typeof requestAnimationFrame !== 'undefined' ? requestAnimationFrame : null) ? requestAnimationFrame : null);
++    const getRaf=()=>win.requestAnimationFrame||(isFn(typeof requestAnimationFrame!=='undefined'?requestAnimationFrame:null)?requestAnimationFrame:null);
+     const onDocPointerMove=(ev)=>{
+       if(!alive()||shouldPauseDynamic())return;
+       const sl=curator.getActiveSlot();
+@@ -235,9 +248,9 @@
+       if(rt.peekActive){const hk=parseHotkeySpec(rt.state.peekHotkey);if(k===hk.key||k==='alt'||k==='shift'||k==='control'||k==='meta')setPeek(false);}
+       if(rt.state.enabled&&(ev.ctrlKey||ev.metaKey||ev.altKey))scheduleLayoutRefresh(120);
+     };
+-    const DOC_EVENTS = [['visibilitychange', onVisibilityChange], ['pointerdown', onDocPointerDown, { passive: true }], ['dblclick', onDocDblClick], ['keydown', onKeyDown], ['keyup', onKeyUp]];
+-    const WIN_EVENTS = [['blur', onWindowBlur], ['focus', onWindowFocus], ['resize', onWindowResize, { passive: true }], ['popstate', onRouteChange], ['hashchange', onRouteChange], ['message', onWindowMessage], ['ag-prism-theme-switch', onThemeSwitch], ['ag-prism-rm-change', onPerfOrRmChange], ['ag-prism-perf-mode-change', onPerfOrRmChange], ['ag-prism-composer-geom-dirty', onComposerGeomDirty]];
+-    const toggleAllEv = (m) => { try { for (const [ev, fn, opt] of DOC_EVENTS) doc[m]?.(ev, fn, opt); } catch {} try { for (const [ev, fn, opt] of WIN_EVENTS) win[m]?.(ev, fn, opt); } catch {} };
++    const DOC_EVENTS=[['visibilitychange',onVisibilityChange],['pointerdown',onDocPointerDown,{passive:true}],['dblclick',onDocDblClick],['keydown',onKeyDown],['keyup',onKeyUp]];
++    const WIN_EVENTS=[['blur',onWindowBlur],['focus',onWindowFocus],['resize',onWindowResize,{passive:true}],['popstate',onRouteChange],['hashchange',onRouteChange],['message',onWindowMessage],['ag-prism-theme-switch',onThemeSwitch],['ag-prism-rm-change',onPerfOrRmChange],['ag-prism-perf-mode-change',onPerfOrRmChange],['ag-prism-composer-geom-dirty',onComposerGeomDirty]];
++    const toggleAllEv=(m)=>{try{for(const[ev,fn,opt]of DOC_EVENTS)doc[m]?.(ev,fn,opt)}catch{}try{for(const[ev,fn,opt]of WIN_EVENTS)win[m]?.(ev,fn,opt)}catch{}};
+ 
+     function bindObserversAndListeners() {
+       if (rt.destroyed || rt.listenersBound) return;
+@@ -253,24 +266,28 @@
+       }
+       const MO = win.MutationObserver || (typeof MutationObserver === 'function' ? MutationObserver : null);
        if (!isFn(MO)) return;
-       const obs = (el, attrs, fn) => { if (!el) return null; const m = new MO(fn); try { m.observe(el, { attributes: true, attributeFilter: attrs }); } catch {} return m; };
+-      const obs = (el, attrs, fn) => { if (!el) return null; const m = new MO(fn); try { m.observe(el, { attributes: true, attributeFilter: attrs }); } catch {} return m; };
++      const obs=(el,attrs,fn)=>{if(!el)return null;const m=new MO(fn);try{m.observe(el,{attributes:true,attributeFilter:attrs})}catch{}return m};
        const hEl=doc.documentElement,CS='data-ag-cs-';
 -      const H_ATTRS='win-blur prism-mode motion palette accent pp-open sidebar-collapsed perf-mode ignore-rm lang stream-active'.split(' ').map((k)=>(k==='prism-mode'||k==='pp-open'?`data-ag-${k}`:CS+k)).concat('data-ag-perf-busy');
 +      const H_ATTRS='theme light-preset win-blur prism-mode motion palette accent pp-open sidebar-collapsed perf-mode ignore-rm lang stream-active'.split(' ').map((k)=>(k==='prism-mode'||k==='pp-open'?`data-ag-${k}`:CS+k)).concat('data-ag-perf-busy');
@@ -2318,18 +2744,67 @@ index 561d686..55be87d 100644
          }
          syncPlayback();
        });
-@@ -324,8 +341,8 @@
+-      const syncDockObs=()=>{if(!rt.dockObserver&&!rt.destroyed)rt.dockObserver=obs(doc.querySelector?.('[data-testid="ag-prism-dock-host"]'),['data-dock-open'],()=>{if(alive()){dom.syncDockOpenAttr?.();dom.applyCssVars({batch:true});rt.liveSceneCtl?.invalidateGeometry?.();}});};
++      const syncDockObs=()=>{if(!rt.dockObserver&&!rt.destroyed)rt.dockObserver=obs(doc.querySelector?.('[data-testid="ag-prism-dock-host"]'),['data-dock-open'],()=>{if(alive()){dom.syncDockOpenAttr?.();dom.applyCssVars({batch:true});rt.liveSceneCtl?.invalidateGeometry?.()}})};
+       rt.bodyObserver=obs(doc.body,['data-has-browser-hole','data-has-drawer-browser-hole'],()=>{if(!rt.destroyed){syncDockObs();dom.syncHoleAvoidance();syncPlayback();}});
+       syncDockObs();
+       try{rt.auraObserver=obs(doc.querySelector?.('[data-aura-phase]'),['data-aura-phase'],()=>{if(alive()){livingStage.syncAgentBreathing(shouldPauseDynamic()?null:curator.readAgentSignals());dom.syncProceduralState(false);}});}catch{}
+@@ -288,7 +305,7 @@
+ 
+     function renderMedia(){
+       if(rt.destroyed)return;
+-      const teardownIdle=(err)=>{rt.peekActive=false;rt.coldRevealPending=false;clearT('coldRevealTimer');try{doc.documentElement?.removeAttribute?.(C.WALLPAPER_PEEK_ATTR);}catch{}rt.blobFallbackInFlight=false;rt.blobFallbackTriedKey='';unbindObserversAndListeners();dom.unmountRootLayer(true);rt.renderMode='idle';if(err!==undefined)rt.lastError=err;curator.broadcastCuratorSync();notify();};
++      const teardownIdle=(err)=>{rt.peekActive=false;rt.coldRevealPending=false;clearT('coldRevealTimer');try{doc.documentElement?.removeAttribute?.(C.WALLPAPER_PEEK_ATTR)}catch{}rt.blobFallbackInFlight=false;rt.blobFallbackTriedKey='';unbindObserversAndListeners();dom.unmountRootLayer(true);rt.renderMode='idle';if(err!==undefined)rt.lastError=err;curator.broadcastCuratorSync();notify()};
+       if(!rt.state.enabled)return teardownIdle('');
+       const spec=curator.resolveActiveMediaSpec();
+       if(spec.kind==='none')return teardownIdle(rt.state.mediaError||undefined);
+@@ -302,15 +319,15 @@
+       const nextUsesStageWebgl=wantTag==='IMG'||(wantTag==='CANVAS'&&spec.builtinId==='daylight-blinds');
+       const needRebuild=!rt.mediaEl||rt.mediaTag!==wantTag||(wantTag==='CANVAS'&&(rt.activeSrc!==targetKey||rt.renderMode==='fallback-builtin'))||(wantTag!=='CANVAS'&&rt.renderMode!=='blob-fallback'&&rt.activeSrc!==targetKey)||(wantTag==='IMG'&&rt.renderMode==='blob-fallback'&&blobKey!==rt.blobFallbackTriedKey&&targetKey&&targetKey!==rt.activeSrc);
+       const mountStageNode=(n,first)=>(first&&rt.stageEl.firstChild&&isFn(rt.stageEl.insertBefore)?rt.stageEl.insertBefore(n,rt.stageEl.firstChild):rt.stageEl.appendChild(n));
+-      const mkMedia=(tag,attrs)=>{const el=markNoTrOwned(doc.createElement(tag));el.className='ag-prism-wp-media';el.setAttribute('aria-hidden','true');for(const[k,v]of attrs)el.setAttribute(k,v);return el;};
++      const mkMedia=(tag,attrs)=>{const el=markNoTrOwned(doc.createElement(tag));el.className='ag-prism-wp-media';el.setAttribute('aria-hidden','true');for(const[k,v]of attrs)el.setAttribute(k,v);return el};
+       const hotLive=needRebuild&&wantTag==='LIVE_SCENE'&&rt.mediaTag==='LIVE_SCENE'&&rt.liveSceneCtl&&!rt.liveSceneCtl.isDestroyed?.()&&rt.liveSceneCtl.matchesConnection?.(ls);
+       if(hotLive){rt.switchEpoch+=1;rt.activeLiveEpoch=rt.switchEpoch;rt.activeLiveSwitchSeq=Number(ls?.switchSeq)||0;rt.dnaData=rt.paletteData=null;rt.activeSrc=targetKey;rt.liveDnaRetryLeft=0;rt.livingStage?.resetMicaForScene?.(rt.switchEpoch);rt.liveSceneCtl.beginHotSwitch(spec.previewUrl||'',ls?.switchSeq,ls?.workshopId);}
+       else if(needRebuild){
+         if(rt.activeSrc&&rt.activeSrc!==targetKey)rt.dnaData=rt.paletteData=null;
+         dom.unmountMediaNode({preserveWebgl:nextUsesStageWebgl});
+         const ep=rt.switchEpoch;rt.blobFallbackInFlight=false;if(blobKey!==rt.blobFallbackTriedKey)rt.blobFallbackTriedKey='';
+-        const isCur=(el)=>alive()&&el===rt.mediaEl&&ep===rt.switchEpoch,syncD=()=>{if(isInThemeTransition())schedulePostTransitionSync(400);else curator.broadcastCuratorSync();notify();};
+-        const armRev=(el,ms)=>{const rev=()=>{clearT('coldRevealTimer');rt.coldRevealPending=false;if(el?.style&&el.style.opacity==='0')el.style.opacity='';};rt.coldRevealPending=true;if(el?.style)el.style.opacity='0';clearT('coldRevealTimer');rt.coldRevealTimer=setTimeout(()=>{if(isCur(el))rev();},ms);return rev;};
++        const isCur=(el)=>alive()&&el===rt.mediaEl&&ep===rt.switchEpoch,syncD=()=>{if(isInThemeTransition())schedulePostTransitionSync(400);else curator.broadcastCuratorSync();notify()};
++        const armRev=(el,ms)=>{const rev=()=>{clearT('coldRevealTimer');rt.coldRevealPending=false;if(el?.style&&el.style.opacity==='0')el.style.opacity=''};rt.coldRevealPending=true;if(el?.style)el.style.opacity='0';clearT('coldRevealTimer');rt.coldRevealTimer=setTimeout(()=>{if(isCur(el))rev()},ms);return rev};
+         if(wantTag==='CANVAS'){
+           const cv=mkMedia('canvas',[]);mountStageNode(cv,true);
+           rt.mediaEl=cv;rt.mediaTag='CANVAS';rt.activeSrc=targetKey;rt.renderMode='builtin';rt.lastError='';
+@@ -325,13 +342,13 @@
            lkM();el.loop=el.playsInline=true;
            el.addEventListener('volumechange',()=>{if(!el.muted||el.volume!==0)lkM();});
            const rev=(wasOff||!(Number(el.readyState)>=2))?armRev(el,380):NOOP;
 -          const onVF=()=>{if(!isCur(el))return;rev();dom.clearVideoTimers();if(rt.videoRetryCount<1){rt.videoRetryCount+=1;rt.videoRetryTimer=setTimeout(()=>{if(isCur(el))try{el.src=targetKey;el.load?.();dom.syncVideoPlayback();}catch{dom.activateBuiltinFallback('video-stream-blocked');}},240);return;}dom.activateBuiltinFallback('video-stream-blocked');};
 -          let rsmp=false,rsTry=0,tuDone=false;
 +          let rsmp=false,rsTry=0,tuDone=false,vRefreshed=false;
-+          const onVF=()=>{if(!isCur(el))return;rev();dom.clearVideoTimers();if(!vRefreshed&&bridge?.isOnline?.()&&isFn(bridge.getConfig)){vRefreshed=true;rt.videoRetryCount+=1;void bridge.getConfig().then((r)=>{if(!isCur(el))return;const nc=r?.ok&&r.config&&typeof r.config==='object'?r.config:null;const nUrl=nc?(nc.slotMediaUrls?.dark||nc.mediaUrl||''):'';if(nc&&nUrl&&nUrl!==targetKey){applyConfig(nc,{forceSeq:true});return;}rt.videoRetryTimer=setTimeout(()=>{if(isCur(el))try{el.src=targetKey;el.load?.();dom.syncVideoPlayback();}catch{dom.activateBuiltinFallback('video-stream-blocked');}},240);}).catch(()=>{if(isCur(el))dom.activateBuiltinFallback('video-stream-blocked');});return;}if(rt.videoRetryCount<1){rt.videoRetryCount+=1;rt.videoRetryTimer=setTimeout(()=>{if(isCur(el))try{el.src=targetKey;el.load?.();dom.syncVideoPlayback();}catch{dom.activateBuiltinFallback('video-stream-blocked');}},240);return;}dom.activateBuiltinFallback('video-stream-blocked');};
++          const onVF=()=>{if(!isCur(el))return;rev();dom.clearVideoTimers();if(!vRefreshed&&bridge?.isOnline?.()&&isFn(bridge.getConfig)){vRefreshed=true;rt.videoRetryCount+=1;void bridge.getConfig().then((r)=>{if(!isCur(el))return;const nc=r?.ok&&r.config&&typeof r.config==='object'?r.config:null;const nUrl=nc?(nc.slotMediaUrls?.dark||nc.mediaUrl||''):'';if(nc&&nUrl&&nUrl!==targetKey){applyConfig(nc,{forceSeq:true});return}rt.videoRetryTimer=setTimeout(()=>{if(isCur(el))try{el.src=targetKey;el.load?.();dom.syncVideoPlayback()}catch{dom.activateBuiltinFallback('video-stream-blocked')}},240)}).catch(()=>{if(isCur(el))dom.activateBuiltinFallback('video-stream-blocked')});return}if(rt.videoRetryCount<1){rt.videoRetryCount+=1;rt.videoRetryTimer=setTimeout(()=>{if(isCur(el))try{el.src=targetKey;el.load?.();dom.syncVideoPlayback()}catch{dom.activateBuiltinFallback('video-stream-blocked')}},240);return}dom.activateBuiltinFallback('video-stream-blocked')};
            const badD=(p)=>!p||p.isFallbackDna||(p.pixelCount||0)<4||p.meanLuma<0.015;
            const syncV=()=>{dom.applyCssVars({forceSync:true});livingStage.syncAmbilightLoop();dom.syncProceduralState(false);rev();syncD();};
-           const doRs=(fin)=>{if(rsmp||!isCur(el))return;const p=curator.sampleSourceDna(el,{forceResample:true});if(!badD(p)){rsmp=true;clearT('videoResampleTimer');}else if(!fin&&rsTry<3){rsTry+=1;clearT('videoResampleTimer');rt.videoResampleTimer=setTimeout(()=>doRs(rsTry>=3),rsTry===1?120:rsTry===2?280:520);}else if(fin&&p&&!p.isFallbackDna&&(p.pixelCount||0)>=4)rsmp=true;syncV();};
-@@ -361,10 +378,10 @@
+-          const doRs=(fin)=>{if(rsmp||!isCur(el))return;const p=curator.sampleSourceDna(el,{forceResample:true});if(!badD(p)){rsmp=true;clearT('videoResampleTimer');}else if(!fin&&rsTry<3){rsTry+=1;clearT('videoResampleTimer');rt.videoResampleTimer=setTimeout(()=>doRs(rsTry>=3),rsTry===1?120:rsTry===2?280:520);}else if(fin&&p&&!p.isFallbackDna&&(p.pixelCount||0)>=4)rsmp=true;syncV();};
++          const doRs=(fin)=>{if(rsmp||!isCur(el))return;const p=curator.sampleSourceDna(el,{forceResample:true});if(!badD(p)){rsmp=true;clearT('videoResampleTimer')}else if(!fin&&rsTry<3){rsTry+=1;clearT('videoResampleTimer');rt.videoResampleTimer=setTimeout(()=>doRs(rsTry>=3),rsTry===1?120:rsTry===2?280:520)}else if(fin&&p&&!p.isFallbackDna&&(p.pixelCount||0)>=4)rsmp=true;syncV()};
+           const stopAmb=()=>{if(!rt.destroyed&&el===rt.mediaEl)livingStage.stopAmbilight(false);};
+-          const onReady=()=>{if(!isCur(el))return;dom.clearVideoTimers();rt.videoRetryCount=rsTry=0;tuDone=false;const p=curator.sampleSourceDna(el);if(badD(p)){rsmp=false;const raf=getRaf();if(isFn(raf))raf(()=>doRs(false));else rt.videoResampleTimer=setTimeout(()=>doRs(false),80);}else rsmp=true;syncV();};
++          const onReady=()=>{if(!isCur(el))return;dom.clearVideoTimers();rt.videoRetryCount=rsTry=0;tuDone=false;const p=curator.sampleSourceDna(el);if(badD(p)){rsmp=false;const raf=getRaf();if(isFn(raf))raf(()=>doRs(false));else rt.videoResampleTimer=setTimeout(()=>doRs(false),80)}else rsmp=true;syncV()};
+           el.addEventListener('loadeddata',onReady);
+           el.addEventListener('canplay',()=>{if(isCur(el)&&el.readyState>=2){if(!rsmp)doRs(false);else rev();}});
+           el.addEventListener('playing',()=>{if(isCur(el)){rev();if(!rsmp)doRs(false);else livingStage.syncMicaLoop?.();}});
+@@ -346,7 +363,7 @@
+         }else{
+           const el=mkMedia('img',[['draggable','false'],['alt',''],['decoding','async'],['crossorigin','anonymous']]),curRev=rt.state.rev;
+           let rev=NOOP;
+-          const onImg=()=>{if(isCur(el)){curator.sampleSourceDna(el);dom.applyCssVars({forceSync:true});rt.stageBridge?.attachStaticImage?.(el,spec);dom.syncProceduralState(false);rev();syncD();}};
++          const onImg=()=>{if(isCur(el)){curator.sampleSourceDna(el);dom.applyCssVars({forceSync:true});rt.stageBridge?.attachStaticImage?.(el,spec);dom.syncProceduralState(false);rev();syncD()}};
+           el.addEventListener('load',onImg);
+           el.addEventListener('error',()=>{if(!isCur(el))return;rev();if(rt.activeObjectUrl&&el.src===rt.activeObjectUrl){rt.renderMode='error';rt.lastError='image-decode-failed';notify();return;}void dom.tryImageBlobFallback(el,curRev,blobKey,ep);});
+           el.src=targetKey;if(!(el.complete&&el.naturalWidth>0))rev=armRev(el,320);
+@@ -362,10 +379,10 @@
        notify();
      }
  

@@ -9,7 +9,7 @@
 
 Dual-theme video wallpaper, clear frosted surfaces and a local Argon wallpaper
 studio for Antigravity's Obsidian Prism. Zero npm dependencies; installer code
-supports Windows, macOS and Linux. The patch targets `1.0.9-beta.6` exactly.
+supports Windows, macOS and Linux. The patch targets `1.0.9` (stable) exactly.
 This distribution contains noncommercial artwork and is not an MIT-only package.
 
 ## Previews
@@ -37,12 +37,12 @@ See [image guidelines](docs/assets/README.md) for framing and resolution tips.
 | Home ambient glow | Hidden while video wallpaper is on | Keeps home-screen bottom glow synced with wallpaper palette |
 | Context Guard | White iframe corners in some dark views | Optional original MIT surgical color-scheme patcher |
 
-[SPEC](prism-patch/SPEC.md) describes the five visual targets and all 27 files.
+[SPEC](prism-patch/SPEC.md) describes the five visual targets and all 28 files.
 Host visual verification remains necessary.
 
 ## Get started in 3 steps
 
-1. Install Node.js 22+ and [Obsidian Prism v1.0.9-beta.6](https://github.com/RMvdesi/obsidian-prism). Download/extract this repository and run `npm run check` from its directory.
+1. Install Node.js 22+ and [Obsidian Prism v1.0.9](https://github.com/RMvdesi/obsidian-prism). Download/extract this repository and run `npm run check` from its directory.
 2. Close Antigravity. Run `npm run apply -- --dry-run` to review targets, then `npm run apply` to confirm. Windows users can double-click `一键安装外观.cmd`.
 3. Restart Antigravity. Run `npm run studio` or `启动Argon壁纸工坊.cmd`, open the printed URL, render a wallpaper and select the file in Prism's wallpaper panel.
 
@@ -99,7 +99,7 @@ config override. `ARGON_CHROME` selects a browser executable and
 ## Repository layout
 
 ```text
-prism-patch/   GPL overlay, 24-file diff, SHA-256 manifest, visual specification
+prism-patch/   GPL overlay, 28-file diff, SHA-256 manifest, visual specification
 presets/       Minimal appearance config, sanitized wallpaper tuning, copied CSS
 scripts/       Environment checks, installer, backup and restore
 argon-studio/  Studio server, Canvas engine, video baking and outputs/

@@ -354,7 +354,7 @@
     const noopFalse = () => false;
     const micaCtl = isFn(micaMod?.createMicaSamplerController)
       ? micaMod.createMicaSamplerController({
-          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile,
+          win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile, getLayoutMetrics: ctx.getLayoutMetrics,
           getMediaEl, getMediaTag, getRenderMode, getIsLivePaused, isLiveSceneWorkerMica,
           isPeekOrSplitActive,
           isReducedMotion: () => isReducedMotionActive(doc, win),

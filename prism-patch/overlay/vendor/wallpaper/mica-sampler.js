@@ -20,8 +20,8 @@
   const MICA_SHELL_SELS = [
     '.agy-shell>div.shrink-0.flex,.agy-inset-shell>div.shrink-0.flex:not(.absolute),.agy-shell>div.shrink-0.flex.bg-sidebar,.agy-inset-shell>div.shrink-0.flex.bg-sidebar:not(.absolute),[data-testid="title-menu-bar"]',
     'first:[data-testid="sidebar-split"]',
-    'last:[data-testid="aux-pane-split"],[data-split-panes] [data-tiling-pane],[data-side-panel-maximized] [data-side-panel-body]',
-    '.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl,.ag-cs-home-panel',
+    'last:[data-testid="aux-pane-split"],[data-split-panes] [data-tiling-pane]',
+    '.surface-composer-card,[data-testid="subagent-tab-composer"]>div.rounded-xl',
     '[data-ag-cs-conv-seat="1"]',
   ];
   const MICA_ZONE_SWATCHES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [12]];
@@ -84,7 +84,7 @@
 
   function createMicaSamplerController(ctx) {
     const {
-      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile,
+      win, doc, isDestroyed, isEnabled, isBrowserHoleActive, getActiveSlot, getThemeProfile, getLayoutMetrics,
       getMediaEl, getMediaTag, getRenderMode, getIsLivePaused, isLiveSceneWorkerMica,
       isPeekOrSplitActive, isReducedMotion, isEcoMode, isStreamActive, isPerfBusy, getLastInputAt,
       getOpticalComposition, ensureScrollListener, scheduleRvfcFrame, cancelRvfcLoop, isAmbilightActive, getRvfcHandle,
@@ -451,6 +451,13 @@
       return true;
     }
 
+    const readGeomSig = (vw, vh) => {
+      const lm = isFn(getLayoutMetrics) ? getLayoutMetrics() : null;
+      const it = Number.isFinite(lm?.convInputTop) ? Math.round(lm.convInputTop) : 0;
+      const ih = Number.isFinite(lm?.convInputHeight) ? Math.round(lm.convInputHeight) : 0;
+      return `${vw}x${vh}|${it}:${ih}`;
+    };
+
     function bakeStaticImgMica(force, opts) {
       if (!canEnableMica() || getMediaTag() !== 'IMG') return false;
       const imgEl = getMediaEl();
@@ -463,7 +470,7 @@
       const isLight = isLightTheme(), curPol = isLight ? 'light' : 'dark';
       const imgSrc = String(imgEl.currentSrc || imgEl.src || '');
       const contentSig = `${curPol}|${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
-      const geomSig = `${vw}x${vh}`;
+      const geomSig = readGeomSig(vw, vh);
       if (!force && micaSampledOnce && contentSig === lastStaticContentSig && geomSig === lastStaticGeomSig && !opts?.layoutChanged) return false;
       const scale = Math.min(0.5, IMG_MAX_BAKE_W / vw, IMG_MAX_BAKE_H / vh);
       const bw = Math.max(1, Math.round(vw * scale)), bh = Math.max(1, Math.round(vh * scale));
@@ -654,7 +661,7 @@
         const vh = Math.max(1, Number(win?.innerHeight) || Number(doc?.documentElement?.clientHeight) || 900);
         const comp = getStaticComp(isFn(getActiveSlot) ? getActiveSlot() : null, opts);
         const nextContentSig = `${curPol}|${imgSrc}|${comp.fx.toFixed(3)},${comp.fy.toFixed(3)},${comp.fit},${comp.blurPx},${comp.micaBlurPx}`;
-        const nextGeomSig = `${vw}x${vh}`;
+        const nextGeomSig = readGeomSig(vw, vh);
         if (!micaSampledOnce || polChanged || opts?.layoutChanged || nextContentSig !== lastStaticContentSig) {
           staticResizeTimer = clrT(staticResizeTimer);
           lastMicaPolarity = curPol;

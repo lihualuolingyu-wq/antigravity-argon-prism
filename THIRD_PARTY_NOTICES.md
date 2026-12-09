@@ -2,13 +2,13 @@
 
 | Component | Original author | Source | Original license |
 | --- | --- | --- | --- |
-| Obsidian Prism v1.0.9-beta.6 | RMvdesi and upstream contributors | https://github.com/RMvdesi/obsidian-prism | GPL-3.0-only, full text in `prism-patch/LICENSE` |
+| Obsidian Prism v1.0.9 | RMvdesi and upstream contributors | https://github.com/RMvdesi/obsidian-prism | GPL-3.0-only, full text in `prism-patch/LICENSE` |
 | h5-wallpapers / argon-gemini | ricedebucat-glitch and upstream contributors | https://github.com/ricedebucat-glitch/h5-wallpapers | CC BY-NC 4.0, full text in `argon-studio/LICENSE` |
 
 Prism modifications: independent light/dark video wallpaper rendering and theme
 switching, white frosted composer surfaces, thicker dual rim light, linked accent
 colors and caret, cleaner wallpaper composition and removal of the top fade.
-The overlay contains 27 source files; the unified diff covers the 24 files with
+The overlay contains 28 files; the unified diff covers all 28 files with
 supplied baselines. The other three files have no supplied original baseline.
 Modified distribution: antigravity-argon-prism contributors, 2026.
 

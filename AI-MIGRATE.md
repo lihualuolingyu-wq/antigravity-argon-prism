@@ -1,6 +1,6 @@
 # 新版融合 / Migration to a newer Prism
 
-同版轨道：`1.0.9-beta.6` 且核心文件匹配基线或本套件哈希时，用 `npm run apply`。
+同版轨道：`1.0.9` 且核心文件匹配基线或本套件哈希时，用 `npm run apply`。
 新版轨道：版本不符默认退出码 2；先融合再测试。`--force` 仅跳过保护，不会自动适配新版。
 
 ## 复制给 Antigravity / Codex
@@ -12,7 +12,7 @@
 记录原本不存在的文件。不要覆盖整个旧版 overlay 或 package.json。
 按双主题视频壁纸、浅色强调色联动、可选毛玻璃及顶部淡出三组逐项移植；
 保留新版 API、修复、安全检查、用户语言、快捷键、密钥和自选媒体路径。
-24 个文件有原版哈希与 diff；3 个辅助文件没有原版，必须单独审查。
+全部 28 个文件均具备原版基线哈希与统一 diff。
 先在隔离副本修改，说明每个冲突的解决方式，再运行测试与实机验收。
 验证壁纸开关、深浅切换、取色开关与五种强调色、输入框/光标/流光同步、
 工坊 CSS 同步、视频透明度及还原。不要自动发布或升级其他插件。
@@ -32,7 +32,7 @@
 
 ## English
 
-The exact-version track accepts only `1.0.9-beta.6` with baseline or suite hashes.
+The exact-version track accepts only `1.0.9` with baseline or suite hashes.
 Other versions exit with code 2. `--force` bypasses checks; it does not migrate code.
 
 Copy this complete prompt:
@@ -46,7 +46,7 @@ Do not copy the old overlay wholesale or replace the plugin package.json.
 Port features separately: dual-theme video wallpaper, linked light-theme accents,
 and optional frosted surfaces/top fade. Preserve new APIs, fixes and safeguards.
 Keep user language, shortcuts, credentials and media selections intact.
-There are 24 baseline-backed diff files and 3 auxiliary files without baselines;
+All 28 files have exact baseline hashes and unified diff hunks;
 review those three individually. Work in an isolated copy and explain conflicts.
 Test wallpaper on/off, light/dark switching, sampling on/off and all five accent
 choices; verify composer, caret and rim synchronization, studio CSS sync,

@@ -4,6 +4,8 @@
 
 ## 已完成
 
+- 2026-12-10：升级基准至 **Obsidian Prism `v1.0.9` 正式版**（`f7568ce`），完整保留官方 Antigravity `2.39.0` 兼容修复（周配额、分叉横幅、侧边栏置顶区等），新增 `src/channels/builders-ch18-ch19.cjs` 压缩与 `dock-shell.js` 空安全兜底，28 个文件全部补齐官方 `v1.0.9` 原版基线 SHA-256 与统一 diff；用户已在 Antigravity `2.39.0` 实机验收满意。
+- Upgraded target baseline to **Obsidian Prism `v1.0.9` stable** (`f7568ce`) with full Antigravity `2.39.0` compatibility across all 28 files (all baseline-backed in `manifest.json` & `changes.patch`). User-verified live in Antigravity `2.39.0`.
 - 2026-12-09：同步浅色壁纸顶部非图标操作按钮（如「重启以更新 →」）的柔和浅蓝毛玻璃胶囊与 `#1D4ED8` 文字，解决白底白字隐身；深色模式与其他顶部图标零改动。用户已在 Antigravity 实机验收通过，本次同步仅做代码脱敏与自动校验。
 - Light wallpaper non-icon topbar actions use soft blue frosted pills and `#1D4ED8` text; dark mode and other topbar icons are unchanged. User-approved in Antigravity; this sync covers sanitized CSS, manifest, diff and automated verification.
 - CSS 校验通过：脱敏后的 overlay 与 preset 均为 9671 字节、纯 LF，SHA-256（`707945a95d9c7660499e2264f28beba620800c3d15bd987f46db3d0748fdb27f`）与 manifest 一致；`custom.css` diff 应用于基线（`core.autocrlf=false`）后逐字节还原新版；其余 23 个 diff 段与上一提交逐字节一致。

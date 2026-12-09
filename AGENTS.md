@@ -4,7 +4,7 @@
 - Node.js 22+, ESM, zero npm dependencies.
 - `npm test` validates sanitization, installer round trips and local studio behavior.
 - `npm run check -- --json` is read-only.
-- Prism target is `1.0.9-beta.6`; version mismatch exits 2.
+- Prism target is `1.0.9`; version mismatch exits 2.
 - Manifest hashes describe exact bytes, including line endings.
 - Preserve both upstream LICENSE files byte for byte.
 - `prism-patch/` is GPL-3.0-only; studio is CC BY-NC 4.0.

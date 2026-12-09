@@ -32,6 +32,10 @@
 6. **上下文守护卡片深夜模式白角修复（可选）**
    - `extras/context-guard-dark-fix/patch.mjs`（纯原创 MIT 精准补丁，不分发原插件源码）：在 `<agent-embed>` 警告卡片 HTML 中原位补充 `<meta name="color-scheme" content="dark light" />`、自适应 `color-scheme` 样式与实时同步脚本，并去掉 `.wrap` 上下 `2px` 缝隙，解决深色模式下 Chromium 因 `iframe` `color-scheme` 不匹配强制铺白底导致的四角露白瑕疵。
 
+7. **2026-12-09：浅色壁纸顶部操作按钮可读性**
+   - 非图标操作按钮（如「重启以更新 →」）改为柔和浅蓝毛玻璃胶囊，文字为 `#1D4ED8`，解决白底白字隐身问题；深色模式与其他顶部图标零改动。用户已在 Antigravity 实机验收通过；本次未重复宿主视觉验收。
+   - Light wallpaper non-icon topbar actions (e.g. “Restart to Update →”) use soft blue frosted pills with `#1D4ED8` text, fixing white-on-white invisibility. Dark mode and other topbar icons are unchanged. User-approved in Antigravity; host visuals were not rechecked in this sync.
+
 ---
 
 

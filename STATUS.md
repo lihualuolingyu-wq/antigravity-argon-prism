@@ -4,12 +4,15 @@
 
 ## 已完成
 
+- 2026-12-09：同步浅色壁纸顶部非图标操作按钮（如「重启以更新 →」）的柔和浅蓝毛玻璃胶囊与 `#1D4ED8` 文字，解决白底白字隐身；深色模式与其他顶部图标零改动。用户已在 Antigravity 实机验收通过，本次同步仅做代码脱敏与自动校验。
+- Light wallpaper non-icon topbar actions use soft blue frosted pills and `#1D4ED8` text; dark mode and other topbar icons are unchanged. User-approved in Antigravity; this sync covers sanitized CSS, manifest, diff and automated verification.
+- CSS 校验通过：脱敏后的 overlay 与 preset 均为 9671 字节、纯 LF，SHA-256（`707945a95d9c7660499e2264f28beba620800c3d15bd987f46db3d0748fdb27f`）与 manifest 一致；`custom.css` diff 应用于基线（`core.autocrlf=false`）后逐字节还原新版；其余 23 个 diff 段与上一提交逐字节一致。
 - 2026-12-09：浅色实机图 `docs/assets/light-preview.png`（2560×1392）已落盘，与 `argon-studio.png` 按顺序展示；中英文说明同步，仅展示这两张图。
 - 首页视频壁纸模式鼠标唤醒底光已按用户实测版本同步 overlay、完美备份、manifest 与 diff；静置 1.2 秒自动休眠。
 - 字节校验：两份 JS 与暂存源精确一致，manifest 哈希一致；原版 + 新 patch 按既有 CRLF 格式还原后等于新版；其他 23 个 diff 段字节不变；暂存文件已清理。
 
-- 2026-12-09 收尾同步后重新验证：`npm.cmd test`，15 项通过，0 失败，0 跳过。
-- Verification: 15 tests passed; includes four fixes, idempotency, byte-exact restore, CLI backups and invalid-anchor refusal.
+- 2026-12-09 本次同步最新测试：`npm.cmd test`，15 项通过，0 失败，0 跳过。
+- Latest verification: 15 passed, 0 failed, 0 skipped; sanitization, manifest/hash checks, installer round trips and local studio tests all passed.
 
 - 27 文件 overlay 脱敏，24 个原版基线 SHA-256，公开视觉规格及差异补丁。
 - 安装/检查/还原 CLI，版本保护、冲突保护、独立备份和配置深合并。

@@ -4,6 +4,8 @@
 
 ## 已完成
 
+- 2026-12-13：同步 Antigravity `2.40.0` 输入框底栏模型选择按钮（`model-selector-trigger`）与权限模式按钮（`permissions-selector-trigger`）文字上下裁剪修复（移除 `:has()` 保持 300Hz 安全，通过 `line-height: 1.4`、`text-box-trim: none` 与 `overflow-x: clip; overflow-y: visible` 修复中文与英文升降部被切）；脱敏后的 overlay 与 preset 均为 `10676` 字节、纯 LF，SHA-256（`72bfefbc458730efe620a10153bf5664b74a2290ecebdade1ccd8512df59daa4`）与 `manifest.json` 一致，`custom.css` diff 还原逐字节一致，其余 27 段 diff 零改动，同步更新完美备份目录。
+- 2026-12-13: Synced Antigravity `2.40.0` composer footer label vertical-clipping fix (`model-selector-trigger` & `permissions-selector-trigger`, 300Hz-safe without `:has()`) across sanitized `custom.css` overlay/preset (`10676` B, pure LF), `manifest.json`, `changes.patch` (byte-verified round trip, other 27 diffs unchanged), and perfect backup.
 - 2026-12-10：升级基准至 **Obsidian Prism `v1.0.9` 正式版**（`f7568ce`），完整保留官方 Antigravity `2.39.0` 兼容修复（周配额、分叉横幅、侧边栏置顶区等），新增 `src/channels/builders-ch18-ch19.cjs` 压缩与 `dock-shell.js` 空安全兜底，28 个文件全部补齐官方 `v1.0.9` 原版基线 SHA-256 与统一 diff；用户已在 Antigravity `2.39.0` 实机验收满意。
 - Upgraded target baseline to **Obsidian Prism `v1.0.9` stable** (`f7568ce`) with full Antigravity `2.39.0` compatibility across all 28 files (all baseline-backed in `manifest.json` & `changes.patch`). User-verified live in Antigravity `2.39.0`.
 - 2026-12-09：同步浅色壁纸顶部非图标操作按钮（如「重启以更新 →」）的柔和浅蓝毛玻璃胶囊与 `#1D4ED8` 文字，解决白底白字隐身；深色模式与其他顶部图标零改动。用户已在 Antigravity 实机验收通过，本次同步仅做代码脱敏与自动校验。

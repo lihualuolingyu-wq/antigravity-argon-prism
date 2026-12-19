@@ -1,6 +1,6 @@
 # Argon Prism 视觉规格
 
-目标：obsidian-prism v1.0.9 正式版（适配 Antigravity 2.39.0）。这是验收目标；最终宿主画面需实机复核。
+目标：obsidian-prism v1.1.0-beta.6（上游 commit `716cf90`，适配 Antigravity `2.42.0`）。这是验收目标；最终宿主画面需实机复核。
 
 ## 核心定制效果（目标规格）
 
@@ -32,9 +32,14 @@
 6. **上下文守护卡片深夜模式白角修复（可选）**
    - `extras/context-guard-dark-fix/patch.mjs`（纯原创 MIT 精准补丁，不分发原插件源码）：在 `<agent-embed>` 警告卡片 HTML 中原位补充 `<meta name="color-scheme" content="dark light" />`、自适应 `color-scheme` 样式与实时同步脚本，并去掉 `.wrap` 上下 `2px` 缝隙，解决深色模式下 Chromium 因 `iframe` `color-scheme` 不匹配强制铺白底导致的四角露白瑕疵。
 
-8. **2026-12-10：升级基准至 Obsidian Prism `v1.0.9` 正式版 + Antigravity `2.39.0` 兼容**
-   - 全部 28 个文件完成向 `v1.0.9` 正式版（`f7568ce`）的语义移植：完整保留官方 `2.39.0` 适配修复（周配额、`Forked from` 分叉横幅、置顶侧边栏防黑条、`.surface-opaque` 排除、主页卡/最大化面板 Mica 修正等），新增 `src/channels/builders-ch18-ch19.cjs` 注入压缩以满足 Law 4+ 预算，并修复 `dock-shell.js` 的 `B.resolveTheme` 空安全兜底；全部 28 文件均补齐官方原版基线哈希与统一 diff。用户已在 Antigravity `2.39.0` 实机验收通过。
-   - Ported all 28 files to Obsidian Prism `v1.0.9` stable (`f7568ce`) with full Antigravity `2.39.0` compatibility, added `src/channels/builders-ch18-ch19.cjs` minification to stay within the Ch19 budget, fixed `B.resolveTheme` null-safety in `dock-shell.js`, and generated exact baseline hashes & unified diffs for all 28 files. User-verified live in Antigravity `2.39.0`.
+8. **2026-12-19：升级基准至 Obsidian Prism `v1.1.0-beta.6`（适配 Antigravity `2.42.0`）**
+   - `v1.1.0-beta.6`（`716cf90`）已原生具备双主题壁纸与浅色透明基础；本补丁精简为 **5 个核心定制文件**（`custom.css` + 首页底光 4 文件），全部补齐基线哈希与统一 diff，用户已在 Antigravity `2.42.0` 实机验收通过。
+   - `custom.css` 在既有内容（浅色无蒙层、去顶部模糊淡出带、顶部浅蓝胶囊按钮、`2.40.0+` 底栏按钮文字防裁剪）基础上，将浅色壁纸输入框毛玻璃 `[data-ag-wp-live]` 提权至 8 次以压过 Mica `backdrop-filter: none !important`，并补充浅色壁纸模型下拉与推理等级滑块文字对比度覆盖。
+   - 其余 4 个 JS 文件（`home-ripple-host.js`、`vendor/wallpaper/optics-css.js`、`vendor/wallpaper/optics-css-stages.js`、`vendor/wallpaper/wallpaper-client.js`）定向合入「视频壁纸下保留首页底部光效」补丁（对齐老会话取色调色盘、鼠标唤醒/1.2s 休眠及开关/欣赏/偷看模式联动隐藏）。
+   - Upgraded target baseline to Obsidian Prism `v1.1.0-beta.6` (`716cf90`, verified on Antigravity `2.42.0`), streamlined to 5 surgical files (`custom.css` with 8× live specificity & light contrast fixes + 4-file home bottom aura patch), with exact baseline SHA-256 hashes & unified diffs.
+
+9. **历史记录（2026-12-10，`v1.0.9` 28 文件版）**
+   - 旧版 `v1.0.9` 正式版（`f7568ce`）28 文件移植保存在 Git 历史（commit `05bef07`）中。
 
 7. **2026-12-09：浅色壁纸顶部操作按钮可读性**
    - 非图标操作按钮（如「重启以更新 →」）改为柔和浅蓝毛玻璃胶囊，文字为 `#1D4ED8`，解决白底白字隐身问题；深色模式与其他顶部图标零改动。用户已在 Antigravity 实机验收通过；本次未重复宿主视觉验收。
@@ -47,33 +52,10 @@
 
 | 文件 | 职责 | 基线 |
 | --- | --- | --- |
-| `custom.css` | 套件构图、CSS 参数、通透度与顶部淡出 | 有 |
-| `home-ripple-host.js` | 宿主界面动效与运行时联动 | 有 |
-| `prism-rim-canvas.js` | 输入框双层流光与强调色 | 有 |
-| `src/channels/builders-ch18-ch19.cjs` | `customAssets` 通道注入压缩（满足 48KB 预算） | 有 |
-| `src/channels/builders-wallpaper.cjs` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `src/daemon/module-lifecycle-service.mjs` | 模块启停与状态同步 | 有 |
-| `src/daemon/wallpaper-studio-server.mjs` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `src/daemon/wallpaper-theme-rpc.mjs` | 主题切换状态与 RPC 同步 | 有 |
-| `src/runtime/theme-toggle.js` | 主题切换状态与 RPC 同步 | 有 |
-| `src/runtime/titlebar-overlay.js` | 顶部主题入口与布局 | 有 |
-| `stream-choreography.js` | 宿主界面动效与运行时联动 | 有 |
-| `ui-runtime.js` | 宿主界面动效与运行时联动 | 有 |
-| `vendor/prism-dock/dock-bridges.js` | 控制坞显示、设置入口与事件桥接 | 有 |
-| `vendor/prism-dock/dock-host-trigger.js` | 控制坞显示、设置入口与事件桥接 | 有 |
-| `vendor/prism-dock/dock-shell.js` | 控制坞显示、设置入口与事件桥接 | 有 |
-| `vendor/prism-dock/dock-tab-appearance.js` | 控制坞显示、设置入口与事件桥接 | 有 |
-| `vendor/prism-dock/dock-tab-wallpaper.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `vendor/pulse-dashboard/capsule-skin.js` | 仪表盘胶囊外观 | 有 |
-| `vendor/wallpaper/living-stage.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `vendor/wallpaper/mica-sampler.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `vendor/wallpaper/optics-css-secondary.js` | 主题光学变量、表面与分层样式 | 有 |
-| `vendor/wallpaper/optics-css-stages.js` | 主题光学变量、表面与分层样式 | 有 |
-| `vendor/wallpaper/optics-css-surfaces.js` | 主题光学变量、表面与分层样式 | 有 |
-| `vendor/wallpaper/optics-css.js` | 主题光学变量、表面与分层样式 | 有 |
-| `vendor/wallpaper/optics-vars-applier.js` | 主题光学变量、表面与分层样式 | 有 |
-| `vendor/wallpaper/runtime-dom.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `vendor/wallpaper/wallpaper-client.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
-| `vendor/wallpaper/wallpaper-runtime.js` | 壁纸状态、媒体与渲染生命周期 | 有 |
+| `custom.css` | 构图、浅色毛玻璃（×8 提权）、顶部去淡出、浅蓝胶囊、底栏文字防裁剪与模型下拉对比度 | 有 |
+| `home-ripple-host.js` | 视频壁纸下放行首页底光、壁纸取色调色盘、鼠标唤醒与 1.2s 休眠 | 有 |
+| `vendor/wallpaper/optics-css.js` | 壁纸 L1 仅屏蔽对话页涟漪宿主与涟漪画布 | 有 |
+| `vendor/wallpaper/optics-css-stages.js` | 首页底光接入开关/欣赏/偷看模式联动隐藏，移除 `.ag-cs-brand-glow` 无条件隐藏 | 有 |
+| `vendor/wallpaper/wallpaper-client.js` | 壁纸 L0 仅屏蔽对话页涟漪宿主与涟漪画布 | 有 |
 
 `manifest.json` 记录原始字节 SHA-256；换行转换也会产生冲突。不要把本套件的 package.json 覆盖到插件。

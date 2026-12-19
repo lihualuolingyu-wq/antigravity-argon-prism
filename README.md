@@ -2,13 +2,13 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-green)
-![Prism](https://img.shields.io/badge/Prism-1.0.9--beta.6-purple)
+![Prism](https://img.shields.io/badge/Prism-1.1.0--beta.6-purple)
 ![Licenses](https://img.shields.io/badge/license-GPL--3.0%20%2F%20CC--BY--NC--4.0%20%2F%20MIT-orange)
 
 **简体中文** · [English](README.en.md)
 
 为 Antigravity 的 Obsidian Prism 提供双主题视频壁纸、通透毛玻璃与 Argon 本地壁纸工坊。
-安装工具零 npm 依赖，支持 Windows、macOS 和 Linux；补丁固定面向 `1.0.9` 正式版。
+安装工具零 npm 依赖，支持 Windows、macOS 和 Linux；补丁固定面向 `1.1.0-beta.6`（`716cf90`，适配 Antigravity `2.42.0`）。
 包含非商业授权的艺术素材，整仓不能视作 MIT 或无限制商用的软件包。
 
 ## 实机预览
@@ -36,11 +36,11 @@
 | 首页环境光效 | 开启视频壁纸时整块隐藏 | 保留首页环境底光并联动壁纸取色，仅屏蔽冲突波纹层 |
 | Context Guard | 部分深色 iframe 出现白角 | 纯原创 MIT 精准补丁，按需注入 color-scheme 同步修复 |
 
-详细规格与 28 个文件职责见 [SPEC](prism-patch/SPEC.md)。这是定制目标，最终效果需宿主实机复核。
+详细规格与 5 个核心定制文件职责见 [SPEC](prism-patch/SPEC.md)。这是定制目标，最终效果需宿主实机复核。
 
 ## 3 步快速上手
 
-1. 安装 Node.js 22+ 与 [Obsidian Prism v1.0.9](https://github.com/RMvdesi/obsidian-prism)。下载并解压本仓库，在仓库目录运行 `npm run check`。
+1. 安装 Node.js 22+ 与 [Obsidian Prism v1.1.0-beta.6](https://github.com/RMvdesi/obsidian-prism)。下载并解压本仓库，在仓库目录运行 `npm run check`。
 2. 关闭 Antigravity，运行 `npm run apply -- --dry-run` 查看清单，再运行 `npm run apply` 确认安装。Windows 可双击 `一键安装外观.cmd`。
 3. 重启 Antigravity；运行 `npm run studio` 或双击 `启动Argon壁纸工坊.cmd`，打开控制台地址，渲染壁纸后在 Prism 壁纸面板选文件。
 
@@ -87,7 +87,7 @@ npm run bake -- --format webm --resolution 1440p --fps 60
 ## 目录
 
 ```text
-prism-patch/   GPL overlay、28 文件 diff、SHA-256 manifest、视觉规格
+prism-patch/   GPL overlay、5 文件 diff、SHA-256 manifest、视觉规格
 presets/       精简外观配置、脱敏壁纸参数、同源 CSS
 scripts/       环境检查、安装、备份与还原
 argon-studio/  工坊服务、Canvas 引擎、视频烘焙、outputs/

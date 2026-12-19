@@ -2,14 +2,14 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Node](https://img.shields.io/badge/node-%3E%3D22-green)
-![Prism](https://img.shields.io/badge/Prism-1.0.9--beta.6-purple)
+![Prism](https://img.shields.io/badge/Prism-1.1.0--beta.6-purple)
 ![Licenses](https://img.shields.io/badge/license-GPL--3.0%20%2F%20CC--BY--NC--4.0%20%2F%20MIT-orange)
 
 [简体中文](README.md) · **English**
 
 Dual-theme video wallpaper, clear frosted surfaces and a local Argon wallpaper
 studio for Antigravity's Obsidian Prism. Zero npm dependencies; installer code
-supports Windows, macOS and Linux. The patch targets `1.0.9` (stable) exactly.
+supports Windows, macOS and Linux. The patch targets `1.1.0-beta.6` (`716cf90`, verified on Antigravity `2.42.0`) exactly.
 This distribution contains noncommercial artwork and is not an MIT-only package.
 
 ## Previews
@@ -37,12 +37,12 @@ See [image guidelines](docs/assets/README.md) for framing and resolution tips.
 | Home ambient glow | Hidden while video wallpaper is on | Keeps home-screen bottom glow synced with wallpaper palette |
 | Context Guard | White iframe corners in some dark views | Optional original MIT surgical color-scheme patcher |
 
-[SPEC](prism-patch/SPEC.md) describes the five visual targets and all 28 files.
+[SPEC](prism-patch/SPEC.md) describes the visual targets and all 5 patch files.
 Host visual verification remains necessary.
 
 ## Get started in 3 steps
 
-1. Install Node.js 22+ and [Obsidian Prism v1.0.9](https://github.com/RMvdesi/obsidian-prism). Download/extract this repository and run `npm run check` from its directory.
+1. Install Node.js 22+ and [Obsidian Prism v1.1.0-beta.6](https://github.com/RMvdesi/obsidian-prism). Download/extract this repository and run `npm run check` from its directory.
 2. Close Antigravity. Run `npm run apply -- --dry-run` to review targets, then `npm run apply` to confirm. Windows users can double-click `一键安装外观.cmd`.
 3. Restart Antigravity. Run `npm run studio` or `启动Argon壁纸工坊.cmd`, open the printed URL, render a wallpaper and select the file in Prism's wallpaper panel.
 
@@ -99,7 +99,7 @@ config override. `ARGON_CHROME` selects a browser executable and
 ## Repository layout
 
 ```text
-prism-patch/   GPL overlay, 28-file diff, SHA-256 manifest, visual specification
+prism-patch/   GPL overlay, 5-file diff, SHA-256 manifest, visual specification
 presets/       Minimal appearance config, sanitized wallpaper tuning, copied CSS
 scripts/       Environment checks, installer, backup and restore
 argon-studio/  Studio server, Canvas engine, video baking and outputs/

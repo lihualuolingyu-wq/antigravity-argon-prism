@@ -1,147 +1,32 @@
 {
   "schemaVersion": 1,
   "targetPlugin": "obsidian-prism",
-  "targetVersion": "1.0.9",
+  "targetVersion": "1.1.0-beta.6",
   "files": [
     {
       "path": "custom.css",
-      "overlaySha256": "72bfefbc458730efe620a10153bf5664b74a2290ecebdade1ccd8512df59daa4",
+      "overlaySha256": "140ebacc7b5ffafce59a5882a248e9641ff36c3f80eada9c4c08156e28271add",
       "baselineSha256": "689dde4128bd114817d0aa232e78b0df177b076d8b85ea0495867a086e3033cc"
     },
     {
       "path": "home-ripple-host.js",
-      "overlaySha256": "2a3664b34e3c1e95ca96bf15b39b555e5b4947220891a2ff5c9d6b2f711a065c",
-      "baselineSha256": "b897538ff990ea486b97e4b06ce9b0abcd4fa421dc5958d3c9c7d694e79e8277"
-    },
-    {
-      "path": "prism-rim-canvas.js",
-      "overlaySha256": "289027a5bfecfd21c0a3c7e5c7f12be7ca176ac6502540d5214afcd38afac20d",
-      "baselineSha256": "5ec09eb16ced6edc84b287cff63b943771b6917758100fe094fa8be25219f0e7"
-    },
-    {
-      "path": "src/channels/builders-ch18-ch19.cjs",
-      "overlaySha256": "515cb671c41584ff7680b8a636ee411191531a43f3e19a75a00c5bebc7f3d7dc",
-      "baselineSha256": "c2d634eb595057db19839aef75448328912963b4f85fe445bf9b74484a06d211"
-    },
-    {
-      "path": "src/channels/builders-wallpaper.cjs",
-      "overlaySha256": "362cca7ecfa7496bb1ba99170d1970231eaec50eb894b45494a6f51b76eec264",
-      "baselineSha256": "40fff888136e071ae887ce0a6a3a4de226687743210741e602862a48f0260999"
-    },
-    {
-      "path": "src/daemon/module-lifecycle-service.mjs",
-      "overlaySha256": "602f481b7aa02a63c3750284722063c779a3d226db1d7b7be6d85025d5dab309",
-      "baselineSha256": "a8d0793204cf4fc8ca81ffb15cf40157c0a5f8f91392a0a0430dbf7dc2c44452"
-    },
-    {
-      "path": "src/daemon/wallpaper-studio-server.mjs",
-      "overlaySha256": "66cf41c81f579d8a61f41b6d399b9169a1636e6109adf268614c559743573d19",
-      "baselineSha256": "20875db8b88520fbe8048070f7bcebe42d88e20fd87d61a5fec0f931fad06cf9"
-    },
-    {
-      "path": "src/daemon/wallpaper-theme-rpc.mjs",
-      "overlaySha256": "2ad6bcd1f1cc9bee9a2c4714c17958bf2c8f3a9a143e6895986855ddaa276472",
-      "baselineSha256": "0846a3b44d8008ebb644d545daf4a20280bc70ecd87e8997d8764df3392901d7"
-    },
-    {
-      "path": "src/runtime/theme-toggle.js",
-      "overlaySha256": "73c0920eabb2ef1169fa8b5438cf0a0e084311495443f9938c730c1cfbf7a29f",
-      "baselineSha256": "f00f5ba3eea17a12a3a9612701e27566d61ba2bbced1aa78f60ab1606837a97f"
-    },
-    {
-      "path": "src/runtime/titlebar-overlay.js",
-      "overlaySha256": "3d806201a432b7f1950153be9cd6dea5ce3fc7b59f06013e93c2b552ff70a65b",
-      "baselineSha256": "64a2b537eec3717612c353bd93605412217926c70814f3968f8246574cb2e528"
-    },
-    {
-      "path": "stream-choreography.js",
-      "overlaySha256": "8697fdc17dc096e2f71d924cefc8c801848faa3515e2e6287a130cc54c8e1f26",
-      "baselineSha256": "cf887a221d1bb1aa9186922c611c34750a47eccd2a4a585b6472585e0e571341"
-    },
-    {
-      "path": "ui-runtime.js",
-      "overlaySha256": "63a8b929851e987312450899c9fbceae91010f179f0cc6dbcb7fa29f6f10b7ad",
-      "baselineSha256": "b037d57e89285a79ff64c83a5a304529d1cfeab0281c7087c8654a3abe4ee401"
-    },
-    {
-      "path": "vendor/prism-dock/dock-bridges.js",
-      "overlaySha256": "d0e3e5fa4c4fa4a078b5d128cd225acf47e88448f52db917a0ef9dea89da7f7f",
-      "baselineSha256": "ced47095f361aff2b9aa3e360ea86be635faf8ba0033ae395ee65a826e84613e"
-    },
-    {
-      "path": "vendor/prism-dock/dock-host-trigger.js",
-      "overlaySha256": "c57a42b8a412efb5674e22ffdc9c67fe007f39844c14ba2a2405cd958c766d32",
-      "baselineSha256": "9a9a683d9363ea23b87dff7705153bf617805f1a26d96bb2dcf22cf09d80acba"
-    },
-    {
-      "path": "vendor/prism-dock/dock-shell.js",
-      "overlaySha256": "d887ebacc9f3766f7f98603664d9da6b3de27762e94c9c7590b02194785f72e4",
-      "baselineSha256": "de9abc8f8ed7cb20395a33609c083da0ff53d35c07477ba3cd21bd6cd4ebc6c1"
-    },
-    {
-      "path": "vendor/prism-dock/dock-tab-appearance.js",
-      "overlaySha256": "d8da79d88257b2a967fe1b46447c7743d5849758969b5f687f6151e596ebd2b4",
-      "baselineSha256": "fd4da26ce7d59c54640e6cf405cb5e3fe5d44e93d842768011c6fac7707569fd"
-    },
-    {
-      "path": "vendor/prism-dock/dock-tab-wallpaper.js",
-      "overlaySha256": "e0be421f88f34f95b42db7c2087cab0c567056dc1a94eeb5680eb9d168c4ae73",
-      "baselineSha256": "9786c108671c13cf810f982834c07e2a5b3563394981ce589e130c35ac096bc4"
-    },
-    {
-      "path": "vendor/pulse-dashboard/capsule-skin.js",
-      "overlaySha256": "7d6c7c8c1039174a4727ba5d57cf7550bbdb98aafa01160c78184e9af32eb00b",
-      "baselineSha256": "9256f0e35140d7216b4425ef309cb0dcdade831171f0212a14e6689709443142"
-    },
-    {
-      "path": "vendor/wallpaper/living-stage.js",
-      "overlaySha256": "00b284a46bedf3e7169dfdee752e54c2679ffd367409a1867cd29076b9d42922",
-      "baselineSha256": "fa4235b0dc68208e4b47f1571ac23a4a4e04b61438f03d05218c936f8455582d"
-    },
-    {
-      "path": "vendor/wallpaper/mica-sampler.js",
-      "overlaySha256": "5c13fe697f96ef5931ab028ebe84b6b3cdf8e97587f972a848f9e9631bd429b1",
-      "baselineSha256": "ec966868c6bee07a3a5f2eb97ff3e82e2479133636b19acbd692f75a68fd1e31"
-    },
-    {
-      "path": "vendor/wallpaper/optics-css-secondary.js",
-      "overlaySha256": "67c1eafad89b8ad2406b7804da107e91ce21620871bc58e9fe7f0204bb9df299",
-      "baselineSha256": "6747e6aa983c0dfaeec7e44177c66dc7f2331da857cd2c48713f3db742ad80b3"
-    },
-    {
-      "path": "vendor/wallpaper/optics-css-stages.js",
-      "overlaySha256": "6ebfc89a376ed53596df9ac72692ddac12949cd187194fe0c2d01c22fd965e80",
-      "baselineSha256": "358104cad18f4504d0989d4bad5e9e55d8ac90d29d86ae3ce51bdcf7deab96f2"
-    },
-    {
-      "path": "vendor/wallpaper/optics-css-surfaces.js",
-      "overlaySha256": "94d98b55ae2a7f9fcfebdbd9fd2a45e1fb183a5b34df240210c27cdab409e821",
-      "baselineSha256": "522fa13818b075810a7087ed9bbbd7c796b8d0419c797adbc7ed8910f28eb4a7"
+      "overlaySha256": "0aff5930a57a453aa0eac9d701f6c61d1e17c0a0117509b7e2e459906d704e5c",
+      "baselineSha256": "696bc9887132bdccd85197f049b2bd288f1b3688d321741567914513d4976a2b"
     },
     {
       "path": "vendor/wallpaper/optics-css.js",
-      "overlaySha256": "37b366e2b42e3ce18ff004a170401ec5041f5b17e7706a905c191cf80e90a638",
-      "baselineSha256": "ac7bb86f08a27c99a15f277feee87e155bf017594a3492e297f9e28a8491f377"
+      "overlaySha256": "1debc955d0c0415106f37b1626e0c98ce63dac85c7ce958065c15983b2766bb1",
+      "baselineSha256": "3217e2d63d33846b2da1e61d48294eadb1cecf19e5dc5c8e1e5d0c47b03d6a77"
     },
     {
-      "path": "vendor/wallpaper/optics-vars-applier.js",
-      "overlaySha256": "527317c1017e465d787eaf9c530e344edc832a265d7d1592378f3cdb31a38cba",
-      "baselineSha256": "83f95c5607631e0ac295e01524abd2ca1af1f94d96c99ae87adf9213bf16bb69"
-    },
-    {
-      "path": "vendor/wallpaper/runtime-dom.js",
-      "overlaySha256": "b0b6e315bb690c4804355dac97cf8a4bd1b82518a486bf5c8ac92114dd90a23e",
-      "baselineSha256": "8444dc0cd7472617866a93a454bfa7bb055b6c4ec74c1a6a6326b286b0e5dfce"
+      "path": "vendor/wallpaper/optics-css-stages.js",
+      "overlaySha256": "e76f0ec4585f12a3ea4e0f4aca925b0fa3a717e7ca5128d8a77506800d28335f",
+      "baselineSha256": "b0a7f7b4699b6cea40ec9f47309f8f278e4ae6541d6a83b6da3efbfea656bbf2"
     },
     {
       "path": "vendor/wallpaper/wallpaper-client.js",
-      "overlaySha256": "2cf2aaa4f76460521a5bf373ab15baa735dfe3a7ce36726787701bb5c7f399a8",
-      "baselineSha256": "2490bb8308bdb812c756ac48e5855d3142fcdf02c3032c0ef29481506f3a57c9"
-    },
-    {
-      "path": "vendor/wallpaper/wallpaper-runtime.js",
-      "overlaySha256": "a1a7fd7d711002ecf4cdbae4ad4179b78412aee0c187067ec2d144b1d3339ea9",
-      "baselineSha256": "fee30858fd76c87e1789ae0a0fdaf4a40fb074de56c662c4eed96a4fd9fe99f6"
+      "overlaySha256": "3069235aa87c6874caa0c4ae57f43692053459cf6eb1e90efced505c096c39b7",
+      "baselineSha256": "81386d1f428a66968cc0b75b801885f62a2621f9f12b71c6cc80d3ffad4f94dc"
     }
   ]
 }

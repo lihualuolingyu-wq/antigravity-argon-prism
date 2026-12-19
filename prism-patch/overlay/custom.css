@@ -60,7 +60,7 @@ html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-prism-wp-sce
 }
 
 /* Light wallpaper composer frosted glass: single translucent white layer synced with Argon Studio --argon-composer-alpha */
-html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl) {
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl) {
   background-color: rgb(255 255 255 / var(--argon-composer-alpha, 0.52)) !important;
   background-image: none !important;
   backdrop-filter: blur(16px) saturate(140%) !important;
@@ -69,7 +69,7 @@ html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][dat
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px -10px rgba(30, 58, 138, 0.16), 0 2px 5px -2px rgba(15, 23, 42, 0.08) !important;
 }
 
-html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl):focus-within {
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl):focus-within {
   border-color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 52%, transparent) !important;
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 2px color-mix(in srgb, var(--ag-l-acc, #2563EB) 14%, transparent), 0 10px 30px -10px color-mix(in srgb, var(--ag-l-acc, #2563EB) 30%, transparent), 0 4px 18px -8px color-mix(in srgb, var(--ag-l-acc2, #7C3AED) 22%, transparent) !important;
 }
@@ -166,4 +166,24 @@ html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
   text-box-edge: auto !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
+}
+
+/* Light wallpaper model-selector & effort-slider label contrast fix (v1.1.0 optics-css-surfaces.js WP_1/WP_L2) */
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is(.agy-overlay[data-ag-cs-model-overlay="1"], [data-testid="model-selector-panel"]) :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]),
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-model-submenu="1"] :is([data-ces-orch-row="1"], [data-testid="orchestrator-picker-row"]) span.opacity-70 {
+  color: #475569 !important;
+  opacity: 0.96 !important;
+  text-shadow: none !important;
+}
+
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] [data-ces-model-selected="true"] :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]) {
+  color: var(--ag-l-acc, #2563EB) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is([data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"], .ces-ag-effort-row:not([data-ag-orch-p]) :is(.ces-ag-effort-value, [data-ces-part="value"])) {
+  color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 68%, #0f172a) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
 }

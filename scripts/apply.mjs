@@ -1,5 +1,5 @@
 import {patchContextGuard} from '../extras/context-guard-dark-fix/patch.mjs';
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {root,manifest,inspect,merge,config,jsonBytes,assertSafeTarget,restoreEntries,sha} from './lib/core.mjs';
@@ -11,7 +11,7 @@ async function main(){
  if(flags.has('--with-context-guard')&&flags.has('--no-context-guard'))throw Error('context-guard 参数互斥');
  const p=inspect();if(!p.installed)throw Error('请先安装 https://github.com/RMvdesi/obsidian-prism');
  if(!p.versionMatches&&!flags.has('--force')){console.error(`版本不匹配：${p.version}。拒绝写入。请阅读 AI-MIGRATE.md\n复制给 Antigravity：\n${prompt}`);process.exitCode=2;return;}
- const conflicts=p.files.filter(f=>f.baselineSha256!==null&&!['baseline','patched'].includes(f.state));
+ const conflicts=p.files.filter(f=>f.baselineSha256!==null&&!['baseline','patched'].includes(f.state)&&!(f.path==='custom.css'&&f.state==='missing'));
  if(conflicts.length&&!flags.has('--force'))throw Error('检测到本地改动或核心文件缺失，已中止：\n'+conflicts.map(f=>f.path).join('\n')+'\n请阅读 AI-MIGRATE.md；--force 会覆盖这些文件。');
  let guard=p.contextGuard&&flags.has('--with-context-guard');if(p.contextGuard&&!flags.has('--with-context-guard')&&!flags.has('--no-context-guard')&&!flags.has('--yes')&&!flags.has('--dry-run'))guard=await ask('是否应用可选 context-guard 白角修复？');
  const plan=new Map();for(const f of manifest.files){const source=path.join(root,'prism-patch/overlay',f.path);if(sha(source)!==f.overlaySha256)throw Error('套件哈希不符：'+f.path);plan.set(path.join(p.prismDir,f.path),fs.readFileSync(source));}

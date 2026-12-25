@@ -2,8 +2,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
 const presetURL=new URL('preset.json',import.meta.url),saved=fs.readFileSync(presetURL);
-const child=spawn(process.execPath,[new URL('server.mjs',import.meta.url).pathname.replace(/^\/(\w:)/,'$1')],{windowsHide:true,env:{...process.env,ARGON_STUDIO_LOCAL_ONLY:'1',ARGON_STUDIO_PORT:'0'},stdio:['ignore','pipe','pipe']});
+const child=spawn(process.execPath,[fileURLToPath(new URL('server.mjs',import.meta.url))],{windowsHide:true,env:{...process.env,ARGON_STUDIO_LOCAL_ONLY:'1',ARGON_STUDIO_PORT:'0'},stdio:['ignore','pipe','pipe']});
 let logs='';child.stderr.on('data',d=>logs+=d);
 const closed=once(child,'close');
 try{const base=await new Promise((r,j)=>{let s='';const timeout=setTimeout(()=>j(Error('服务启动超时 '+logs)),10000);child.on('error',j);child.stdout.on('data',d=>{s+=d;const m=s.match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timeout);r(m[0]);}});});

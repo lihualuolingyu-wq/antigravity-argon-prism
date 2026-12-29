@@ -1,6 +1,6 @@
 # Argon Prism 视觉规格
 
-目标：obsidian-prism v1.1.0-beta.6（上游 commit `716cf90`，适配 Antigravity `2.42.0`）。这是验收目标；最终宿主画面需实机复核。
+目标：obsidian-prism v1.1.7-beta.2（适配 Antigravity `2.43.1`）。这是验收目标；最终宿主画面需实机复核。
 
 ## 核心定制效果（目标规格）
 
@@ -32,13 +32,13 @@
 6. **上下文守护卡片深夜模式白角修复（可选）**
    - `extras/context-guard-dark-fix/patch.mjs`（纯原创 MIT 精准补丁，不分发原插件源码）：在 `<agent-embed>` 警告卡片 HTML 中原位补充 `<meta name="color-scheme" content="dark light" />`、自适应 `color-scheme` 样式与实时同步脚本，并去掉 `.wrap` 上下 `2px` 缝隙，解决深色模式下 Chromium 因 `iframe` `color-scheme` 不匹配强制铺白底导致的四角露白瑕疵。
 
-8. **2026-12-19：升级基准至 Obsidian Prism `v1.1.0-beta.6`（适配 Antigravity `2.42.0`）**
-   - `v1.1.0-beta.6`（`716cf90`）已原生具备双主题壁纸与浅色透明基础；本补丁精简为 **5 个核心定制文件**（`custom.css` + 首页底光 4 文件），全部补齐基线哈希与统一 diff，用户已在 Antigravity `2.42.0` 实机验收通过。
-   - `custom.css` 在既有内容（浅色无蒙层、去顶部模糊淡出带、顶部浅蓝胶囊按钮、`2.40.0+` 底栏按钮文字防裁剪）基础上，将浅色壁纸输入框毛玻璃 `[data-ag-wp-live]` 提权至 8 次以压过 Mica `backdrop-filter: none !important`，并补充浅色壁纸模型下拉与推理等级滑块文字对比度覆盖。
-   - 其余 4 个 JS 文件（`home-ripple-host.js`、`vendor/wallpaper/optics-css.js`、`vendor/wallpaper/optics-css-stages.js`、`vendor/wallpaper/wallpaper-client.js`）定向合入「视频壁纸下保留首页底部光效」补丁（对齐老会话取色调色盘、鼠标唤醒/1.2s 休眠及开关/欣赏/偷看模式联动隐藏）。
-   - Upgraded target baseline to Obsidian Prism `v1.1.0-beta.6` (`716cf90`, verified on Antigravity `2.42.0`), streamlined to 5 surgical files (`custom.css` with 8× live specificity & light contrast fixes + 4-file home bottom aura patch), with exact baseline SHA-256 hashes & unified diffs.
+8. **2026-12-29：升级基准至 Obsidian Prism `v1.1.7-beta.2`（适配 Antigravity `2.43.1`）**
+   - 将 5 个核心定制文件（`custom.css` + 首页底光 4 文件）定向融合升级至 Obsidian Prism `v1.1.7-beta.2`（保留上游新增的 `[data-plugin-theme-wallpaper]` 选择器与新版压缩重构），用户已在 Antigravity `2.43.1` 实机验收通过。
+   - `custom.css` 新增针对「设置 → 模型 → API 密钥」区块的修复规则：移除 `native-skin` 误施加在 `[data-testid="api-keys-section"]` 上的外层零边距白框，并移除该区块内 `<input>` 嵌套双框与多余内聚焦环。
+   - Upgraded target baseline to Obsidian Prism `v1.1.7-beta.2` (verified on Antigravity `2.43.1`), re-merging the 4-file home bottom aura patch on top of upstream changes and adding a `custom.css` fix for the Settings > Models > API Keys outer card wrapper & nested input double-box.
 
-9. **历史记录（2026-12-10，`v1.0.9` 28 文件版）**
+9. **历史记录（2026-12-19 `v1.1.0-beta.6` & 2026-12-10 `v1.0.9`）**
+   - `v1.1.0-beta.6`（`716cf90`，适配 Antigravity `2.42.0`）5 文件精简版保存在 Git 历史（commit `da78b75`）中。
    - 旧版 `v1.0.9` 正式版（`f7568ce`）28 文件移植保存在 Git 历史（commit `05bef07`）中。
 
 7. **2026-12-09：浅色壁纸顶部操作按钮可读性**
@@ -52,7 +52,7 @@
 
 | 文件 | 职责 | 基线 |
 | --- | --- | --- |
-| `custom.css` | 构图、浅色毛玻璃（×8 提权）、顶部去淡出、浅蓝胶囊、底栏文字防裁剪与模型下拉对比度 | 有 |
+| `custom.css` | 构图、浅色毛玻璃（×8 提权）、顶部去淡出、浅蓝胶囊、底栏文字防裁剪、模型下拉对比度与 API 密钥栏双框修复 | 有 |
 | `home-ripple-host.js` | 视频壁纸下放行首页底光、壁纸取色调色盘、鼠标唤醒与 1.2s 休眠 | 有 |
 | `vendor/wallpaper/optics-css.js` | 壁纸 L1 仅屏蔽对话页涟漪宿主与涟漪画布 | 有 |
 | `vendor/wallpaper/optics-css-stages.js` | 首页底光接入开关/欣赏/偷看模式联动隐藏，移除 `.ag-cs-brand-glow` 无条件隐藏 | 有 |

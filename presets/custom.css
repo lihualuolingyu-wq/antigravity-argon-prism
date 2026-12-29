@@ -187,3 +187,23 @@ html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][dat
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+/* Settings > Models > API Keys: strip unintended outer section card & inner input double-box (native-skin + style.css) */
+html[data-ag-cs-style][data-ag-cs-style] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"],
+html[data-ag-prism-native-skin="1"][data-ag-prism-native-skin="1"] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"] {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):is(:hover, :focus, :focus-visible, :focus-within) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}

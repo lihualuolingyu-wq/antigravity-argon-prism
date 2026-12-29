@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "targetPlugin": "obsidian-prism",
-  "targetVersion": "1.1.0-beta.6",
+  "targetVersion": "1.1.7-beta.2",
   "files": [
     {
       "path": "custom.css",
-      "overlaySha256": "140ebacc7b5ffafce59a5882a248e9641ff36c3f80eada9c4c08156e28271add",
+      "overlaySha256": "7d33a762e5a4ff21ce5392dfa6a209632d7b434f038f30c268e85cd12a770c11",
       "baselineSha256": "689dde4128bd114817d0aa232e78b0df177b076d8b85ea0495867a086e3033cc"
     },
     {
       "path": "home-ripple-host.js",
-      "overlaySha256": "0aff5930a57a453aa0eac9d701f6c61d1e17c0a0117509b7e2e459906d704e5c",
-      "baselineSha256": "696bc9887132bdccd85197f049b2bd288f1b3688d321741567914513d4976a2b"
+      "overlaySha256": "024e0dfd5d2c23f7d8a0a4885f107bdd3109b86dd7474c1593101d655fb3eb9b",
+      "baselineSha256": "990ec8167e547267865bbd3262062f426c9d03e77d4918667e47dfc0d0b50140"
     },
     {
       "path": "vendor/wallpaper/optics-css.js",
-      "overlaySha256": "1debc955d0c0415106f37b1626e0c98ce63dac85c7ce958065c15983b2766bb1",
-      "baselineSha256": "3217e2d63d33846b2da1e61d48294eadb1cecf19e5dc5c8e1e5d0c47b03d6a77"
+      "overlaySha256": "754338fc4b4ee55674d7a11117315045b46a7cb520f6b8f1dc7a32a84a7c37b8",
+      "baselineSha256": "ecd271d39016e865ec16ca45198c9119789554d0fd149f8308677fbfb81b20eb"
     },
     {
       "path": "vendor/wallpaper/optics-css-stages.js",
@@ -25,8 +25,8 @@
     },
     {
       "path": "vendor/wallpaper/wallpaper-client.js",
-      "overlaySha256": "3069235aa87c6874caa0c4ae57f43692053459cf6eb1e90efced505c096c39b7",
-      "baselineSha256": "81386d1f428a66968cc0b75b801885f62a2621f9f12b71c6cc80d3ffad4f94dc"
+      "overlaySha256": "f3f3e5aa6ae44b70b50388aca74c192b15f86e0df6591cd2a850aeb6cc4d9c8e",
+      "baselineSha256": "da23863a62983b9894ae0e63c8804b1861e22f1d8c7033b98f89a8db3ac2c5c6"
     }
   ]
 }

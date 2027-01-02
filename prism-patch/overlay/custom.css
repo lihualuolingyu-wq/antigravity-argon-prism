@@ -207,3 +207,83 @@ html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="set
   box-shadow: none !important;
   outline: 0 !important;
 }
+
+/* Wallpaper model-selector scroll fade: strip opaque native fade overlays & use alpha mask-image feathering */
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section) :is(div, span):is(.pointer-events-none, [aria-hidden="true"]):is(.bottom-0, .top-0, [class*="bottom-0"], [class*="top-0"], [class*="bg-gradient-to-"], [class*="bg-linear-to-"], [style*="linear-gradient"]):not([role="menuitem"]):not([role="separator"]),
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > div:is(.pointer-events-none, [aria-hidden="true"]):is(.bottom-0, .top-0, [class*="bottom-0"], [class*="top-0"], [class*="bg-gradient-to-"], [class*="bg-linear-to-"], [style*="linear-gradient"]):not(.ces-ag-section):not([role="separator"]) {
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section) :is(.overflow-y-auto, .overflow-auto, [class*="overflow-y-auto"], [data-radix-scroll-area-viewport]),
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section):is(.overflow-y-auto, .overflow-auto, [class*="overflow-y-auto"], [data-radix-scroll-area-viewport]) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), rgba(0, 0, 0, 0.06) 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), rgba(0, 0, 0, 0.06) 100%) !important;
+  padding-bottom: 16px !important;
+  scroll-padding-bottom: 18px !important;
+}
+
+/* Model selector instant open & zero-blur glass over video wallpaper (Plan 2) */
+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
+  .agy-overlay[data-ag-cs-model-overlay="1"],
+  .agy-overlay[data-ces-panel-shell="1"],
+  .agy-overlay[data-ces-panel-host="1"],
+  [data-ces-panel-shell="1"],
+  [data-ag-cs-model-submenu="1"],
+  [data-ag-cs-model-submenu="1"] .agy-overlay,
+  [data-testid="model-selector-panel"]
+) {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
+  .agy-overlay[data-ag-cs-model-overlay="1"],
+  .agy-overlay[data-ces-panel-shell="1"],
+  .agy-overlay[data-ces-panel-host="1"],
+  [data-ces-panel-shell="1"],
+  [data-ag-cs-model-submenu="1"],
+  [data-ag-cs-model-submenu="1"] .agy-overlay
+)[data-starting-style] {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
+  [data-testid="model-selector-panel"],
+  [data-ag-cs-model-submenu="1"]
+) :is(.agy-overlay-item, [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [data-ces-orch-row="1"], [data-testid="orchestrator-picker-row"], [data-ag-row-stagger="1"]) {
+  animation: none !important;
+  transition: none !important;
+}
+
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
+  .agy-overlay[data-ag-cs-model-overlay="1"],
+  .agy-overlay[data-ces-panel-shell="1"],
+  .agy-overlay[data-ces-panel-host="1"],
+  [data-ces-panel-shell="1"],
+  [data-ag-cs-model-submenu="1"],
+  [data-ag-cs-model-submenu="1"] .agy-overlay
+) {
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+  background-color: rgba(var(--ag-sgr, var(--ag-wp-sr, 22, 26, 36)), 0.94) !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 48%) !important;
+}
+
+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
+  .agy-overlay[data-ag-cs-model-overlay="1"],
+  .agy-overlay[data-ces-panel-shell="1"],
+  .agy-overlay[data-ces-panel-host="1"],
+  [data-ces-panel-shell="1"],
+  [data-ag-cs-model-submenu="1"],
+  [data-ag-cs-model-submenu="1"] .agy-overlay
+) {
+  backdrop-filter: blur(14px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+  background-color: rgba(var(--ag-wp-glass-rgb, 240, 247, 255), 0.96) !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.55), transparent 52%) !important;
+}

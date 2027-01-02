@@ -35,9 +35,10 @@ See [image guidelines](docs/assets/README.md) for framing and resolution tips.
 | Accent selection | Some elements follow wallpaper | Synchronized caret, focus glow and rim |
 | Wallpaper clarity | Top fade, haze and stacked layers | Theme-matched canvas, opacity up to 1.0, no top blur band |
 | Home ambient glow | Hidden while video wallpaper is on | Keeps home-screen bottom glow synced with wallpaper palette |
+| Model menu & effort slider | White bottom fade strip, bleed-through glass & sluggish popup | Soft mask fade, high-opacity frost, zero-reflow effort slider |
 | Context Guard | White iframe corners in some dark views | Optional original MIT surgical color-scheme patcher |
 
-[SPEC](prism-patch/SPEC.md) describes the visual targets and all 5 patch files.
+[SPEC](prism-patch/SPEC.md) describes the visual targets and all 7 patch files.
 Host visual verification remains necessary.
 
 ## Get started in 3 steps
@@ -99,7 +100,7 @@ config override. `ARGON_CHROME` selects a browser executable and
 ## Repository layout
 
 ```text
-prism-patch/   GPL overlay, 5-file diff, SHA-256 manifest, visual specification
+prism-patch/   GPL overlay, 7-file diff, SHA-256 manifest, visual specification
 presets/       Minimal appearance config, sanitized wallpaper tuning, copied CSS
 scripts/       Environment checks, installer, backup and restore
 argon-studio/  Studio server, Canvas engine, video baking and outputs/

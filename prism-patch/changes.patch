@@ -153,7 +153,7 @@
    inset: 0 !important;
    width: 100% !important;
    height: 100% !important;
-@@ -147,646 +31,180 @@
+@@ -147,645 +31,259 @@ html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-
    object-position: right bottom !important;
  }
  
@@ -170,15 +170,13 @@
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live]:not([data-ag-prism-wp-peek="1"]):not([data-ag-wp-admire="1"]) #ag-prism-wallpaper-root .ag-prism-wp-dim {
 -  background-color: rgba(244, 247, 251, var(--argon-wp-veil, 0)) !important;
 -  background-image: none !important;
--}
--
--html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] #ag-prism-wallpaper-root .ag-prism-wp-grain {
 +/* Light wallpaper clarity: follow theme --body-background (crystal/alabaster), keep veil via --argon-wp-veil, and hide grain/ambient */
 +html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"]:not([data-ag-prism-wp-peek="1"]):not([data-ag-wp-admire="1"]) #ag-prism-wallpaper-root .ag-prism-wp-dim {
 +  background: rgb(255 255 255 / var(--argon-wp-veil, 0)) !important;
 +  opacity: 1 !important;
-+}
-+
+ }
+ 
+-html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] #ag-prism-wallpaper-root .ag-prism-wp-grain {
 +html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"] #ag-prism-wallpaper-root :is(.ag-prism-wp-grain, .ag-prism-wp-ambient) {
    opacity: 0 !important;
  }
@@ -190,116 +188,22 @@
 -  :is(.agy-shell, .agy-inset-shell) > div.shrink-0.flex:not(.absolute),
 -  .agy-shell > div:not([data-testid="sidebar-split"]) > div.shrink-0.flex.bg-sidebar:not(.absolute),
 -  .agy-shell [data-testid="title-menu-bar"]
+-) {
+-  background: rgba(255, 255, 255, var(--argon-topbar-alpha, 0.94)) !important;
 +html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-prism-wp-scene="home"] :is([data-ag-cs-home-sheet="1"], .agy-home, [data-testid="aux-pane-split"] > div:first-child) {
 +  background: transparent !important;
-+  background-image: none !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-ag-cs-conv-seat="1"]::before {
-+  background: transparent !important;
-+  background-image: none !important;
-+}
-+
-+/* Light wallpaper composer frosted glass: single translucent white layer synced with Argon Studio --argon-composer-alpha */
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl) {
-+  background-color: rgb(255 255 255 / var(--argon-composer-alpha, 0.52)) !important;
-+  background-image: none !important;
-+  backdrop-filter: blur(16px) saturate(140%) !important;
-+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-+  border: 1px solid rgba(15, 23, 42, 0.13) !important;
-+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px -10px rgba(30, 58, 138, 0.16), 0 2px 5px -2px rgba(15, 23, 42, 0.08) !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl):focus-within {
-+  border-color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 52%, transparent) !important;
-+  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 2px color-mix(in srgb, var(--ag-l-acc, #2563EB) 14%, transparent), 0 10px 30px -10px color-mix(in srgb, var(--ag-l-acc, #2563EB) 30%, transparent), 0 4px 18px -8px color-mix(in srgb, var(--ag-l-acc2, #7C3AED) 22%, transparent) !important;
-+}
-+
-+/* Remove top header frosted fade bar & under-header bleed offset in both dark and light wallpaper modes */
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-main-content-header="true"]::before {
-+  display: none !important;
-+  content: none !important;
-+  opacity: 0 !important;
-+  background: transparent !important;
-+  background-image: none !important;
-+  backdrop-filter: none !important;
-+  -webkit-backdrop-filter: none !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-prism-wp-scene="home"] [data-testid="aux-pane-split"] > div:first-child {
-+  background: transparent !important;
-+  background-image: none !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] {
-+  margin-top: 0 !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-testid="overview-panel-host-gutter"] {
-+  top: 0.75rem !important;
-+  max-height: calc(100% - 54px) !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-testid="overview-panel-host-sibling"] {
-+  padding-top: 0 !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] :is([data-testid="overlay-scrollbar"], nav[data-testid="conversation-navigator"], [data-ag-cs-code-sticky="1"]) {
-+  top: 0 !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] pre > div > :is([data-ag-cs-code-sticky="1"], div.border-b:first-child) {
-+  top: 0 !important;
-+}
-+
-+/* Light wallpaper topbar action pill (e.g. "Restart to Update"): soft blue glass capsule with crisp cobalt ink */
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]) {
-+  background: rgba(37, 99, 235, 0.11) !important;
-+  background-image: none !important;
-+  border: 1px solid rgba(37, 99, 235, 0.28) !important;
-+  border-radius: 999px !important;
-+  padding: 3px 10px !important;
-+  color: #1D4ED8 !important;
-+  font-weight: 500 !important;
-+  backdrop-filter: blur(10px) saturate(135%) !important;
-+  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
-+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 8px -4px rgba(37, 99, 235, 0.25) !important;
-+  text-shadow: none !important;
-+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]) :is(span, svg) {
-+  color: #1D4ED8 !important;
-+  opacity: 1 !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]):hover {
-+  background: rgba(37, 99, 235, 0.18) !important;
-+  border-color: rgba(37, 99, 235, 0.44) !important;
-+  color: #1E40AF !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]):focus-visible {
-+  outline: 2px solid rgba(37, 99, 235, 0.45) !important;
-+  outline-offset: 1px !important;
-+}
-+
-+/* Antigravity 2.40.0 composer trigger label vertical clipping fix */
-+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
-+  [data-testid="model-selector-trigger"],
-+  [data-testid="permissions-selector-trigger"]
- ) {
--  background: rgba(255, 255, 255, var(--argon-topbar-alpha, 0.94)) !important;
--  background-image: none !important;
+   background-image: none !important;
 -  backdrop-filter: blur(12px) !important;
 -  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
 -  color: #1E293B !important;
--}
--
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-main-content-header="true"]::before {
 -  inset: 0 !important;
 -  background: rgba(255, 255, 255, 0.88) !important;
--  background-image: none !important;
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-ag-cs-conv-seat="1"]::before {
++  background: transparent !important;
+   background-image: none !important;
 -  -webkit-mask-image: none !important;
 -  mask-image: none !important;
 -  backdrop-filter: blur(12px) !important;
@@ -318,21 +222,13 @@
 -  a,
 -  svg,
 -  span
-+  line-height: 1.4 !important;
-+  text-box-trim: none !important;
-+  text-box-edge: auto !important;
-+}
-+
-+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
-+  [data-testid="model-selector-trigger"] > span:not([data-testid="model-selector-icon"]):not(.ag-pp-mini-keycap),
-+  [data-testid="permissions-selector-trigger"] > span
- ),
+-),
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="pane-titlebar-toolbar"] :is(button, a, svg, span),
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(#ag-prism-theme-toggle, [data-testid="ag-prism-dock-trigger"]) {
 -  color: #334155 !important;
 -  text-shadow: none !important;
--}
--
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-main-content-header="true"] :is(
 -  [data-testid="breadcrumb-segment"]:hover,
 -  button[data-testid="toggle-overview-panel"]:hover,
@@ -349,7 +245,10 @@
 -/* Left Sidebar: crisp light frost so wallpaper frames the right chat area */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="sidebar-split"] > div:first-child {
 -  background: rgba(248, 250, 253, var(--argon-sidebar-alpha, 0.96)) !important;
--  background-image: none !important;
++/* Light wallpaper composer frosted glass: single translucent white layer synced with Argon Studio --argon-composer-alpha */
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl) {
++  background-color: rgb(255 255 255 / var(--argon-composer-alpha, 0.52)) !important;
+   background-image: none !important;
 -  backdrop-filter: blur(14px) !important;
 -  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
 -  color: #1E293B !important;
@@ -364,8 +263,12 @@
 -  border-color: rgba(37, 99, 235, 0.28) !important;
 -  box-shadow: inset 0 1px 0 #FFFFFFD9, 0 2px 8px -4px rgba(15, 23, 42, 0.14) !important;
 -  color: #0F172A !important;
--}
--
++  backdrop-filter: blur(16px) saturate(140%) !important;
++  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
++  border: 1px solid rgba(15, 23, 42, 0.13) !important;
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px -10px rgba(30, 58, 138, 0.16), 0 2px 5px -2px rgba(15, 23, 42, 0.08) !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="sidebar-split"] > div:first-child :is(
 -  [data-testid="conversation-row-sidebar"]:hover:not([data-selected="true"]),
 -  .agy-sidebar-row:hover:not([data-selected="true"])
@@ -408,8 +311,11 @@
 -  [data-testid="pinned-section-header"]
 -) {
 -  background: linear-gradient(180deg, rgba(248, 250, 253, 0.96) 68%, rgba(248, 250, 253, 0.0) 100%) !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(.surface-composer-card, [data-testid="subagent-tab-composer"] > div.rounded-xl):focus-within {
++  border-color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 52%, transparent) !important;
++  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 2px color-mix(in srgb, var(--ag-l-acc, #2563EB) 14%, transparent), 0 10px 30px -10px color-mix(in srgb, var(--ag-l-acc, #2563EB) 30%, transparent), 0 4px 18px -8px color-mix(in srgb, var(--ag-l-acc2, #7C3AED) 22%, transparent) !important;
+ }
+ 
 -/* Right Auxiliary Pane */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="aux-pane-split"] > div:last-child,
@@ -418,45 +324,7 @@
 -  background: rgba(244, 247, 251, 0.90) !important;
 -  background-image: none !important;
 -  border-color: rgba(15, 23, 42, 0.10) !important;
-+html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
-+  [data-testid="model-selector-trigger"] > span:not([data-testid="model-selector-icon"]):not(.ag-pp-mini-keycap),
-+  [data-testid="permissions-selector-trigger"] > span
-+) span {
-+  line-height: 1.4 !important;
-+  text-box-trim: none !important;
-+  text-box-edge: auto !important;
-+  overflow-x: clip !important;
-+  overflow-y: visible !important;
-+}
-+
-+/* Light wallpaper model-selector & effort-slider label contrast fix (v1.1.0 optics-css-surfaces.js WP_1/WP_L2) */
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is(.agy-overlay[data-ag-cs-model-overlay="1"], [data-testid="model-selector-panel"]) :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]),
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-model-submenu="1"] :is([data-ces-orch-row="1"], [data-testid="orchestrator-picker-row"]) span.opacity-70 {
-+  color: #475569 !important;
-+  opacity: 0.96 !important;
-+  text-shadow: none !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] [data-ces-model-selected="true"] :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]) {
-+  color: var(--ag-l-acc, #2563EB) !important;
-+  opacity: 1 !important;
-+  text-shadow: none !important;
-+}
-+
-+html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is([data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"], .ces-ag-effort-row:not([data-ag-orch-p]) :is(.ces-ag-effort-value, [data-ces-part="value"])) {
-+  color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 68%, #0f172a) !important;
-+  opacity: 1 !important;
-+  text-shadow: none !important;
-+}
-+
-+/* Settings > Models > API Keys: strip unintended outer section card & inner input double-box (native-skin + style.css) */
-+html[data-ag-cs-style][data-ag-cs-style] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"],
-+html[data-ag-prism-native-skin="1"][data-ag-prism-native-skin="1"] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"] {
-+  background: transparent !important;
-+  background-image: none !important;
-+  border: 0 !important;
-+  border-radius: 0 !important;
-   box-shadow: none !important;
+-  box-shadow: none !important;
 -  color: #0F172A !important;
 -}
 -
@@ -464,30 +332,30 @@
 - * 4. Main Conversation Canvas (Open Light Watermark, Zero Dark Shadow)
 - * ============================================================================ */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-conv-seat="1"]::before {
--  background: transparent !important;
--  background-image: none !important;
--  backdrop-filter: none !important;
++/* Remove top header frosted fade bar & under-header bleed offset in both dark and light wallpaper modes */
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-main-content-header="true"]::before {
++  display: none !important;
++  content: none !important;
++  opacity: 0 !important;
+   background: transparent !important;
+   background-image: none !important;
+   backdrop-filter: none !important;
 -  border: none !important;
-+}
-+
-+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-+html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):is(:hover, :focus, :focus-visible, :focus-within) {
-+  background: transparent !important;
-+  background-color: transparent !important;
-+  border: 0 !important;
-+  border-radius: 0 !important;
-   box-shadow: none !important;
+-  box-shadow: none !important;
 -}
 -
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-conv-seat="1"] [data-testid="conversation-view"] {
 -  color: #0F172A !important;
 -  text-shadow: none !important;
--}
--
++  -webkit-backdrop-filter: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="aux-pane-split"] > div:first-child {
--  background: transparent !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-prism-wp-scene="home"] [data-testid="aux-pane-split"] > div:first-child {
+   background: transparent !important;
++  background-image: none !important;
+ }
+ 
 -/* ============================================================================
 - * 5. Frosted Light Composer Card & User Message Bubble
 - * ============================================================================ */
@@ -503,13 +371,18 @@
 -  border: 1px solid rgba(15, 23, 42, 0.13) !important;
 -  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 28px -10px rgba(30, 58, 138, 0.18), 0 2px 6px -2px rgba(15, 23, 42, 0.08) !important;
 -  color: #0F172A !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] {
++  margin-top: 0 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] .surface-composer-card:focus-within {
 -  border-color: rgba(37, 99, 235, 0.36) !important;
 -  box-shadow: inset 0 1px 0 #FFFFFF, 0 12px 32px -10px rgba(37, 99, 235, 0.22), 0 0 0 2px rgba(37, 99, 235, 0.10) !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-testid="overview-panel-host-gutter"] {
++  top: 0.75rem !important;
++  max-height: calc(100% - 54px) !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  .agy-composer-footer > div:nth-child(1) > button[aria-haspopup="menu"],
 -  .agy-composer-footer [data-testid="model-selector-trigger"]
@@ -518,8 +391,10 @@
 -  border-color: rgba(15, 23, 42, 0.13) !important;
 -  box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(15, 23, 42, 0.06) !important;
 -  color: #1E293B !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-testid="overview-panel-host-sibling"] {
++  padding-top: 0 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  .agy-composer-footer > div:nth-child(1) > button[aria-haspopup="menu"],
 -  .agy-composer-footer [data-testid="model-selector-trigger"]
@@ -527,12 +402,16 @@
 -  background: rgba(235, 242, 255, 0.94) !important;
 -  border-color: rgba(37, 99, 235, 0.34) !important;
 -  color: #0F172A !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] :is([data-testid="overlay-scrollbar"], nav[data-testid="conversation-navigator"], [data-ag-cs-code-sticky="1"]) {
++  top: 0 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"] {
 -  color: #2563EB !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-prism-wp-scene="conv"][data-ag-wp-surface="clear"] [data-main-content-body] pre > div > :is([data-ag-cs-code-sticky="1"], div.border-b:first-child) {
++  top: 0 !important;
+ }
+ 
 -/* Bottom Composer Telemetry Bar (Shadow DOM CSS vars) & Footer */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  #ag-prism-pulse-bar,
@@ -576,25 +455,45 @@
 -  [data-testid="user-message-actions"]
 -) {
 -  color: #475569 !important;
--  text-shadow: none !important;
--}
--
++/* Light wallpaper topbar action pill (e.g. "Restart to Update"): soft blue glass capsule with crisp cobalt ink */
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]) {
++  background: rgba(37, 99, 235, 0.11) !important;
++  background-image: none !important;
++  border: 1px solid rgba(37, 99, 235, 0.28) !important;
++  border-radius: 999px !important;
++  padding: 3px 10px !important;
++  color: #1D4ED8 !important;
++  font-weight: 500 !important;
++  backdrop-filter: blur(10px) saturate(135%) !important;
++  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
++  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 8px -4px rgba(37, 99, 235, 0.25) !important;
+   text-shadow: none !important;
++  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="cascade-system-message-toolbar"],
 -  [data-testid="user-message-actions"]
 -) :is(button, a, svg, span, time, .text-muted-foreground) {
 -  color: #475569 !important;
 -  text-shadow: none !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]) :is(span, svg) {
++  color: #1D4ED8 !important;
++  opacity: 1 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="cascade-system-message-toolbar"],
 -  [data-testid="user-message-actions"]
 -) :is(button, a):hover {
 -  background: rgba(15, 23, 42, 0.07) !important;
 -  color: #0F172A !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]):hover {
++  background: rgba(37, 99, 235, 0.18) !important;
++  border-color: rgba(37, 99, 235, 0.44) !important;
++  color: #1E40AF !important;
+ }
+ 
 -/* Thinking / Tool Collapsibles & Step Rows */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="thinking-collapsible-trigger"],
@@ -603,8 +502,11 @@
 -) {
 -  color: #334155 !important;
 -  text-shadow: none !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is([data-testid="pane-titlebar-toolbar"], .agy-inset-shell > div.absolute.right-0, [data-main-content-header="true"]) :is(button, a, [role="button"]):not(#ag-prism-theme-toggle):not([data-testid="ag-prism-dock-trigger"]):not([data-testid="breadcrumb-segment"]):not([data-testid="titlebar-more-actions"]):not([data-testid="side-question-toolbar-button"]):not([data-testid^="toggle-"]):not([data-testid^="window-control-"]):not([aria-label*="Close" i]):not([aria-label*="Sidebar" i]):not([aria-label*="侧边栏"]):focus-visible {
++  outline: 2px solid rgba(37, 99, 235, 0.45) !important;
++  outline-offset: 1px !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="thinking-collapsible-trigger"],
 -  [data-testid="worked-for-collapsible"],
@@ -627,12 +529,19 @@
 -  [data-testid="thinking-collapsible-trigger"][aria-expanded="true"] + div,
 -  [data-testid="worked-for-collapsible"][aria-expanded="true"] + div,
 -  [data-testid="tool-group-collapsible"][aria-expanded="true"] + div
--) {
++/* Antigravity 2.40.0 composer trigger label vertical clipping fix */
++html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
++  [data-testid="model-selector-trigger"],
++  [data-testid="permissions-selector-trigger"]
+ ) {
 -  border-left-color: rgba(37, 99, 235, 0.28) !important;
 -  color: #334155 !important;
 -  text-shadow: none !important;
--}
--
++  line-height: 1.4 !important;
++  text-box-trim: none !important;
++  text-box-edge: auto !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="thinking-collapsible-trigger"][aria-expanded="true"] + div,
 -  [data-testid="worked-for-collapsible"][aria-expanded="true"] + div,
@@ -643,15 +552,37 @@
 -}
 -
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-step-rows="true"] > [data-step-index] > div.min-w-0.grow > div.flex.flex-col :is(div.group.min-h-8, div.flex.text-muted-foreground) {
--  color: #475569 !important;
--  text-shadow: none !important;
--}
--
++html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
++  [data-testid="model-selector-trigger"] > span:not([data-testid="model-selector-icon"]):not(.ag-pp-mini-keycap),
++  [data-testid="permissions-selector-trigger"] > span
++),
++html[data-ag-cs-style][data-ag-cs-composer="on"] .agy-composer-footer :is(
++  [data-testid="model-selector-trigger"] > span:not([data-testid="model-selector-icon"]):not(.ag-pp-mini-keycap),
++  [data-testid="permissions-selector-trigger"] > span
++) span {
++  line-height: 1.4 !important;
++  text-box-trim: none !important;
++  text-box-edge: auto !important;
++  overflow-x: clip !important;
++  overflow-y: visible !important;
++}
++
++/* Light wallpaper model-selector & effort-slider label contrast fix (v1.1.0 optics-css-surfaces.js WP_1/WP_L2) */
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is(.agy-overlay[data-ag-cs-model-overlay="1"], [data-testid="model-selector-panel"]) :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]),
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-model-submenu="1"] :is([data-ces-orch-row="1"], [data-testid="orchestrator-picker-row"]) span.opacity-70 {
+   color: #475569 !important;
++  opacity: 0.96 !important;
+   text-shadow: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-step-rows="true"] > [data-step-index] > div.min-w-0.grow > div.flex.flex-col :is(div.group.min-h-8, div.flex.text-muted-foreground) :is(span, div, button, .text-muted-foreground) {
 -  color: #475569 !important;
--  text-shadow: none !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] [data-ces-model-selected="true"] :is([data-testid="model-selector-effort-group"] + span, [data-ces-eff-key]) {
++  color: var(--ag-l-acc, #2563EB) !important;
++  opacity: 1 !important;
+   text-shadow: none !important;
+ }
+ 
 -/* Inline Code, Code Blocks, Step Cards & Markdown Tables */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="conversation-view"],
@@ -661,9 +592,12 @@
 -  background: rgba(15, 23, 42, 0.065) !important;
 -  border: 1px solid rgba(15, 23, 42, 0.11) !important;
 -  color: #0F172A !important;
--  text-shadow: none !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live] :is([data-testid="model-selector-trigger"] [data-ces-part="trigger-effort"], .ces-ag-effort-row:not([data-ag-orch-p]) :is(.ces-ag-effort-value, [data-ces-part="value"])) {
++  color: color-mix(in srgb, var(--ag-l-acc, #2563EB) 68%, #0f172a) !important;
++  opacity: 1 !important;
+   text-shadow: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="planner-response-text"],
 -  [data-testid="agent-response"],
@@ -715,8 +649,16 @@
 -  border: 1px solid rgba(15, 23, 42, 0.10) !important;
 -  color: #0F172A !important;
 -  text-shadow: none !important;
--}
--
++/* Settings > Models > API Keys: strip unintended outer section card & inner input double-box (native-skin + style.css) */
++html[data-ag-cs-style][data-ag-cs-style] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"],
++html[data-ag-prism-native-skin="1"][data-ag-prism-native-skin="1"] [data-testid="settings-main-scroller"] [data-testid="api-keys-section"] {
++  background: transparent !important;
++  background-image: none !important;
++  border: 0 !important;
++  border-radius: 0 !important;
++  box-shadow: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="artifact-card"],
 -  [data-testid="bubble-artifact-card"],
@@ -837,13 +779,26 @@
 -  border-color: rgba(15, 23, 42, 0.13) !important;
 -  box-shadow: inset 0 1px 0 #FFFFFF, 0 14px 36px -12px rgba(15, 23, 42, 0.22) !important;
 -  color: #0F172A !important;
--}
--
++html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
++html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is([data-testid="settings-main-scroller"], [data-ag-cs-settings-dlg="1"]) [data-testid="api-keys-section"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):is(:hover, :focus, :focus-visible, :focus-within) {
++  background: transparent !important;
++  background-color: transparent !important;
++  border: 0 !important;
++  border-radius: 0 !important;
++  box-shadow: none !important;
++  outline: 0 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-ag-cs-overview-shell="1"]::before {
 -  background: rgba(252, 253, 255, 0.90) !important;
--  background-image: none !important;
--}
--
++/* Wallpaper model-selector scroll fade: strip opaque native fade overlays & use alpha mask-image feathering */
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section) :is(div, span):is(.pointer-events-none, [aria-hidden="true"]):is(.bottom-0, .top-0, [class*="bottom-0"], [class*="top-0"], [class*="bg-gradient-to-"], [class*="bg-linear-to-"], [style*="linear-gradient"]):not([role="menuitem"]):not([role="separator"]),
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > div:is(.pointer-events-none, [aria-hidden="true"]):is(.bottom-0, .top-0, [class*="bottom-0"], [class*="top-0"], [class*="bg-gradient-to-"], [class*="bg-linear-to-"], [style*="linear-gradient"]):not(.ces-ag-section):not([role="separator"]) {
++  background: transparent !important;
+   background-image: none !important;
++  opacity: 0 !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [role="menu"] [role="menuitem"]:is(:hover, [data-highlighted]),
 -  .ag-cs-ctx-menu .ag-cs-ctx-item:hover
@@ -857,14 +812,29 @@
 -  border-color: rgba(15, 23, 42, 0.12) !important;
 -  color: #0F172A !important;
 -  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.20) !important;
--}
--
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section) :is(.overflow-y-auto, .overflow-auto, [class*="overflow-y-auto"], [data-radix-scroll-area-viewport]),
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] [data-testid="model-selector-panel"] > :first-child:not(.ces-ag-section):is(.overflow-y-auto, .overflow-auto, [class*="overflow-y-auto"], [data-radix-scroll-area-viewport]) {
++  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), rgba(0, 0, 0, 0.06) 100%) !important;
++  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 18px), rgba(0, 0, 0, 0.06) 100%) !important;
++  padding-bottom: 16px !important;
++  scroll-padding-bottom: 18px !important;
+ }
+ 
 -/* Scrollbar thumbs in light mode */
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  [data-testid="overlay-scrollbar-thumb"],
 -  [data-testid="vertical-scrollbar-thumb"],
 -  [data-testid="horizontal-scrollbar-thumb"]
--) {
++/* Model selector instant open & zero-blur glass over video wallpaper (Plan 2) */
++html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
++  .agy-overlay[data-ag-cs-model-overlay="1"],
++  .agy-overlay[data-ces-panel-shell="1"],
++  .agy-overlay[data-ces-panel-host="1"],
++  [data-ces-panel-shell="1"],
++  [data-ag-cs-model-submenu="1"],
++  [data-ag-cs-model-submenu="1"] .agy-overlay,
++  [data-testid="model-selector-panel"]
+ ) {
 -  background: rgba(15, 23, 42, 0.20) !important;
 -}
 -
@@ -901,8 +871,10 @@
 -  color: #0F172A !important;
 -  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.08) !important;
 -  font-weight: 600 !important;
--}
--
++  animation: none !important;
++  transition: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] div[role="dialog"][data-ag-cs-settings-dlg="1"] :is(.agy-card, .rounded-xl.bg-card, #ag-cs-settings-sec .divide-y) {
 -  background: #FFFFFF !important;
 -  border-color: rgba(15, 23, 42, 0.10) !important;
@@ -919,8 +891,20 @@
 -  background: #FFFFFF !important;
 -  border-color: rgba(15, 23, 42, 0.14) !important;
 -  color: #0F172A !important;
--}
--
++html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
++  .agy-overlay[data-ag-cs-model-overlay="1"],
++  .agy-overlay[data-ces-panel-shell="1"],
++  .agy-overlay[data-ces-panel-host="1"],
++  [data-ces-panel-shell="1"],
++  [data-ag-cs-model-submenu="1"],
++  [data-ag-cs-model-submenu="1"] .agy-overlay
++)[data-starting-style] {
++  opacity: 1 !important;
++  transform: none !important;
++  animation: none !important;
++  transition: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  .agy-overlay:not([data-hover-card-popup]):not([data-testid="model-selector-panel"]),
 -  [data-testid="permissions-menu"],
@@ -929,8 +913,14 @@
 -)::before {
 -  background-color: rgba(255, 255, 255, 0.96) !important;
 -  background-image: none !important;
--}
--
++html[data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style][data-ag-cs-style] :is(
++  [data-testid="model-selector-panel"],
++  [data-ag-cs-model-submenu="1"]
++) :is(.agy-overlay-item, [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [data-ces-orch-row="1"], [data-testid="orchestrator-picker-row"], [data-ag-row-stagger="1"]) {
++  animation: none !important;
++  transition: none !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
 -  .agy-scroll-bottom,
 -  .agy-selection-pill,
@@ -938,7 +928,14 @@
 -  .reactTooltipComponenttooltip,
 -  .agy-toast,
 -  .toast-root
--) {
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
++  .agy-overlay[data-ag-cs-model-overlay="1"],
++  .agy-overlay[data-ces-panel-shell="1"],
++  .agy-overlay[data-ces-panel-host="1"],
++  [data-ces-panel-shell="1"],
++  [data-ag-cs-model-submenu="1"],
++  [data-ag-cs-model-submenu="1"] .agy-overlay
+ ) {
 -  background: rgba(255, 255, 255, 0.95) !important;
 -  background-image: none !important;
 -  border-color: rgba(15, 23, 42, 0.12) !important;
@@ -953,17 +950,29 @@
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] .ag-cs-orch-track {
 -  background: linear-gradient(#E2E9F5, #D3DDEC) !important;
 -  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.16), inset 0 0 0 1px rgba(30, 58, 138, 0.22) !important;
--}
--
++  backdrop-filter: blur(14px) saturate(115%) !important;
++  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
++  background-color: rgba(var(--ag-sgr, var(--ag-wp-sr, 22, 26, 36)), 0.94) !important;
++  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 48%) !important;
+ }
+ 
 -html[data-ag-prism-wallpaper="on"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] .ag-cs-orch-value {
 -  background: linear-gradient(90deg, #1E3A8A, #2563EB 52%, #6D28D9) !important;
 -  -webkit-background-clip: text !important;
 -  background-clip: text !important;
--}
--
-+  outline: 0 !important;
-+}
-+
++html[data-ag-prism-wallpaper="on"][data-ag-wp-live="light"][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live][data-ag-wp-live] :is(
++  .agy-overlay[data-ag-cs-model-overlay="1"],
++  .agy-overlay[data-ces-panel-shell="1"],
++  .agy-overlay[data-ces-panel-host="1"],
++  [data-ces-panel-shell="1"],
++  [data-ag-cs-model-submenu="1"],
++  [data-ag-cs-model-submenu="1"] .agy-overlay
++) {
++  backdrop-filter: blur(14px) saturate(115%) !important;
++  -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
++  background-color: rgba(var(--ag-wp-glass-rgb, 240, 247, 255), 0.96) !important;
++  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.55), transparent 52%) !important;
+ }
 --- a/home-ripple-host.js
 +++ b/home-ripple-host.js
 @@ -34,8 +34,27 @@
@@ -1149,3 +1158,140 @@
      'body[data-has-browser-hole="true"] #ag-prism-wallpaper-root,body[data-has-drawer-browser-hole="true"] #ag-prism-wallpaper-root,html[data-ag-prism-wallpaper-hole="1"] #ag-prism-wallpaper-root{display:none!important;visibility:hidden!important;opacity:0!important;}',
    ].join('');
  
+--- a/vendor/effort-slider/model-sync-helper.js
++++ b/vendor/effort-slider/model-sync-helper.js
+@@ -20,10 +20,10 @@
+     const ariaHidden = getAttr(el, 'aria-hidden');
+     if (ariaHidden === 'true' || getAttr(el, 'data-state') === 'closed') return false;
+     if (el.style && (el.style.display === 'none' || el.style.visibility === 'hidden')) return false;
+-    if (isFn(el.getBoundingClientRect)) {
++    if (!String(el.textContent || '').trim() && isFn(el.getBoundingClientRect)) {
+       try {
+         const rect = el.getBoundingClientRect();
+-        if (rect && rect.width === 0 && rect.height === 0 && !String(el.textContent || '').trim()) return false;
++        if (rect && rect.width === 0 && rect.height === 0) return false;
+       } catch {}
+     }
+     return true;
+--- a/vendor/effort-slider/upstream-client.js
++++ b/vendor/effort-slider/upstream-client.js
+@@ -1590,7 +1590,7 @@ if (!_lastHostEff.has(sk)) { _lastHostEff.set(sk, e); if (!m.has(b)) _recEff(m,
+ if (_lastHostEff.get(sk) !== e) { _lastHostEff.set(sk, e); _recEff(m, b, e); }
+ };
+ var lk = null, qM = typeof queueMicrotask === "function" ? queueMicrotask : (fn) => Promise.resolve().then(fn);
+-var activeMount = null, activePanel = null, activeShell = null, activeSection = null, activeRow = null, activeValueEl = null, activeHostEl = null, _seatLs = new Set(), activeBaseOverride = null, _actOptOvr = null, _orchPlanOvr = null, _lastHostLbl = "", _ovrTrig = null, _mntTrig = null, _boundSubs = new Set(), _hiddenL3 = new Map(), _hiddenEffSubs = new Set(), observer = null, _intMutDepth = 0, trackedTrigger = null, trackedPane = null;
++var activeMount = null, activePanel = null, activeShell = null, activeSection = null, activeRow = null, activeValueEl = null, activeHostEl = null, _seatLs = new Set(), activeBaseOverride = null, _actOptOvr = null, _orchPlanOvr = null, _lastHostLbl = "", _ovrTrig = null, _mntTrig = null, _boundSubs = new Set(), _hiddenL3 = new Map(), _hiddenEffSubs = new Set(), observer = null, _intMutDepth = 0, trackedTrigger = null, trackedPane = null, _scanProf = null, _scanTrig = null, _inScan = false, _suppressVis = false;
+ function syncPanelShell(panel) {
+ activeShell = _MS?.syncPanelShell?.(doc, panel, activeShell) || null;
+ }
+@@ -1648,14 +1648,14 @@ var _resP = (c, m, p) => resolveModelEffortProfile(c, m, _curEffMap(), p, doc, w
+ function getActiveProfile(ctx) {
+ return ctx ? _resP(ctx, _actOptOvr || activeBaseOverride || ctx.selectedModel, _orchPlanOvr) : null;
+ }
+-function _syncAgDom(ctx, activeProfile, propagateOpt) {
++function _syncAgDom(ctx, activeProfile, propagateOpt, knownPanel, knownTrig) {
+ var profile = ctx && (activeProfile || getActiveProfile(ctx));
+ if (!profile) return;
+ if (!_actOptOvr && !_orchPlanOvr && !activeBaseOverride) {
+ var _hS = ctx.selectedModel, _hO = _isOrch(_hS), _hOpt = _hO ? _resOrch(ctx)?.opt : _hS, _hP = _hOpt?.label ? parseModelLabel(_hOpt.label) : null;
+ if (_hP?.base && _hP.effort && (_hO || (_luEff(ctx.effortIndex, _hP.base)?.size || 0) >= 2)) _syncHostEff(_hO, _hP.base, _hP.effort, _hO ? _orchEffMap : _effMap);
+ }
+-var trig = _resolveCurTrigger(), count = profile.levels.length, idx = profile.currentIndex, isMax = !profile.locked && count > 1 && idx === count - 1 && !isOffLevel(profile.currentLabel);
++var trig = knownTrig || _resolveCurTrigger(), count = profile.levels.length, idx = profile.currentIndex, isMax = !profile.locked && count > 1 && idx === count - 1 && !isOffLevel(profile.currentLabel);
+ if (_MS) { _MS.syncAllVisibleTriggers(doc, trig, ctx, profile, { hasOverride: Boolean(_actOptOvr || activeBaseOverride), propagateOpt, isOffLevel, parseModelLabel, sameEffTxt: _sameEffTxt, setEffTxt: _setEffTxt, syncTriggerColor, mainTrigs: _mainTrigs, isVis: _isTrigVisible, rdFiber: _rdAgFiber, resolveProfile: (c, m, e) => resolveModelEffortProfile(c, m, e, undefined, doc, win), curEffMap: _curEffMap }); }
+ else {
+ var lp = profile.locked && profile.modelOption ? parseModelLabel(profile.modelOption.label) : null, os = trig && !profile.isOrchestrator ? trig.querySelector("span.min-w-0") : null, es = os?.querySelector("span.opacity-70,[data-ces-part='trigger-effort']"), fn = os?.firstChild;
+@@ -1666,7 +1666,7 @@ if (es) _setEffTxt(es, ee);
+ }
+ syncTriggerColor(doc, profile.locked && !lp ? "" : profile.currentLabel, idx, count, isMax, false, Boolean(profile.isClaude), trig);
+ }
+-var panel = findAntigravityPanel(doc);
++var panel = knownPanel !== undefined ? knownPanel : findAntigravityPanel(doc);
+ if (!panel) return;
+ var _s = (st, c) => { var o = c ? "1" : "", w = c ? "600" : ""; if (st.color !== c) st.color = c; if (st.opacity !== o) st.opacity = o; if (st.fontWeight !== w) st.fontWeight = w; };
+ var _mkSel = (e, on) => e && (_sa(e, _A_SEL, "" + on), e.classList.toggle("text-foreground", on), e.classList.toggle("text-secondary-foreground", !on));
+@@ -1698,10 +1698,10 @@ var sLabel = sItem.getAttribute("data-model-label") || (sItem.textContent || "")
+ _mkSel(sItem, !profile.isOrchestrator && (profile.modelOption?.label === sLabel || profile.baseName === sLabel));
+ }
+ }
+-function _curProf() { return getActiveProfile(getLiveContext()); }
++function _curProf() { return _inScan && _scanProf ? _scanProf : getActiveProfile(getLiveContext()); }
+ function _syP() { try { win?.__agPrism?.sync?.(); win?.__agPrismPeriodicPicker?.onHostTriggerChanged?.(); } catch {} }
+ var agSeatAdapter = {
+-_read: function () { var p = _curProf(); return p && _isTrigLocked(doc, _resolveCurTrigger()) ? Object.assign({}, p, { locked: true }) : p; },
++_read: function () { var p = _curProf(), tr = _inScan && _scanTrig ? _scanTrig : _resolveCurTrigger(); return p && _isTrigLocked(doc, tr) ? Object.assign({}, p, { locked: true }) : p; },
+ get effortLevels() { return _curProf()?.levels || []; },
+ get currentEffort() { return _curProf()?.currentEffort || ""; },
+ get locked() { return _isTrigLocked(doc, _resolveCurTrigger()) || (_curProf()?.locked ?? true); },
+@@ -2056,7 +2056,6 @@ delete panel.__cesAgBound;
+ };
+ }
+ function _unmntSec() {
+-_setReady(false);
+ _boundSubs.forEach(_ubSub);
+ _boundSubs.clear();
+ _hiddenL3.forEach(_clrL3);
+@@ -2107,13 +2106,16 @@ var modelListWrapper = panel.firstElementChild;
+ if (modelListWrapper?.nextSibling) panel.insertBefore(section, modelListWrapper.nextSibling);
+ else panel.appendChild(section);
+ activePanel = panel; activeSection = section; activeRow = row; activeValueEl = valueEl; activeHostEl = hostEl;
++_suppressVis = true;
++try {
+ activeMount = mountCodexEffortSlider({
+ container: hostEl, panel, row, valueElement: valueEl, seat: agSeatAdapter, document: doc, window: win,
+ onVisualChange: (vState) => {
+-if (vState?.dragging) return;
++if (vState?.dragging || _suppressVis) return;
+ _withMut(() => { var liveCtx = getLiveContext(); if (liveCtx) _syncAgDom(liveCtx, getActiveProfile(liveCtx)); else syncTriggerColor(doc, vState.label, vState.index, vState.count, vState.isMax, false); });
+ }
+ });
++} finally { _suppressVis = false; }
+ }
+ function scan() {
+ if (_intMutDepth > 0) return;
+@@ -2168,26 +2170,30 @@ if (!ctx || !_isOrch(effModel) || lp?.opt?.value === _orchPlanOvr.value) _orchPl
+ }
+ var panel = findAntigravityPanel(doc);
+ if (!panel) {
+-activeSection || activePanel ? _unmntSec() : _setReady(false);
+-if (ctx) _syncAgDom(ctx, getActiveProfile(ctx));
++if (activeSection || activePanel) _unmntSec();
++if (ctx) _syncAgDom(ctx, getActiveProfile(ctx), undefined, null, curTr);
+ return;
+ }
+-if (!_hasValidCtx(ctx)) { activeSection || activePanel ? _unmntSec() : _setReady(false); return; }
++if (!_hasValidCtx(ctx)) { if (activeSection || activePanel) _unmntSec(); return; }
++var liveProf = getActiveProfile(ctx);
+ var trigChanged = Boolean(_mntTrig && curTr && _mntTrig !== curTr && (!_MS || !_MS.areLinkedTriggers(_mntTrig, curTr, null, ctx, _rdAgFiber)));
+ var didMount = activePanel !== panel || !activeSection || !panel.contains(activeSection) || trigChanged;
+ var wasOt = panel.getAttribute(_A_OT) === "true";
++_inScan = true; _scanProf = liveProf; _scanTrig = curTr;
++try {
+ if (didMount) { _unmntSec(); _mntSec(panel, ctx, curTr); }
+ else {
+ var allSecs = panel.querySelectorAll?.('.ces-ag-section[data-ces-part="ag-section"]');
+ if (allSecs && allSecs.length > 1) for (var dupS of allSecs) if (dupS !== activeSection) dupS.remove?.();
+ syncPanelShell(panel);
+ _setTxt(activeSection.querySelector(".ces-ag-effort-title"), resolveEffortTitle(doc, win));
+-activeMount?.refresh?.();
++_suppressVis = true;
++try { activeMount?.refresh?.(); } finally { _suppressVis = false; }
+ }
+-_setReady(Boolean(activeMount && activeSection));
+-var liveProf = getActiveProfile(ctx);
+-_syncAgDom(ctx, liveProf); _sySubs(panel, ctx, liveProf); panel.__cesAgSyncUsageTrack?.(); notifySeatListeners();
++if (activeMount && activeSection) _setReady(true);
++_syncAgDom(ctx, liveProf, undefined, panel, curTr); _sySubs(panel, ctx, liveProf); panel.__cesAgSyncUsageTrack?.();
+ if ((didMount || !wasOt) && activeSection && panel.getAttribute(_A_OT) === "true") _syP();
++} finally { _inScan = false; _scanProf = _scanTrig = null; }
+ });
+ }
+ var onMC=null;
+@@ -2221,6 +2227,7 @@ if(tgt&&_okOpt(tgt)){lk={o:false,b,t:tgt,u:Date.now()+300};qM(()=>{var tr2=_reso
+ };
+ doc.addEventListener?.("click",onMC,true);
+ }
++if (!memOnly) _setReady(true);
+ scan();
+ var MO=opts.MutationObserver||win?.MutationObserver||(typeof MutationObserver==="function"?MutationObserver:null);
+ var bP=()=>{};

@@ -37,7 +37,13 @@
    - `custom.css` 新增针对「设置 → 模型 → API 密钥」区块的修复规则：移除 `native-skin` 误施加在 `[data-testid="api-keys-section"]` 上的外层零边距白框，并移除该区块内 `<input>` 嵌套双框与多余内聚焦环。
    - Upgraded target baseline to Obsidian Prism `v1.1.7-beta.2` (verified on Antigravity `2.43.1`), re-merging the 4-file home bottom aura patch on top of upstream changes and adding a `custom.css` fix for the Settings > Models > API Keys outer card wrapper & nested input double-box.
 
-9. **历史记录（2026-12-19 `v1.1.0-beta.6` & 2026-12-10 `v1.0.9`）**
+9. **2027-01-03：模型菜单底部去白条、高遮盖不透字磨砂与推理滑条弹出性能优化（7 文件补丁）**
+   - `custom.css`：壁纸模式下移除模型菜单底部不透明原生渐变白条（改为 `mask-image` 柔化边缘），关闭模型弹窗与条目多余的入场慢动画，并采用高遮盖磨砂卡片（深色 `0.94` / 浅色 `0.96` + `blur(14px)`），彻底消除背后文字透出。
+   - `vendor/effort-slider/model-sync-helper.js`：`isPanelOpenCandidate` 先判空文本再按需测 `getBoundingClientRect()`，消除菜单弹出瞬间的强制同步回流。
+   - `vendor/effort-slider/upstream-client.js`：滑条启用后保持 `html[data-ces-slider-ready="1"]` 常驻（仅在关闭/卸载时移除）避免全窗口样式重算；单次 `scan()` 内缓存复用节点与状态，抑制挂载与刷新重入级联，100% 保留星尘、流光、刻度、配色与记忆功能。
+   - Removed the opaque white bottom gradient strip on the model selector panel under wallpaper mode (replacing it with soft `mask-image` feathering), disabled sluggish enter transitions, restored high-opacity frosted cards to prevent bleed-through, and eliminated forced reflows / root attribute churn in `vendor/effort-slider` while keeping all visual effects intact.
+
+10. **历史记录（2026-12-19 `v1.1.0-beta.6` & 2026-12-10 `v1.0.9`）**
    - `v1.1.0-beta.6`（`716cf90`，适配 Antigravity `2.42.0`）5 文件精简版保存在 Git 历史（commit `da78b75`）中。
    - 旧版 `v1.0.9` 正式版（`f7568ce`）28 文件移植保存在 Git 历史（commit `05bef07`）中。
 
@@ -52,10 +58,12 @@
 
 | 文件 | 职责 | 基线 |
 | --- | --- | --- |
-| `custom.css` | 构图、浅色毛玻璃（×8 提权）、顶部去淡出、浅蓝胶囊、底栏文字防裁剪、模型下拉对比度与 API 密钥栏双框修复 | 有 |
+| `custom.css` | 构图、浅色毛玻璃（×8 提权）、顶部去淡出、浅蓝胶囊、底栏文字防裁剪、模型下拉去白条/不透字磨砂与 API 密钥栏双框修复 | 有 |
 | `home-ripple-host.js` | 视频壁纸下放行首页底光、壁纸取色调色盘、鼠标唤醒与 1.2s 休眠 | 有 |
 | `vendor/wallpaper/optics-css.js` | 壁纸 L1 仅屏蔽对话页涟漪宿主与涟漪画布 | 有 |
 | `vendor/wallpaper/optics-css-stages.js` | 首页底光接入开关/欣赏/偷看模式联动隐藏，移除 `.ag-cs-brand-glow` 无条件隐藏 | 有 |
 | `vendor/wallpaper/wallpaper-client.js` | 壁纸 L0 仅屏蔽对话页涟漪宿主与涟漪画布 | 有 |
+| `vendor/effort-slider/model-sync-helper.js` | 调整弹窗候选判空顺序，消除模型菜单弹出瞬间的强制同步回流 | 有 |
+| `vendor/effort-slider/upstream-client.js` | 常驻 `data-ces-slider-ready` 根属性、单次 `scan()` 复用与重入抑制，优化菜单弹出速度 | 有 |
 
 `manifest.json` 记录原始字节 SHA-256；换行转换也会产生冲突。不要把本套件的 package.json 覆盖到插件。

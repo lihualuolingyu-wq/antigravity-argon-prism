@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "custom.css",
-      "overlaySha256": "7d33a762e5a4ff21ce5392dfa6a209632d7b434f038f30c268e85cd12a770c11",
+      "overlaySha256": "fcd1586560c5f049b606742aef0191e30d3d01e3fe91bff6cc54bdf5bc5548e9",
       "baselineSha256": "689dde4128bd114817d0aa232e78b0df177b076d8b85ea0495867a086e3033cc"
     },
     {
@@ -27,6 +27,16 @@
       "path": "vendor/wallpaper/wallpaper-client.js",
       "overlaySha256": "f3f3e5aa6ae44b70b50388aca74c192b15f86e0df6591cd2a850aeb6cc4d9c8e",
       "baselineSha256": "da23863a62983b9894ae0e63c8804b1861e22f1d8c7033b98f89a8db3ac2c5c6"
+    },
+    {
+      "path": "vendor/effort-slider/model-sync-helper.js",
+      "overlaySha256": "a3b080e85606592e6caf82fc8eae0eaf02d3a9456103206ced972c742af5b39a",
+      "baselineSha256": "bb6eb117aa9b0fc10740cc10c931b94b0c4835e3d3dd74005d8c10d2947314f0"
+    },
+    {
+      "path": "vendor/effort-slider/upstream-client.js",
+      "overlaySha256": "eac3294e68ac5f34bebc8e6b5d79583ee2feb2e26dc761f3057ca85e2a3be5ff",
+      "baselineSha256": "3087ee61b815bd49d4703e6223cd3b001b62bdb1ac6a929875a9c603ec6691ff"
     }
   ]
 }

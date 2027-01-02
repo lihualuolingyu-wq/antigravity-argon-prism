@@ -34,9 +34,10 @@
 | 强调色 | 部分元素仍跟随壁纸 | 光标、焦点光晕与流光统一联动 |
 | 壁纸通透度 | 顶部淡出、灰雾和叠层 | 底布跟随主题底色，透明度可至 1.0，移除顶部模糊淡出 |
 | 首页环境光效 | 开启视频壁纸时整块隐藏 | 保留首页环境底光并联动壁纸取色，仅屏蔽冲突波纹层 |
+| 模型菜单与推理滑条 | 壁纸模式下底部有白条、卡片易透字、弹出卡顿 | 去白条柔化边缘、高遮盖不透字磨砂、滑条弹出零回流去重 |
 | Context Guard | 部分深色 iframe 出现白角 | 纯原创 MIT 精准补丁，按需注入 color-scheme 同步修复 |
 
-详细规格与 5 个核心定制文件职责见 [SPEC](prism-patch/SPEC.md)。这是定制目标，最终效果需宿主实机复核。
+详细规格与 7 个核心定制文件职责见 [SPEC](prism-patch/SPEC.md)。这是定制目标，最终效果需宿主实机复核。
 
 ## 3 步快速上手
 
@@ -87,7 +88,7 @@ npm run bake -- --format webm --resolution 1440p --fps 60
 ## 目录
 
 ```text
-prism-patch/   GPL overlay、5 文件 diff、SHA-256 manifest、视觉规格
+prism-patch/   GPL overlay、7 文件 diff、SHA-256 manifest、视觉规格
 presets/       精简外观配置、脱敏壁纸参数、同源 CSS
 scripts/       环境检查、安装、备份与还原
 argon-studio/  工坊服务、Canvas 引擎、视频烘焙、outputs/
